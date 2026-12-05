@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mac mini 값까지 넣으면 하루 몇 번을 써야 본전인가 | Cyborg</title><meta name="description" content="로컬 LLM 손익 계산 4편. Mac mini(M4, 메모리 24GB) 값 149만 원을 3년이나 5년에 나눠 갚는다고 보고, 3편에서 센 요청 하나의 값으로 하루 몇 번을 시켜야 클라우드와 본전인지 셌습니다. OpenRouter의 같은 Qwen 모델과 견주면 Qwen3.6 35B로 하루 1,012번(3년)이나 614번(5년)이 필요했고, Qwen3.8 27B는 하루 종일 돌려도 모자랐습니다. 다른 일로 어차피 켜 두는 기계라 메모리를 늘린 30만 원만 넣으면, Qwen3.6과 Qwen3.8은 하루 200~254번이었습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/local-cost-04-payback/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Mac mini 값까지 넣으면 하루 몇 번을 써야 본전인가 | Cyborg"><meta property="og:description" content="로컬 LLM 손익 계산 4편. Mac mini(M4, 메모리 24GB) 값 149만 원을 3년이나 5년에 나눠 갚는다고 보고, 3편에서 센 요청 하나의 값으로 하루 몇 번을 시켜야 클라우드와 본전인지 셌습니다. OpenRouter의 같은 Qwen 모델과 견주면 Qwen3.6 35B로 하루 1,012번(3년)이나 614번(5년)이 필요했고, Qwen3.8 27B는 하루 종일 돌려도 모자랐습니다. 다른 일로 어차피 켜 두는 기계라 메모리를 늘린 30만 원만 넣으면, Qwen3.6과 Qwen3.8은 하루 200~254번이었습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/local-cost-04-payback/"><meta property="article:published_time" content="2026-12-02T13:46:00.000Z"><meta property="article:modified_time" content="2026-12-03T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mac mini 값까지 넣으면 하루 몇 번을 써야 본전인가","description":"로컬 LLM 손익 계산 4편. Mac mini(M4, 메모리 24GB) 값 149만 원을 3년이나 5년에 나눠 갚는다고 보고, 3편에서 센 요청 하나의 값으로 하루 몇 번을 시켜야 클라우드와 본전인지 셌습니다. OpenRouter의 같은 Qwen 모델과 견주면 Qwen3.6 35B로 하루 1,012번(3년)이나 614번(5년)이 필요했고, Qwen3.8 27B는 하루 종일 돌려도 모자랐습니다. 다른 일로 어차피 켜 두는 기계라 메모리를 늘린 30만 원만 넣으면, Qwen3.6과 Qwen3.8은 하루 200~254번이었습니다.","datePublished":"2026-12-02T13:46:00.000Z","dateModified":"2026-12-03T00:00:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/local-cost-04-payback/","mainEntityOfPage":"https://teddybears56.github.io/posts/local-cost-04-payback/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-local-cost">연재</a></li><li>4편</li></ol></nav><h1 id="post-title">Mac mini 값까지 넣으면 하루 몇 번을 써야 본전인가</h1><p class="post__lead">3편에서 같은 요청을 OpenRouter에 맡기면 <span class="nb">1~1.5원,</span> 집에서 돌리면 전기 요금 <span class="nb">0.07~0.35원이</span> 드는 것을 봤습니다. 이번에는 Mac mini를 사는 데 든 돈까지 넣어, 하루 몇 번을 시켜야 그 값을 갚는지 셉니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-02"><span class="nb">2026-12-02</span></time></dd></div><div><dt>고친 날</dt><dd><time class="measured" datetime="2026-12-03"><span class="nb">2026-12-03</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 6분</dd></div></dl></header><div class="prose"><aside class="note" aria-labelledby="note-r0m4qm"><h3 id="note-r0m4qm"><span class="nb">덧붙임(12월</span> <span class="nb">3일)</span></h3><p>이 글의 켜 두는 전기 요금 714원은 다른 컴퓨터의 상태 창이 3초마다 SSH로 상태를 읽어 가는 Mac mini의 값입니다. 읽기 없이 켜 둔 Mac mini는 한 달 473원이라, 기계값은 3년이면 전기 요금의 58배가 아니라 87배입니다. 본전 횟수는 <span class="nb">1%</span> 안쪽으로 줄어, OpenRouter와 견준 <span class="nb">Qwen3.6</span> 35B가 하루 <span class="nb">1,006번(3년)과</span> <span class="nb">608번(5년)입니다.</span> <span class="nb">「하루</span> 100번이면 몇 <span class="nb">년」</span> 표도 조금씩 짧아져, OpenRouter와 견준 하루 100번은 36년이 아니라 <span class="nb">33.7년입니다.</span> 자세한 것은 <a href="/posts/local-cost-05-saving/">5편</a>에 적었습니다.</p></aside>
+<h2 id="이번에-할-일">이번에 할 일</h2>
+<p><a href="/posts/local-cost-03-cloud/">3편</a>에서는 <span class="nb">8,278토큰(Qwen</span> <span class="nb">기준)짜리</span> 글을 읽고 300토큰짜리 답을 쓰는 요청 하나의 값을 셌습니다. 집에서는 일을 시켜서 더 드는 전기 요금만 <span class="nb">0.07~0.35원이었고,</span> 같은 Qwen 모델을 OpenRouter에 맡기면 <span class="nb">1~1.5원이었습니다.</span> 요청마다 1원 남짓을 아끼는 셈입니다.</p>
+<p>그런데 집에서 돌리려면 기계가 있어야 합니다. 이번에는 그 기계값을 넣습니다.</p>
+<ol>
+<li><strong>기계값을 정한다.</strong> 이 Mac mini와 같은 구성의 Apple 정가를 쓴다.</li>
+<li><strong>한 달에 갚을 값을 낸다.</strong> 3년과 5년 두 가지로 나눠 갚는다고 본다.</li>
+<li><strong>하루에 몇 번까지 시킬 수 있는지 본다.</strong> 요청 하나에 걸린 시간으로, 하루 종일 쉬지 않고 돌린 값이다.</li>
+<li><strong>하루 몇 번부터 본전인지 센다.</strong> 아끼는 값이 갚을 값과 켜 두는 전기 요금을 넘는 횟수다.</li>
+</ol>
+<p>요청 하나의 값과 걸린 시간은 <a href="/posts/local-cost-02-bill/">2편</a>과 3편에서 잰 값을 그대로 씁니다. 전기 요금은 한전 주택용 <span class="nb">2단계(1kWh에</span> <span class="nb">258원)입니다.</span></p>
+<h2 id="기계값">기계값</h2>
+<p>이 Mac mini는 M4 <span class="nb">칩(CPU</span> 10코어, GPU <span class="nb">10코어)에</span> 메모리 24GB, 저장 장치 512GB입니다. M4 Mac mini는 지금 Apple 한국 스토어에서 팔지 않아서, 웹 아카이브에 남은 2025년 7월의 <a href="https://web.archive.org/web/20250715130947/https://www.apple.com/kr/shop/buy-mac/mac-mini/apple-m4-%EC%B9%A9(10%EC%BD%94%EC%96%B4-cpu-%EB%B0%8F-10%EC%BD%94%EC%96%B4-gpu)-16gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-512gb">스토어 페이지</a>에서 값을 읽었습니다. 메모리 16GB 구성이 <span class="nb">1,190,000원이고,</span> 24GB로 올리면 <span class="nb">300,000원이</span> 더 붙었습니다. 지금 파는 M6 Mac <span class="nb">mini(CPU</span> 12코어, GPU <span class="nb">12코어)의</span> 값은 12월 2일 <a href="https://www.apple.com/kr/shop/buy-mac/mac-mini">Apple 한국 스토어</a>에서 읽었습니다. 모두 저장 장치 512GB이고, 부가가치세가 들어간 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>칩</th>
+<th>메모리 16GB</th>
+<th>메모리 24GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M4</td>
+<td><span class="nb">1,190,000원</span></td>
+<td><span class="nb">1,490,000원</span></td>
+</tr>
+<tr>
+<td>M6</td>
+<td><span class="nb">1,839,000원</span></td>
+<td><span class="nb">2,179,000원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>M4는 2025년 7월, M6은 2026년 12월 2일의 값입니다.</p>
+<p>이 글에서는 이 Mac mini와 같은 구성인 <strong>M4 24GB의 <span class="nb">1,490,000원을</span></strong> 기계값으로 씁니다. 실제로 산 값은 할인이나 카드 혜택에 따라 다를 수 있습니다. 메모리를 16GB에서 24GB로 늘리는 데 든 30만 원은 뒤에서 따로 봅니다.</p>
+<h2 id="한-달에-갚을-값">한 달에 갚을 값</h2>
+<p>기계값을 몇 년에 나눠 갚는지에 따라 한 달 몫이 달라집니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>나눠 갚는 기간</th>
+<th>한 달</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3년</td>
+<td><span class="nb">41,389원</span></td>
+</tr>
+<tr>
+<td>5년</td>
+<td><span class="nb">24,833원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>켜 두기만 해도 드는 전기 요금이 한 달 714원이었으니, <strong>기계값은 3년이면 전기 요금의 58배, 5년이면 35배입니다.</strong> 2편과 3편에서 전기 요금을 원 단위 아래까지 셌지만, 본전을 정하는 것은 거의 기계값입니다.</p>
+<p>3편에서 <span class="nb">8,278토큰짜리</span> 요청을 하루 100번 시키면 OpenRouter 값보다 한 달 <span class="nb">3,446원을</span> 아꼈습니다. 3년에 갚을 <span class="nb">41,389원의</span> 12분의 1입니다.</p>
+<h2 id="하루에-몇-번까지-시킬-수-있나">하루에 몇 번까지 시킬 수 있나</h2>
+<p>요청을 많이 시킬수록 빨리 갚지만, 기계가 하루에 처리할 수 있는 양에는 끝이 있습니다. 2편에서 <span class="nb">8,278토큰짜리</span> 글을 읽고 300토큰으로 답하는 데 걸린 시간으로, 요청을 한 번에 하나씩 하루 24시간 쉬지 않고 처리하면 몇 번인지 셌습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>요청 하나</th>
+<th>하루 최대</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td>33초</td>
+<td><span class="nb">2,616번</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 9B</td>
+<td>59초</td>
+<td><span class="nb">1,453번</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>173초</td>
+<td>500번</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="nb">Qwen3.8</span> 27B는 글을 읽는 데만 146초가 걸려서, 하루 종일 돌려도 500번입니다.</p>
+<h2 id="하루-몇-번부터-본전인가">하루 몇 번부터 본전인가</h2>
+<p>집에서 요청 하나를 처리하면 클라우드 값과 집 전기 요금의 차이만큼 아낍니다. 이 차이를 하루 몇 번 쌓아야 한 달 갚을 값과 켜 두는 전기 요금 714원을 넘는지 셌습니다. <span class="nb">「최저」는</span> 3편과 같이 OpenRouter에서 읽기 값이 가장 싼 곳이고, <span class="nb">「못</span> <span class="nb">함」은</span> 하루 24시간을 쉬지 않고 돌려도 그만큼 처리할 수 없다는 뜻입니다.</p>
+<p>3년에 나눠 갚을 때입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>견준 곳</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td><span class="nb">1,012번</span></td>
+<td>못 함</td>
+<td>못 함</td>
+</tr>
+<tr>
+<td>최저</td>
+<td><span class="nb">1,850번</span></td>
+<td>못 함</td>
+<td>못 함</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td>283번</td>
+<td>—</td>
+<td>220번</td>
+</tr>
+</tbody>
+</table></div>
+<p>5년에 나눠 갚을 때입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>견준 곳</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td>614번</td>
+<td>996번</td>
+<td>못 함</td>
+</tr>
+<tr>
+<td>최저</td>
+<td><span class="nb">1,122번</span></td>
+<td>못 함</td>
+<td>못 함</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td>171번</td>
+<td>—</td>
+<td>134번</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>OpenRouter와 견주면 <span class="nb">Qwen3.6만</span> 본전을 낼 수 있었다.</strong> 3년이면 하루 <span class="nb">1,012번으로,</span> 요청 하나에 33초씩 <span class="nb">9.3시간을</span> 쉬지 않고 돌려야 한다. 5년이면 614번, <span class="nb">5.6시간이다.</span></li>
+<li><strong><span class="nb">Qwen3.5</span> 9B는 5년에 나눠야 가능했다.</strong> 하루 996번, <span class="nb">16.5시간이다.</span> 3년이면 하루 <span class="nb">1,641번이</span> 필요해 하루 최대 <span class="nb">1,453번을</span> 넘었다.</li>
+<li><strong><span class="nb">Qwen3.8</span> 27B는 OpenRouter와 견주면 하루 종일 돌려도 못 갚았다.</strong> 요청 하나에 1원 남짓을 아끼는데, 하루에 500번밖에 처리하지 못한다.</li>
+<li><strong>Alibaba와 견주면 하루 수백 번이었다.</strong> Alibaba가 직접 파는 값은 OpenRouter보다 <span class="nb">3.5~4.6배</span> 비싸서, 요청마다 아끼는 값이 그만큼 컸다.</li>
+</ul>
+<h2 id="하루-100번이면-몇-년">하루 100번이면 몇 년</h2>
+<p>반대로 하루에 시키는 횟수를 정해 두고, 기계값 <span class="nb">1,490,000원을</span> 다 갚는 데 걸리는 시간을 셌습니다. 세 모델 가운데 가장 빨리 갚는 <span class="nb">Qwen3.6</span> 35B입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>하루 요청</th>
+<th>OpenRouter</th>
+<th>최저</th>
+<th>Alibaba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100번</td>
+<td><span class="nb">36.0년</span></td>
+<td><span class="nb">79.5년</span></td>
+<td><span class="nb">8.8년</span></td>
+</tr>
+<tr>
+<td>300번</td>
+<td><span class="nb">10.5년</span></td>
+<td><span class="nb">20.3년</span></td>
+<td><span class="nb">2.8년</span></td>
+</tr>
+<tr>
+<td><span class="nb">1,000번</span></td>
+<td><span class="nb">3.0년</span></td>
+<td><span class="nb">5.6년</span></td>
+<td>10개월</td>
+</tr>
+<tr>
+<td><span class="nb">2,616번</span></td>
+<td>14개월</td>
+<td>25개월</td>
+<td>4개월</td>
+</tr>
+</tbody>
+</table></div>
+<p>맨 아랫줄은 하루 24시간 쉬지 않고 돌린 값입니다. 하루 100번이면 OpenRouter 값과 견줘 36년이 걸려, 기계를 쓰는 동안 갚지 못합니다.</p>
+<h2 id="어차피-켜-두는-기계라면">어차피 켜 두는 기계라면</h2>
+<p>Mac mini를 다른 일 때문에 어차피 사서 켜 둔다면, 기계값과 켜 두는 전기 요금은 LLM의 몫이 아닙니다. 그러면 LLM 때문에 더 낸 돈은 <strong>메모리를 16GB에서 24GB로 늘린 30만 원입니다.</strong> <a href="/posts/local-cost-01-power/">1편</a>에서 쓴 모델 파일은 <span class="nb">Qwen3.8</span> 27B가 <span class="nb">18.2GB,</span> <span class="nb">Qwen3.6</span> 35B가 <span class="nb">17.7GB라</span> 메모리 16GB에는 올라가지 않습니다. <span class="nb">Qwen3.5</span> 9B는 <span class="nb">5.68GB라</span> 16GB에도 올라가므로, 더 낸 돈이 없고 첫 요청부터 집이 쌉니다.</p>
+<p>30만 원만 3년에 나눠 갚는다고 하면 한 달 <span class="nb">8,333원입니다.</span> 켜 두는 전기 요금은 넣지 않았습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>견준 곳</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td>200번</td>
+<td>254번</td>
+</tr>
+<tr>
+<td>최저</td>
+<td>366번</td>
+<td>438번</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td>56번</td>
+<td>44번</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenRouter와 견주면 하루 <span class="nb">200~254번으로,</span> 기계값을 다 넣을 때의 5분의 1쯤입니다. 모두 하루 최대 처리량 안에 들어왔습니다. 다만 <span class="nb">Qwen3.8은</span> 254번을 처리하는 데 12시간이 걸립니다. 5년에 나누면 OpenRouter와 견줘 하루 <span class="nb">120~152번입니다.</span></p>
+<h2 id="claude를-대신한다면">Claude를 대신한다면</h2>
+<p>Qwen이 3편의 Claude API가 하던 일을 대신할 수 있다면 계산이 달라집니다. Claude는 같은 글을 토큰 <span class="nb">1.8배로</span> 세고 값도 비싸서, 요청 하나에 Haiku <span class="nb">5.5는</span> <span class="nb">2.38원,</span> Sonnet <span class="nb">5.5는</span> <span class="nb">47.6원이었습니다.</span></p>
+<p>기계값 <span class="nb">1,490,000원을</span> 3년에 나눠 갚으면, <span class="nb">Qwen3.6</span> 35B로 Haiku <span class="nb">5.5를</span> 대신할 때 하루 609번, Sonnet <span class="nb">5.5를</span> 대신할 때 하루 30번이면 본전입니다. 하루 30번이면 16분 남짓 일하는 양입니다. 다만 Sonnet <span class="nb">5.5는</span> <span class="nb">Qwen3.6보다</span> 훨씬 큰 모델이라, 같은 일을 같은 품질로 해낸다는 보장은 없습니다. 3편과 같이 품질은 견주지 않았습니다.</p>
+<h2 id="지금-새로-산다면">지금 새로 산다면</h2>
+<p>같은 구성을 지금 사면 M6 24GB가 <span class="nb">2,179,000원으로,</span> M4 때의 <span class="nb">1.46배입니다.</span> 3년에 나눠 갚으면 한 달 <span class="nb">60,528원이고,</span> OpenRouter와 견줘 <span class="nb">Qwen3.6</span> 35B로 하루 <span class="nb">1,472번,</span> <span class="nb">13.5시간을</span> 돌려야 본전입니다. M6은 M4보다 빠를 테니 요청 하나에 걸리는 시간은 줄겠지만, 재지 않았습니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>본전을 정하는 것은 거의 기계값이었다.</strong> 149만 원을 3년에 나누면 한 달 <span class="nb">41,389원으로,</span> 켜 두는 전기 요금 714원의 58배였다.</li>
+<li><strong>OpenRouter와 견주면 <span class="nb">Qwen3.6</span> 35B만 본전을 낼 수 있었다.</strong> 8천 토큰짜리 요청을 하루 <span class="nb">1,012번(3년),</span> <span class="nb">614번(5년)</span> 시켜야 했다. 하루 <span class="nb">9.3시간,</span> <span class="nb">5.6시간을</span> 쉬지 않고 돌리는 양이다.</li>
+<li><strong><span class="nb">Qwen3.8</span> 27B는 하루 종일 돌려도 못 갚았다.</strong> 요청 하나에 173초가 걸려 하루에 500번이 끝이었다.</li>
+<li><strong>하루 100번이면 36년이었다.</strong> 집에서 가끔 쓰는 정도로는 클라우드보다 싸지 않았다.</li>
+<li><strong>어차피 켜 두는 기계라면 달랐다.</strong> 메모리를 늘린 30만 원만 넣으면 <span class="nb">Qwen3.6과</span> <span class="nb">Qwen3.8은</span> 하루 <span class="nb">200~254번이었고,</span> 16GB에도 올라가는 <span class="nb">Qwen3.5</span> 9B는 첫 요청부터 쌌다.</li>
+<li><strong>Claude Sonnet <span class="nb">5.5를</span> 대신한다면 하루 30번이었다.</strong> 같은 품질로 대신할 수 있다면의 이야기다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-eomgx0"><h3 id="note-eomgx0">이번 계산의 한계</h3><ul>
+<li>기계값은 Apple 정가이고 부가가치세가 들어 있다. 클라우드 값에는 부가가치세가 빠져 <span class="nb">있어서(3편),</span> 클라우드에 <span class="nb">10%가</span> 붙으면 본전의 경계가 <span class="nb">10%쯤</span> 내려간다.</li>
+<li>되팔 값은 넣지 않았다. 3년이나 5년 뒤에 되팔면 갚을 값이 그만큼 준다. 고장 수리비도 넣지 않았다.</li>
+<li>요청은 한 번에 하나씩 처리한다고 봤다. 엔진이 여러 요청을 함께 처리하게 하면 하루에 더 많이 처리할 수 있지만 재지 않았다. 클라우드도 급하지 않은 요청을 모아 보내면 값을 깎아 주는 곳이 있다. Anthropic과 OpenAI는 절반이다.</li>
+<li>12월 1일의 클라우드 값으로 몇 년을 셌다. 클라우드 값은 내려가는 일이 많고, 더 싸고 좋은 모델도 나온다.</li>
+<li>하루 종일 돌리면 한 달에 전기를 20kWh 남짓 더 써서, 누진 구간이 바뀔 수 있다.</li>
+<li>8천 토큰짜리 글을 읽고 300토큰으로 답하는 요청 하나로만 셌다. 글이나 답의 길이가 바뀌면 요청마다 아끼는 값과 걸리는 시간이 함께 바뀐다.</li>
+</ul></aside>
+<p>다음 편에서는 전기를 아끼는 설정을 봅니다. 모델을 내려 두기, 저전력 모드, 작은 모델로 바꾸기가 쉴 때와 일할 때의 전력을 얼마나 줄이는지 잽니다. 이번 계산으로는 전기가 기계값보다 훨씬 작았지만, 켜 두는 시간이 긴 기계라 한 해로 모으면 얼마인지 함께 셉니다.</p>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-02"><li><time class="measured" datetime="2026-12-02T22:28+09:00"><span class="nb">22:28</span></time><span class="trail__what">Apple 한국 스토어에서 Mac mini 구성마다 값을 읽음</span><code class="trail__got">M6 24GB 512GB <span class="nb">2,179,000원</span></code></li><li><time class="measured" datetime="2026-12-02T22:30+09:00"><span class="nb">22:30</span></time><span class="trail__what">웹 아카이브에 남은 2025년 7월 Apple 한국 스토어에서 M4 값을 읽음</span><code class="trail__got">24GB <span class="nb">1,490,000원,</span> 16GB <span class="nb">1,190,000원</span></code></li><li><time class="measured" datetime="2026-12-02T22:32+09:00"><span class="nb">22:32</span></time><span class="trail__what">2편의 걸린 시간과 3편의 요청 하나 값으로 본전 계산</span><code class="trail__got">OpenRouter와 견줘 <span class="nb">Qwen3.6</span> 하루 <span class="nb">1,012번(3년)</span></code></li></ol></div><nav class="pager" aria-label="다른 글"><a href="/#series-local-cost"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/local-cost-05-saving/" class="pager__next"><small>다음 글</small><strong>5편 전기를 아끼는 설정은 얼마나 아낄까</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이번에-할-일">이번에 할 일</a></li><li><a href="#기계값">기계값</a></li><li><a href="#한-달에-갚을-값">한 달에 갚을 값</a></li><li><a href="#하루에-몇-번까지-시킬-수-있나">하루에 몇 번까지 시킬 수 있나</a></li><li><a href="#하루-몇-번부터-본전인가">하루 몇 번부터 본전인가</a></li><li><a href="#하루-100번이면-몇-년">하루 100번이면 몇 년</a></li><li><a href="#어차피-켜-두는-기계라면">어차피 켜 두는 기계라면</a></li><li><a href="#claude를-대신한다면">Claude를 대신한다면</a></li><li><a href="#지금-새로-산다면">지금 새로 산다면</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

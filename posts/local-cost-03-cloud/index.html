@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>같은 일을 클라우드에 맡기면 드는 돈 | Cyborg</title><meta name="description" content="로컬 LLM 손익 계산 3편. 2편에서 Mac mini에 시킨 일을 클라우드 API에 맡기면 얼마인지 셌습니다. 같은 Qwen 모델을 빌려 주는 OpenRouter와 Alibaba Cloud, 그리고 Claude API의 2026년 12월 1일 값을 원으로 바꿨고, 같은 한국어 글이 서비스마다 토큰 몇 개로 세어지는지도 쟀습니다. Claude는 같은 글을 Qwen보다 1.8배 많은 토큰으로 셌고, 8천 토큰짜리 글을 읽고 답하는 요청 하나에 집 전기는 0.07~0.35원, OpenRouter는 1~1.5원, Claude Haiku 5.5는 2.4원이 들었습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/local-cost-03-cloud/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="같은 일을 클라우드에 맡기면 드는 돈 | Cyborg"><meta property="og:description" content="로컬 LLM 손익 계산 3편. 2편에서 Mac mini에 시킨 일을 클라우드 API에 맡기면 얼마인지 셌습니다. 같은 Qwen 모델을 빌려 주는 OpenRouter와 Alibaba Cloud, 그리고 Claude API의 2026년 12월 1일 값을 원으로 바꿨고, 같은 한국어 글이 서비스마다 토큰 몇 개로 세어지는지도 쟀습니다. Claude는 같은 글을 Qwen보다 1.8배 많은 토큰으로 셌고, 8천 토큰짜리 글을 읽고 답하는 요청 하나에 집 전기는 0.07~0.35원, OpenRouter는 1~1.5원, Claude Haiku 5.5는 2.4원이 들었습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/local-cost-03-cloud/"><meta property="article:published_time" content="2026-12-02T13:45:00.000Z"><meta property="article:modified_time" content="2026-12-03T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"같은 일을 클라우드에 맡기면 드는 돈","description":"로컬 LLM 손익 계산 3편. 2편에서 Mac mini에 시킨 일을 클라우드 API에 맡기면 얼마인지 셌습니다. 같은 Qwen 모델을 빌려 주는 OpenRouter와 Alibaba Cloud, 그리고 Claude API의 2026년 12월 1일 값을 원으로 바꿨고, 같은 한국어 글이 서비스마다 토큰 몇 개로 세어지는지도 쟀습니다. Claude는 같은 글을 Qwen보다 1.8배 많은 토큰으로 셌고, 8천 토큰짜리 글을 읽고 답하는 요청 하나에 집 전기는 0.07~0.35원, OpenRouter는 1~1.5원, Claude Haiku 5.5는 2.4원이 들었습니다.","datePublished":"2026-12-02T13:45:00.000Z","dateModified":"2026-12-03T00:00:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/local-cost-03-cloud/","mainEntityOfPage":"https://teddybears56.github.io/posts/local-cost-03-cloud/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-local-cost">연재</a></li><li>3편</li></ol></nav><h1 id="post-title">같은 일을 클라우드에 맡기면 드는 돈</h1><p class="post__lead">2편에서 Mac mini가 토큰 백만 개를 읽고 쓰는 데 드는 전기 요금을 셌습니다. 이번에는 같은 일을 클라우드 API에 맡기면 얼마를 내는지 셉니다. 클라우드는 토큰 수로 값을 매기는데, 같은 한국어 글도 서비스마다 토큰 수가 달라서 그것부터 쟀습니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-02"><span class="nb">2026-12-02</span></time></dd></div><div><dt>고친 날</dt><dd><time class="measured" datetime="2026-12-03"><span class="nb">2026-12-03</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 7분</dd></div></dl></header><div class="prose"><aside class="note" aria-labelledby="note-63kqnv"><h3 id="note-63kqnv"><span class="nb">덧붙임(12월</span> <span class="nb">3일)</span></h3><p>이 글에서 집 전기에 더한 <span class="nb">「켜</span> 두는 <span class="nb">값」</span> 714원은 다른 컴퓨터의 상태 창이 3초마다 SSH로 상태를 읽어 가는 Mac mini의 값입니다. 읽기 없이 켜 둔 Mac mini는 한 달 473원이라, <span class="nb">「한</span> 달에 드는 <span class="nb">값」의</span> 집 전기가 241원씩 줄고, OpenRouter와 견줘 집이 싸지는 횟수는 하루 <span class="nb">17~28번이</span> 아니라 <span class="nb">11~18번입니다.</span> 요청 하나의 값은 거의 그대로입니다. 자세한 것은 <a href="/posts/local-cost-05-saving/">5편</a>에 적었습니다.</p></aside>
+<h2 id="이번에-할-일">이번에 할 일</h2>
+<p><a href="/posts/local-cost-02-bill/">2편</a>에서는 Mac <span class="nb">mini(M4,</span> 메모리 <span class="nb">24GB)에</span> 길이가 다른 글 다섯 가지를 읽히고 300토큰짜리 답을 쓰게 해, 일을 시켜서 더 드는 전기 요금을 셌습니다. 이번에는 같은 일을 클라우드 API에 맡깁니다.</p>
+<ol>
+<li><strong>같은 한국어 글이 토큰 몇 개인지 잰다.</strong> 클라우드는 토큰 수로 값을 매기는데, 서비스마다 토큰을 세는 법이 다르다.</li>
+<li><strong>같은 모델을 빌려 쓰는 값을 본다.</strong> 집에서 돌린 Qwen 세 모델을 클라우드에서 빌려 주는 곳의 값이다.</li>
+<li><strong>Claude API 값도 함께 본다.</strong> 모델이 다르므로 품질은 견주지 않고, 같은 길이의 글을 읽고 쓰는 값만 본다.</li>
+</ol>
+<p>가격은 모두 2026년 12월 1일에 각 서비스의 공식 페이지에서 읽은 값이고, 한국은행이 고시한 이날 매매기준율 1달러 <span class="nb">1,333.7원으로</span> 원으로 바꿨습니다. 집 전기 요금은 2편과 같이 한전 주택용 <span class="nb">2단계(1kWh에</span> <span class="nb">258원)로,</span> 쉴 때의 전력을 뺀 값입니다.</p>
+<h2 id="클라우드는-토큰으로-받는다">클라우드는 토큰으로 받는다</h2>
+<p>클라우드 API는 요청마다 읽은 <span class="nb">토큰(입력)과</span> 쓴 <span class="nb">토큰(출력)을</span> 따로 세어, 토큰 백만 개당 정해 둔 값을 매깁니다. 쓰는 토큰이 대개 더 비싸서, 이번에 본 값에서는 <span class="nb">1.5~43배였습니다.</span> 2편에서 집 전기로도 쓰기가 읽기보다 <span class="nb">4.5~17배</span> 비쌌던 것과 같은 방향입니다.</p>
+<p>토큰은 서비스마다 자기 <span class="nb">토크나이저(글을</span> 토큰으로 자르는 <span class="nb">규칙)로</span> 셉니다. 같은 글이라도 서비스가 다르면 토큰 수가 다르고, 요금도 그만큼 달라집니다. 백만 토큰당 값만 견주면 이 차이가 빠지므로, 같은 글을 서비스마다 몇 토큰으로 세는지 먼저 쟀습니다.</p>
+<h2 id="같은-글-다른-토큰-수">같은 글, 다른 토큰 수</h2>
+<p>2편에서 읽힌 글 다섯 가지를 그대로 썼습니다. 질문까지 합친 요청 전체의 토큰 수입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>글자 수</th>
+<th>Qwen</th>
+<th>OpenAI</th>
+<th>Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">2,222</span></td>
+<td><span class="nb">1,195</span></td>
+<td><span class="nb">1,292</span></td>
+<td><span class="nb">2,181</span></td>
+</tr>
+<tr>
+<td><span class="nb">8,612</span></td>
+<td><span class="nb">3,947</span></td>
+<td><span class="nb">4,086</span></td>
+<td><span class="nb">6,846</span></td>
+</tr>
+<tr>
+<td><span class="nb">17,132</span></td>
+<td><span class="nb">8,278</span></td>
+<td><span class="nb">8,680</span></td>
+<td><span class="nb">14,903</span></td>
+</tr>
+<tr>
+<td><span class="nb">34,173</span></td>
+<td><span class="nb">16,722</span></td>
+<td><span class="nb">17,397</span></td>
+<td><span class="nb">29,829</span></td>
+</tr>
+<tr>
+<td><span class="nb">51,213</span></td>
+<td><span class="nb">24,938</span></td>
+<td><span class="nb">25,966</span></td>
+<td><span class="nb">45,048</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Qwen</strong>은 2편에서 Ollama가 돌려준 수다. 대화 형식을 맞추려고 엔진이 붙이는 토큰 몇 개가 들어 있다.</li>
+<li><strong>OpenAI</strong>는 공개 토크나이저 <code><span class="nb">o200k_base</span></code><span class="nb">(tiktoken</span> <span class="nb">0.14.0)로</span> 셌다. tiktoken은 <span class="nb">GPT-5</span> 계열 모델을 이 토크나이저에 연결해 두었지만, 지금 판매 중인 <span class="nb">GPT-6</span> 계열은 어느 것을 쓰는지 알려 주지 않는다.</li>
+<li><strong>Claude</strong>는 Mac mini의 Claude Code로 같은 글을 보내고, 사용 기록에 찍힌 입력 토큰을 읽었다. 아래에 방법을 적었다.</li>
+</ul>
+<p>답도 셌습니다. <span class="nb">Qwen3.5</span> 9B가 쓴 300토큰짜리 <span class="nb">답(606자)은</span> OpenAI 토크나이저로 338토큰, Claude로 586토큰이었습니다.</p>
+<p><strong>Claude는 같은 한국어 글을 Qwen보다 <span class="nb">1.7~1.8배</span> 많은 토큰으로 셌습니다.</strong> 답은 2배였습니다. OpenAI 토크나이저는 글이 <span class="nb">1.04~1.08배,</span> 답이 <span class="nb">1.13배로</span> Qwen과 비슷했습니다. 그래서 한국어 글을 다룰 때 Claude의 백만 토큰 값은, 표에 적힌 값보다 <span class="nb">1.8배쯤</span> 비싸게 보아야 Qwen과 같은 잣대가 됩니다.</p>
+<h3 id="claude-토큰을-센-방법">Claude 토큰을 센 방법</h3>
+<p>Claude API 키가 없어서, 구독으로 로그인해 둔 Claude Code를 Mac mini에서 한 번씩 돌렸습니다. Claude Code는 끝날 때 사용한 토큰 수를 JSON으로 남깁니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>Mac mini에서, 글 하나를 Claude Haiku <span class="nb">5.5로</span> 보내기</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">claude</span><span style="color:var(--astro-code-token-string)"> -p</span><span style="color:var(--astro-code-token-string)"> --output-format</span><span style="color:var(--astro-code-token-string)"> json</span><span style="color:var(--astro-code-token-string)"> --max-turns</span><span style="color:var(--astro-code-token-constant)"> 1</span><span style="color:var(--astro-code-token-string)"> --model</span><span style="color:var(--astro-code-token-string)"> claude-haiku-5-5</span><span style="color:var(--astro-code-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--astro-code-token-string)">  --strict-mcp-config</span><span style="color:var(--astro-code-token-string)"> --mcp-config</span><span style="color:var(--astro-code-token-string)"> empty-mcp.json</span><span style="color:var(--astro-code-foreground)"> \</span></span>
+<span class="line"><span style="color:var(--astro-code-token-string)">  --setting-sources</span><span style="color:var(--astro-code-token-string)"> project</span><span style="color:var(--astro-code-token-string)"> --disable-slash-commands</span><span style="color:var(--astro-code-token-string)"> --tools</span><span style="color:var(--astro-code-token-string-expression)"> &quot;&quot;</span><span style="color:var(--astro-code-token-keyword)"> &lt;</span><span style="color:var(--astro-code-token-string)"> prompt.txt</span></span></code></pre></figure>
+<p>Claude Code는 보내는 글 앞에 자기 지시문을 붙입니다. 그래서 글 끝에 <span class="nb">「지금은</span> OK라고만 <span class="nb">답하세요」를</span> 붙여 보내고, 그 한 줄만 보낸 요청의 입력 토큰을 뺐습니다. 도구와 MCP 서버, 슬래시 명령은 모두 껐습니다. <span class="nb">8,278토큰짜리</span> 글은 Haiku <span class="nb">5.5로</span> <span class="nb">14,903토큰,</span> Sonnet <span class="nb">5.5로</span> <span class="nb">14,943토큰이었습니다.</span> Anthropic은 Claude <span class="nb">4.7</span> 이후 모델이 같은 토크나이저를 쓴다고 <a href="https://platform.claude.com/docs/en/about-claude/pricing">적고 있고</a>, 두 값도 <span class="nb">0.3%</span> 안에서 맞았습니다. 이 사용량은 구독에서 나가고, API 요금은 들지 않았습니다.</p>
+<h2 id="클라우드-값">클라우드 값</h2>
+<h3 id="같은-qwen-모델을-빌리면">같은 Qwen 모델을 빌리면</h3>
+<p>집에서 돌린 Qwen 세 모델은 공개 모델이라, 여러 업체가 클라우드에서 돌려 주고 값을 받습니다. 두 곳을 봤습니다.</p>
+<ul>
+<li><strong><a href="https://openrouter.ai">OpenRouter</a>는</strong> 여러 업체의 API를 한곳에서 부르게 해 주는 중개 서비스다. 같은 모델에도 값이 다른 업체가 여럿 붙어 있다. 공개 API에서 이날 값을 읽었다.</li>
+<li><strong><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud Model Studio</a>는</strong> Qwen을 만든 Alibaba가 직접 파는 API다. <span class="nb">국제(싱가포르)</span> 지역 값이고, <span class="nb">Qwen3.5</span> 9B는 목록에 없었다.</li>
+</ul>
+<p>모두 토큰 백만 개당 값이고, 첫 줄은 2편에서 잰 집 전기 요금입니다. <span class="nb">「OpenRouter」</span> 줄은 모델 페이지에 대표로 보이는 값, <span class="nb">「최저」</span> 줄은 OpenRouter에서 읽기 값이 가장 싼 곳의 값입니다. 가장 싼 곳은 모델을 4비트로 줄여 돌리거나, 요청 처리 순서를 뒤로 <span class="nb">미루는(flex)</span> 대신 값을 낮춘 곳이었습니다. <span class="nb">Qwen3.6은</span> 12곳, <span class="nb">Qwen3.5</span> 9B는 10곳, <span class="nb">Qwen3.8은</span> 25곳이 값을 걸어 두고 있었습니다.</p>
+<p>읽는 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>어디</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 전기</td>
+<td><span class="nb">4~8원</span></td>
+<td><span class="nb">10~13원</span></td>
+<td><span class="nb">35~52원</span></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>133원</td>
+<td>113원</td>
+<td>80원</td>
+</tr>
+<tr>
+<td>최저</td>
+<td>67원</td>
+<td>55원</td>
+<td>47원</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td>500원</td>
+<td>—</td>
+<td>667원</td>
+</tr>
+</tbody>
+</table></div>
+<p>쓰는 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>어디</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 전기</td>
+<td><span class="nb">62~89원</span></td>
+<td><span class="nb">122~151원</span></td>
+<td><span class="nb">184~249원</span></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td><span class="nb">1,187원</span></td>
+<td>167원</td>
+<td><span class="nb">2,614원</span></td>
+</tr>
+<tr>
+<td>최저</td>
+<td>934원</td>
+<td>80원</td>
+<td><span class="nb">2,001원</span></td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td><span class="nb">3,001원</span></td>
+<td>—</td>
+<td><span class="nb">4,001원</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>읽기는 클라우드도 쌌다.</strong> <span class="nb">Qwen3.8을</span> 가장 싼 곳에서 읽히면 47원으로, 집에서 읽는 <span class="nb">35~52원과</span> 비슷했다.</li>
+<li><strong>쓰기는 집이 훨씬 쌌다.</strong> OpenRouter 값이 집 전기의 <span class="nb">Qwen3.6은</span> <span class="nb">13~19배,</span> <span class="nb">Qwen3.8은</span> <span class="nb">10~14배였다.</span></li>
+<li><strong><span class="nb">Qwen3.5</span> 9B만 예외였다.</strong> 작은 모델이라 클라우드의 쓰기 값도 싸서, 가장 싼 곳의 80원이 집에서 쓰는 <span class="nb">122~151원보다</span> 쌌다.</li>
+<li><strong>같은 모델도 어디서 빌리느냐에 따라 값이 크게 달랐다.</strong> Alibaba의 읽기 값은 OpenRouter 최저의 <span class="nb">7.5~14배였다.</span></li>
+</ul>
+<h3 id="claude-api">Claude API</h3>
+<p>Anthropic의 <a href="https://platform.claude.com/docs/en/about-claude/pricing">가격표</a>입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>읽기</th>
+<th>쓰기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Haiku <span class="nb">5.5</span></td>
+<td>133원</td>
+<td>667원</td>
+</tr>
+<tr>
+<td>Claude Sonnet <span class="nb">5.5</span></td>
+<td><span class="nb">2,667원</span></td>
+<td><span class="nb">13,337원</span></td>
+</tr>
+<tr>
+<td>Claude Opus <span class="nb">5.5</span></td>
+<td><span class="nb">5,335원</span></td>
+<td><span class="nb">26,674원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Haiku <span class="nb">5.5의</span> 값은 입력이 10만 토큰을 넘지 않는 요청의 값이고, 넘으면 다섯 배가 됩니다. 셋 모두 Qwen보다 훨씬 큰 모델이라 같은 자리에 놓고 품질을 견줄 수는 없습니다. 다만 앞에서 잰 대로 한국어 글은 토큰이 <span class="nb">1.8배</span> 많이 나오므로, 같은 글로 따지면 Haiku <span class="nb">5.5의</span> 읽기 값은 Qwen 토큰 기준으로 백만 개에 240원쯤입니다.</p>
+<p>OpenAI는 <span class="nb">GPT-6</span> 계열에서 가장 싼 <code><span class="nb">gpt-6-luna</span></code>가 Haiku <span class="nb">5.5와</span> 같은 133원과 667원, 중간인 <code><span class="nb">gpt-6.2-sol</span></code>이 Sonnet <span class="nb">5.5와</span> 같은 <span class="nb">2,667원과</span> <span class="nb">13,337원이었습니다(</span><a href="https://developers.openai.com/api/docs/pricing">가격표</a><span class="nb">).</span> <span class="nb">GPT-6</span> 계열의 토크나이저를 확인하지 못해, 아래 계산에서는 참고로만 둡니다.</p>
+<h2 id="요청-하나에-드는-값">요청 하나에 드는 값</h2>
+<p>2편과 같은 요청 하나, 곧 <span class="nb">8,278토큰(Qwen</span> <span class="nb">기준)짜리</span> 글을 읽고 300토큰짜리 답을 쓰는 값입니다. 클라우드는 앞에서 잰 각 서비스의 토큰 수로 셌습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>어디</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 전기</td>
+<td><span class="nb">0.07원</span></td>
+<td><span class="nb">0.13원</span></td>
+<td><span class="nb">0.35원</span></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td><span class="nb">1.46원</span></td>
+<td><span class="nb">0.99원</span></td>
+<td><span class="nb">1.45원</span></td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td><span class="nb">5.04원</span></td>
+<td>—</td>
+<td><span class="nb">6.72원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>같은 요청을 Claude에 보내면 <span class="nb">14,903토큰을</span> 읽고 586토큰을 쓰므로 Haiku <span class="nb">5.5는</span> <span class="nb">2.38원,</span> Sonnet <span class="nb">5.5는</span> <span class="nb">47.6원,</span> Opus <span class="nb">5.5는</span> <span class="nb">95.1원입니다.</span></p>
+<p>같은 Qwen 모델끼리는 OpenRouter 값이 집 전기의 <span class="nb">4~20배였습니다.</span> 글이 길어지면 이 차이가 줄었습니다. 클라우드는 글이 길어져도 토큰 하나의 값이 그대로인데, 집에서는 2편에서 본 대로 글이 길수록 토큰 하나에 드는 전기가 늘었기 때문입니다. <span class="nb">24,938토큰짜리</span> 글에서는 <span class="nb">Qwen3.6이</span> 17배, <span class="nb">Qwen3.8이</span> 2배였습니다. <span class="nb">Qwen3.8은</span> 2편에서 본 대로 긴 글에서 크게 느려졌습니다.</p>
+<h2 id="한-달에-드는-값">한 달에 드는 값</h2>
+<p>2편과 같이 <span class="nb">8,278토큰짜리</span> 글을 읽고 300토큰으로 답하는 일을 하루 100번, 30일 동안 시킨다고 해 보겠습니다. 집 전기에는 질문이 없어도 켜 두는 값 714원을 더했습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>어디</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 전기</td>
+<td>934원</td>
+<td><span class="nb">1,114원</span></td>
+<td><span class="nb">1,771원</span></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td><span class="nb">4,380원</span></td>
+<td><span class="nb">2,965원</span></td>
+<td><span class="nb">4,340원</span></td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td><span class="nb">15,121원</span></td>
+<td>—</td>
+<td><span class="nb">20,162원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Claude로는 Haiku <span class="nb">5.5가</span> <span class="nb">7,135원,</span> Sonnet <span class="nb">5.5가</span> <span class="nb">142,703원,</span> Opus <span class="nb">5.5가</span> <span class="nb">285,406원입니다.</span></p>
+<h3 id="하루-몇-번부터-집이-싼가">하루 몇 번부터 집이 싼가</h3>
+<p>클라우드는 쓰지 않으면 0원이지만, 집은 켜 두기만 해도 한 달에 714원이 듭니다. 요청이 적으면 클라우드가 싸고, 많아지면 요청마다 아끼는 값이 714원을 넘어서 집이 싸집니다. 같은 요청으로 그 경계를 하루 요청 수로 셌습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>견준 곳</th>
+<th><span class="nb">Qwen3.6</span> 35B</th>
+<th><span class="nb">Qwen3.5</span> 9B</th>
+<th><span class="nb">Qwen3.8</span> 27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td>17번</td>
+<td>28번</td>
+<td>22번</td>
+</tr>
+<tr>
+<td>최저</td>
+<td>31번</td>
+<td>69번</td>
+<td>38번</td>
+</tr>
+<tr>
+<td>Alibaba</td>
+<td>5번</td>
+<td>—</td>
+<td>4번</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 Mac mini처럼 웹 UI 같은 다른 서비스 때문에 어차피 켜 두는 기계라면, 켜 두는 값은 LLM의 몫이 아닙니다. 그러면 첫 요청부터 집이 쌉니다.</p>
+<p>다만 여기까지는 전기 요금만 넣은 값입니다. 하루 100번을 시켜도 <span class="nb">Qwen3.6으로</span> 아끼는 돈은 OpenRouter 값과 견줘 한 달 <span class="nb">3,446원입니다.</span> Mac mini를 사는 데 든 돈을 이만큼씩 갚으려면 오래 걸립니다. 그 계산은 다음 편에서 합니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>같은 한국어 글을 Claude는 Qwen보다 <span class="nb">1.8배</span> 많은 토큰으로 셌다.</strong> OpenAI의 공개 토크나이저는 <span class="nb">1.05배쯤이었다.</span> 백만 토큰당 값만 견주면 이 차이를 놓친다.</li>
+<li><strong>읽기는 클라우드도 쌌다.</strong> 가장 싼 곳에서 <span class="nb">Qwen3.8로</span> 읽히는 값은 집 전기와 비슷했다.</li>
+<li><strong>쓰기는 집이 쌌다.</strong> <span class="nb">Qwen3.6과</span> <span class="nb">Qwen3.8로</span> 쓰는 값은 OpenRouter 값보다 <span class="nb">10~19배</span> 쌌다. 작은 <span class="nb">Qwen3.5</span> 9B만 가장 싼 곳이 집보다 쌌다.</li>
+<li><strong>요청 하나의 값은 작았다.</strong> 8천 토큰짜리 글을 읽고 답하는 데 집 전기 <span class="nb">0.07~0.35원,</span> OpenRouter <span class="nb">1~1.5원,</span> Claude Haiku <span class="nb">5.5</span> <span class="nb">2.4원,</span> Sonnet <span class="nb">5.5</span> 48원이었다.</li>
+<li><strong>켜 두는 값까지 넣으면 하루 <span class="nb">17~28번부터</span> 집이 쌌다.</strong> OpenRouter 값과 견준 것이고, 차이는 한 달에 몇천 원이다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-mu8tvi"><h3 id="note-mu8tvi">이번 계산의 한계</h3><ul>
+<li>가격은 2026년 12월 1일 값이다. OpenRouter는 업체마다 값이 자주 바뀌고, 할인 중인 곳도 있었다.</li>
+<li>부가가치세와 카드 해외 결제 수수료는 넣지 않았다. 한국에서 결제하면 부가가치세 <span class="nb">10%가</span> 붙는 서비스가 <span class="nb">있고(Google</span> Cloud는 공식 안내에 적어 <span class="nb">두었다),</span> Anthropic과 OpenAI의 한국 부가가치세 안내는 찾지 못했다.</li>
+<li>품질과 속도는 견주지 않았다. 같은 이름의 모델이라도 클라우드에서는 4비트나 8비트로 줄여 돌리는 곳이 많아, 집에서 돌린 판과 꼭 같지 않다.</li>
+<li>캐시는 넣지 않았다. 같은 글을 되풀이해 읽히면 입력 값보다 훨씬 싼 캐시 값을 받는 클라우드가 많고, 집에서도 엔진이 읽은 결과를 다시 써서 시간과 전기를 아낀다.</li>
+<li>Claude 토큰은 Claude Code를 거쳐 잰 값이고, 답의 토큰 비율은 답 하나로 쟀다.</li>
+<li>집 전기는 2단계 요금이다. 1단계 집은 <span class="nb">0.59배,</span> 3단계 집은 <span class="nb">1.41배를</span> 하면 되고, 그만큼 <span class="nb">「하루</span> 몇 <span class="nb">번」의</span> 경계도 움직인다.</li>
+</ul></aside>
+<p>다음 편에서는 Mac mini를 사는 데 든 돈까지 넣습니다. 기계값을 몇 년에 나눠 갚는다고 보고, 하루 몇 번을 써야 클라우드와 본전이 되는지 셉니다.</p>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-01"><li><time class="measured" datetime="2026-12-01T23:06+09:00"><span class="nb">23:06</span></time><span class="trail__what">Anthropic 가격표와 OpenRouter 공개 API에서 이날 값을 읽음</span><code class="trail__got"><span class="nb">Qwen3.6</span> 12곳, <span class="nb">Qwen3.5</span> 9B 10곳, <span class="nb">Qwen3.8</span> 25곳</code></li><li><time class="measured" datetime="2026-12-01T23:07+09:00"><span class="nb">23:07</span></time><span class="trail__what">Mac mini에 tiktoken <span class="nb">0.14.0을</span> 설치</span><code class="trail__got"><span class="nb">o200k_base</span></code></li><li><time class="measured" datetime="2026-12-01T23:08+09:00"><span class="nb">23:08</span></time><span class="trail__what">2편의 글 다섯 가지를 OpenAI 토크나이저로 셈</span><code class="trail__got"><span class="nb">8,278</span> → <span class="nb">8,680토큰</span></code></li><li><time class="measured" datetime="2026-12-01T23:08+09:00"><span class="nb">23:08</span></time><span class="trail__what">Claude Code로 Haiku <span class="nb">5.5와</span> Sonnet <span class="nb">5.5에</span> 같은 글을 보내 입력 토큰을 셈</span><code class="trail__got"><span class="nb">8,278</span> → <span class="nb">14,903,</span> <span class="nb">14,943토큰</span></code></li><li><time class="measured" datetime="2026-12-01T23:09+09:00"><span class="nb">23:09</span></time><span class="trail__what"><span class="nb">Qwen3.5</span> 9B로 300토큰짜리 답을 하나 받아 세 토크나이저로 셈</span><code class="trail__got">300 → 338, 586토큰</code></li><li><time class="measured" datetime="2026-12-01T23:11+09:00"><span class="nb">23:11</span></time><span class="trail__what">한국은행 경제통계시스템에서 이날 환율을 읽음</span><code class="trail__got">1달러 <span class="nb">1,333.7원</span></code></li></ol></div><nav class="pager" aria-label="다른 글"><a href="/#series-local-cost"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/local-cost-04-payback/" class="pager__next"><small>다음 글</small><strong>4편 Mac mini 값까지 넣으면 하루 몇 번을 써야 본전인가</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이번에-할-일">이번에 할 일</a></li><li><a href="#클라우드는-토큰으로-받는다">클라우드는 토큰으로 받는다</a></li><li><a href="#같은-글-다른-토큰-수">같은 글, 다른 토큰 수</a></li><li><a href="#클라우드-값">클라우드 값</a></li><li><a href="#요청-하나에-드는-값">요청 하나에 드는 값</a></li><li><a href="#한-달에-드는-값">한 달에 드는 값</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

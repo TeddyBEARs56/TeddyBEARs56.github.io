@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>전기를 아끼는 설정은 얼마나 아낄까 | Cyborg</title><meta name="description" content="로컬 LLM 손익 계산 5편. Mac mini(M4, 메모리 24GB)에서 모델 내려 두기, 저전력 모드, 작은 모델, 생각 끄기가 전기를 얼마나 아끼는지 쟀습니다. 저전력 모드는 8천 토큰짜리 요청 하나에 더 쓰는 전기를 44~46% 줄이고 걸리는 시간을 1.4~1.5배로 늘렸으며, 번역문은 한 글자도 바뀌지 않았습니다. 모델을 내려 둬도 쉴 때 전력은 그대로였습니다. 재다 보니 1~4편에서 쉴 때 4W 안팎이라고 쓴 값에는 다른 컴퓨터가 3초마다 상태를 읽어 간 몫 1.4W 안팎이 섞여 있었고, 읽기를 멈추고 재면 2.55W였습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/local-cost-05-saving/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="전기를 아끼는 설정은 얼마나 아낄까 | Cyborg"><meta property="og:description" content="로컬 LLM 손익 계산 5편. Mac mini(M4, 메모리 24GB)에서 모델 내려 두기, 저전력 모드, 작은 모델, 생각 끄기가 전기를 얼마나 아끼는지 쟀습니다. 저전력 모드는 8천 토큰짜리 요청 하나에 더 쓰는 전기를 44~46% 줄이고 걸리는 시간을 1.4~1.5배로 늘렸으며, 번역문은 한 글자도 바뀌지 않았습니다. 모델을 내려 둬도 쉴 때 전력은 그대로였습니다. 재다 보니 1~4편에서 쉴 때 4W 안팎이라고 쓴 값에는 다른 컴퓨터가 3초마다 상태를 읽어 간 몫 1.4W 안팎이 섞여 있었고, 읽기를 멈추고 재면 2.55W였습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/local-cost-05-saving/"><meta property="article:published_time" content="2026-12-03T06:38:00.000Z"><meta property="article:modified_time" content="2026-12-03T06:38:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"전기를 아끼는 설정은 얼마나 아낄까","description":"로컬 LLM 손익 계산 5편. Mac mini(M4, 메모리 24GB)에서 모델 내려 두기, 저전력 모드, 작은 모델, 생각 끄기가 전기를 얼마나 아끼는지 쟀습니다. 저전력 모드는 8천 토큰짜리 요청 하나에 더 쓰는 전기를 44~46% 줄이고 걸리는 시간을 1.4~1.5배로 늘렸으며, 번역문은 한 글자도 바뀌지 않았습니다. 모델을 내려 둬도 쉴 때 전력은 그대로였습니다. 재다 보니 1~4편에서 쉴 때 4W 안팎이라고 쓴 값에는 다른 컴퓨터가 3초마다 상태를 읽어 간 몫 1.4W 안팎이 섞여 있었고, 읽기를 멈추고 재면 2.55W였습니다.","datePublished":"2026-12-03T06:38:00.000Z","dateModified":"2026-12-03T06:38:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/local-cost-05-saving/","mainEntityOfPage":"https://teddybears56.github.io/posts/local-cost-05-saving/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-local-cost">연재</a></li><li>5편</li></ol></nav><h1 id="post-title">전기를 아끼는 설정은 얼마나 아낄까</h1><p class="post__lead">4편까지 셈해 보니 Mac mini의 전기 요금은 기계값보다 훨씬 작았습니다. 마지막 편에서는 그 전기 요금을 줄인다는 설정 네 가지를 재고, 재다가 찾은, <span class="nb">1~4편의</span> 쉴 때 전력에 섞여 있던 몫도 짚습니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-03"><span class="nb">2026-12-03</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 12분</dd></div></dl></header><div class="prose"><h2 id="이번에-할-일">이번에 할 일</h2>
+<p><a href="/posts/local-cost-04-payback/">4편</a>까지 셈해 보니 Mac mini의 전기 요금은 기계값보다 훨씬 작았습니다. 켜 두기만 해도 드는 요금이 한 달 714원이었고, 기계값을 3년에 나눠 갚는 몫은 <span class="nb">41,389원이었습니다.</span> 그래도 늘 켜 두는 기계라, 설정 하나로 줄일 수 있다면 줄이는 편이 낫습니다. 이번에는 흔히 권하는 설정 네 가지가 전기를 얼마나 아끼는지 잽니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th>무엇을 보나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모델 내려 두기</td>
+<td>쉴 때 전력, 다시 올릴 때 드는 전기</td>
+</tr>
+<tr>
+<td>저전력 모드</td>
+<td>일할 때 전력, 걸리는 시간, 결과가 바뀌는지</td>
+</tr>
+<tr>
+<td>작은 모델</td>
+<td>요청 하나의 전기와 번역 품질</td>
+</tr>
+<tr>
+<td>생각 끄기</td>
+<td>같은 질문에 드는 전기</td>
+</tr>
+</tbody>
+</table></div>
+<p>재다가 <span class="nb">1~4편의</span> 쉴 때 전력에 다른 것이 섞여 있었던 것을 찾았습니다. 그것부터 짚습니다. 끝에는 4편에서 말한 대로 한 해 요금을 모으고, 다섯 편을 한 표로 정리합니다.</p>
+<h2 id="잰-방법">잰 방법</h2>
+<p>1편과 같은 Mac <span class="nb">mini(M4,</span> 메모리 <span class="nb">24GB)에서</span> Ollama <span class="nb">0.40.16과</span> macmon <span class="nb">0.12.2로</span> 쟀습니다. 전력은 <span class="nb">0.25초마다</span> 읽은 시스템 전체 <span class="nb">전력(</span><code><span class="nb">sys_power</span></code><span class="nb">)입니다.</span> 견줄 때는 2편과 같이 <strong>일을 시켜서 더 쓴 전기를</strong> 씁니다. 일하는 동안의 전력에서 쉴 때의 전력을 빼고 걸린 시간을 곱한 값입니다. 요금은 한전 주택용 <span class="nb">2단계(1kWh에</span> <span class="nb">258원)로</span> 셉니다.</p>
+<p>12월 3일에 두 번 나눠 쟀습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>차례</th>
+<th>시각</th>
+<th>무엇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차</td>
+<td><span class="nb">00:54~02:21</span></td>
+<td>모델 내려 두기, 작은 모델, 번역, 생각 끄기</td>
+</tr>
+<tr>
+<td>2차</td>
+<td><span class="nb">13:48~15:02</span></td>
+<td>상태 읽기가 있을 때와 없을 때, 저전력 모드로 같은 요청과 번역</td>
+</tr>
+</tbody>
+</table></div>
+<p>1차는 저전력 모드를 끈 채로, 2차의 요청과 번역은 저전력 모드를 켠 채로 쟀습니다.</p>
+<ul>
+<li><strong>요청:</strong> 2편, 4편과 같은 모양입니다. <span class="nb">8,276토큰(Qwen</span> 기준, 2편은 <span class="nb">8,278토큰)짜리</span> 글을 읽고 300토큰으로 답합니다. 모델마다 디스크에서 올리면서 한 번, 올라가 있는 채로 두 번 보냈습니다. 표의 값은 올라가 있는 채로 보낸 두 번의 평균입니다.</li>
+<li><strong>번역:</strong> <a href="/posts/korean-llm-08-translation/">국산 LLM 견주기 8편</a>의 FLORES 문장 <span class="nb">100개(영어→한국어</span> 50개, <span class="nb">한국어→영어</span> <span class="nb">50개)를</span> 같은 지시문으로, temperature 0에 생각을 끄고 번역하게 했습니다. 점수는 8편과 같이 <span class="nb">chrF++입니다.</span></li>
+<li><strong>생각 끄기:</strong> 전기 요금 계산, 짧은 Python 함수, 짧은 설명, 문장 다듬기의 네 질문을 생각을 끄고 한 번, 켜고 한 번 물었습니다.</li>
+</ul>
+<p>저전력 모드는 관리자 <span class="nb">권한(sudo)이</span> 있어야 켜고 끌 수 있습니다. 측정 스크립트가 신호 파일을 남기면, 미리 관리자 권한으로 띄워 둔 작은 스크립트가 켜고, 일이 끝나면 끄게 했습니다.</p>
+<h2 id="먼저-짚을-것-쉴-때-4w-가운데-14w는-상태-창의-몫이었다">먼저 짚을 것: 쉴 때 4W 가운데 <span class="nb">1.4W는</span> 상태 창의 몫이었다</h2>
+<p><a href="/posts/local-cost-01-power/">1편</a>에서 아무것도 하지 않는 Mac mini는 <span class="nb">3.85W를</span> 썼습니다. 2편부터 4편까지는 이 값으로 <span class="nb">「켜</span> 두기만 해도 드는 <span class="nb">요금」</span> 한 달 714원을 셌습니다. 이번 1차 측정에서도 쉴 때는 <span class="nb">4.0W였습니다.</span></p>
+<p>그런데 쉴 때의 전력이 고르지 않았습니다. 센서 값이 3초를 한 주기로 5W 남짓, <span class="nb">3.3W</span> 안팎, <span class="nb">2.5W</span> 근처를 차례로 오갔고, 표준편차가 1W를 넘었습니다. 아무 일도 하지 않는데 CPU가 <span class="nb">0.7W</span> 넘게 쓰고 있었습니다.</p>
+<p>3초라는 주기에 짚이는 것이 있었습니다. 다른 컴퓨터에 띄워 둔 <strong>상태 창입니다.</strong> 이 Mac mini와 노트북의 GPU, 메모리, 돌고 있는 모델을 보여 주는 창으로, 3초마다 SSH로 접속해 <code>top</code>, <code>ps</code> 같은 명령 몇 개와 Ollama 상태 조회를 돌립니다. 1차 측정 내내 이 창이 열려 있었습니다.</p>
+<p>2차 측정에서는 모델을 모두 내린 채 두 가지를 10분씩 쟀습니다. 먼저 상태 창이 Mac mini를 읽지 않게 멈춘 채 쉬고, 다음에는 창과 같은 읽기를 스크립트로 3초마다 돌리며 쉬었습니다. 2차 측정 내내 창 자신은 멈춰 있었습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상태 읽기</th>
+<th>평균</th>
+<th>중앙값</th>
+<th>표준편차</th>
+<th>CPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>없음</td>
+<td><span class="nb">2.55W</span></td>
+<td><span class="nb">2.53W</span></td>
+<td><span class="nb">0.08W</span></td>
+<td><span class="nb">0.02W</span></td>
+</tr>
+<tr>
+<td>3초마다</td>
+<td><span class="nb">3.97W</span></td>
+<td><span class="nb">3.53W</span></td>
+<td><span class="nb">1.13W</span></td>
+<td><span class="nb">0.79W</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>읽기를 멈추니 쉴 때 전력이 <span class="nb">2.55W로,</span> <span class="nb">1.42W</span> 낮았습니다.</strong> 값이 거의 흔들리지 않았고, CPU는 <span class="nb">0.02W였습니다.</span> 스크립트로 3초마다 읽은 10분은 <span class="nb">3.97W로,</span> 1차에서 창이 실제로 읽어 가던 때의 <span class="nb">4.00W와</span> 같았습니다.</p>
+<p>1편과 2편의 원래 기록도 다시 봤습니다. 쉴 때 가장 낮은 값이 <span class="nb">2.52~2.65W였고,</span> 표준편차는 <span class="nb">0.8~1.2W,</span> CPU는 <span class="nb">0.6~0.8W로</span> 3초마다 읽을 때와 같은 모양이었습니다. 기록의 모양으로 보아 1편과 2편 때도 이 창이 열려 있었습니다. <span class="nb">1~4편의</span> 쉴 때 전력은 <strong>상태 창이 3초마다 읽어 가는 Mac mini의 값이었습니다.</strong> 창 없이 켜 둔 Mac mini로 셈하면 이렇게 바뀝니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>편</th>
+<th>쓴 값</th>
+<th>창을 뺀 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1편</td>
+<td>쉴 때 4W 안팎</td>
+<td><span class="nb">2.55W</span></td>
+</tr>
+<tr>
+<td>2편</td>
+<td>켜 두기만 한 달 714원</td>
+<td>473원</td>
+</tr>
+<tr>
+<td>3편</td>
+<td>하루 <span class="nb">17~28번부터</span> 집이 쌈</td>
+<td><span class="nb">11~18번</span></td>
+</tr>
+<tr>
+<td>4편</td>
+<td>기계값이 켜 두는 전기의 58배</td>
+<td>87배</td>
+</tr>
+<tr>
+<td>4편</td>
+<td>하루 100번이면 36년</td>
+<td><span class="nb">33.7년</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>2편에서 1단계와 3단계 요금으로 센 <span class="nb">「켜</span> 두기만 한 <span class="nb">달」</span> <span class="nb">419~1,004원은</span> <span class="nb">277~665원이</span> 됩니다. 3편에서 하루 100번 시킬 때 OpenRouter보다 아끼던 한 달 <span class="nb">3,446원은</span> <span class="nb">3,687원이</span> 됩니다. 4편의 본전 횟수는 켜 두는 전기가 갚을 값의 <span class="nb">2~3%라서</span> <span class="nb">1%</span> 안쪽만 줄어듭니다. OpenRouter와 견준 <span class="nb">Qwen3.6</span> 35B가 3년이면 하루 <span class="nb">1,012번에서</span> <span class="nb">1,006번,</span> 5년이면 614번에서 608번이 됩니다.</p>
+<p><strong>일을 시켜서 더 쓴 전기는 거의 바뀌지 않는 것으로 봅니다.</strong> 일하는 동안에도 같은 창이 열려 있었고, 2편부터는 일할 때 전력에서 창이 열린 채 잰 쉴 때 전력을 뺐기 때문입니다. 일하는 동안 창이 더한 전력은 따로 재지 못했지만, 그 몫이 0이었다고 해도 더 쓴 전기는 <span class="nb">5%</span> 안쪽으로만 커집니다. 토큰 백만 개의 <span class="nb">요금(2편)과</span> 요청 하나의 <span class="nb">값(3편)도</span> 그 안에서 움직입니다.</p>
+<p>1편에서는 <span class="nb">3.85W가</span> Apple이 콘센트에서 잰 4W와 거의 같다고 썼습니다. 센서 값은 Mac 안에서 잰 값이라, 콘센트에서는 전원부에서 잃는 만큼 더 나올 수 있습니다. <span class="nb">2.55W가</span> 콘센트에서 얼마인지는 콘센트 전력계가 없어 재지 못했습니다.</p>
+<p>상태 창의 3초 읽기는 한 달에 <span class="nb">1.02kWh,</span> 264원어치 전기를 썼습니다. 한 해로는 <span class="nb">3,209원입니다.</span> 평소처럼 창을 열어 두면 한 달 473원에 이 264원이 더해집니다. 지금은 Mac mini의 전력을 재는 동안에만 창이 Mac mini를 읽지 않게 바꿔 두었습니다.</p>
+<h2 id="모델-내려-두기-전기는-아끼지-못했다">모델 내려 두기: 전기는 아끼지 못했다</h2>
+<p>1편에서 모델을 올려 둔 채 쉬어도 전력이 그대로인 것을 봤습니다. 이번에도 같았습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>쉴 때</th>
+<th>모델 없음</th>
+<th><span class="nb">Qwen3.8</span> 27B 올려 둠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차, 3초마다 읽음</td>
+<td><span class="nb">4.01W</span></td>
+<td><span class="nb">4.00W</span></td>
+</tr>
+<tr>
+<td>2차, 읽기 없음</td>
+<td><span class="nb">2.55W</span></td>
+<td><span class="nb">2.57W</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>2차는 저전력 모드를 켠 채였지만, 아래에서 보듯 저전력 모드는 쉴 때 전력을 바꾸지 않았습니다.</p>
+<p>내려 두면 다음 요청 때 모델을 다시 올려야 합니다. 1차에서 <span class="nb">Qwen3.8</span> 27B, <span class="nb">Qwen3.6</span> 35B, <span class="nb">Qwen3.5</span> 9B가 모델을 올리면서 받은 요청은 이미 올라가 있을 때 받은 요청보다 <span class="nb">2~11초</span> 더 걸리고, 전기를 <span class="nb">0.01~0.09Wh</span> 더 썼습니다. 원으로는 많아야 <span class="nb">0.02원입니다.</span></p>
+<p><strong>이 Mac mini에서 모델을 내려 두는 것은 전기를 아끼지 못했습니다.</strong> 쉴 때는 그대로이고, 다시 올릴 때 조금 더 씁니다. 모델을 내리는 까닭은 전기가 아니라 메모리입니다. <span class="nb">Qwen3.8</span> 27B를 올려 두면 모델이 없을 때 <span class="nb">8.5GB이던</span> 메모리 사용량이 21GB를 넘고, 스왑도 1GB에서 2GB로 늘었습니다. 다른 서비스가 메모리를 써야 할 때 내리면 됩니다.</p>
+<p>Ollama는 마지막 요청 뒤 정해진 시간이 지나면 모델을 내립니다. 기본값은 5분이고, 요청의 <code><span class="nb">keep_alive</span></code>나 환경 변수 <code><span class="nb">OLLAMA_KEEP_ALIVE</span></code>로 바꿉니다.</p>
+<h2 id="저전력-모드-같은-일에-더-쓰는-전기가-4446-줄었다">저전력 모드: 같은 일에 더 쓰는 전기가 <span class="nb">44~46%</span> 줄었다</h2>
+<p>macOS의 저전력 모드는 칩의 클럭을 낮춰 전력을 줄입니다. 화면 없이 쓰는 Mac mini에서는 <code>pmset</code>으로 켜고 끌 수 있습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>Mac mini에서, 저전력 모드를 켜고 확인한 뒤 끄기</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">sudo</span><span style="color:var(--astro-code-token-string)"> pmset</span><span style="color:var(--astro-code-token-string)"> -a</span><span style="color:var(--astro-code-token-string)"> lowpowermode</span><span style="color:var(--astro-code-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">pmset</span><span style="color:var(--astro-code-token-string)"> -g</span><span style="color:var(--astro-code-token-keyword)"> |</span><span style="color:var(--astro-code-token-function)"> grep</span><span style="color:var(--astro-code-token-string)"> lowpowermode</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">sudo</span><span style="color:var(--astro-code-token-string)"> pmset</span><span style="color:var(--astro-code-token-string)"> -a</span><span style="color:var(--astro-code-token-string)"> lowpowermode</span><span style="color:var(--astro-code-token-constant)"> 0</span></span></code></pre></figure>
+<p>쉴 때는 바뀌지 않았습니다. 저전력 모드를 켜고 쉰 10분이 <span class="nb">2.55W로,</span> 끄고 쉰 10분과 같았습니다.</p>
+<p>일할 때는 크게 바뀌었습니다. <span class="nb">1차(끔)와</span> <span class="nb">2차(켬)에서</span> 같은 8천 토큰짜리 요청을 보냈습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>저전력 모드</th>
+<th>걸린 시간</th>
+<th>더 쓴 전기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>끔</td>
+<td>167초</td>
+<td><span class="nb">1.44Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>켬</td>
+<td>244초</td>
+<td><span class="nb">0.78Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td>끔</td>
+<td>33초</td>
+<td><span class="nb">0.28Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td>켬</td>
+<td>46초</td>
+<td><span class="nb">0.16Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 9B</td>
+<td>끔</td>
+<td>59초</td>
+<td><span class="nb">0.53Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 9B</td>
+<td>켬</td>
+<td>87초</td>
+<td><span class="nb">0.29Wh</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>전력은 35W 안팎에서 <span class="nb">14~15W로</span> 절반 아래가 됐습니다.</strong> 일하는 동안 GPU 클럭이 <span class="nb">1.5GHz</span> 안팎에서 <span class="nb">0.6~1.1GHz로</span> 내려갔고, CPU 온도는 가장 높을 때 <span class="nb">67~89℃에서</span> <span class="nb">55~59℃로</span> 내려갔습니다.</li>
+<li><strong>시간은 <span class="nb">1.4~1.5배로</span> 늘었습니다.</strong> 초당 읽는 토큰이 <span class="nb">30~33%,</span> 쓰는 토큰이 <span class="nb">20~37%</span> 줄었습니다. <span class="nb">Qwen3.8</span> 27B는 초당 <span class="nb">10.9토큰을</span> 쓰다가 <span class="nb">6.8토큰을</span> 썼습니다.</li>
+<li><strong>전력이 줄어든 몫이 시간이 늘어난 몫보다 커서, 같은 일에 더 쓴 전기는 <span class="nb">44~46%</span> 줄었습니다.</strong></li>
+</ul>
+<p>번역도 같았습니다. FLORES 문장 100개를 번역하는 데 <span class="nb">Qwen3.5</span> 9B는 203초에서 299초로 늘고 <span class="nb">1.62Wh에서</span> <span class="nb">0.94Wh로,</span> <span class="nb">Qwen3.6</span> 35B는 162초에서 216초로 늘고 <span class="nb">1.19Wh에서</span> <span class="nb">0.69Wh로</span> 줄었습니다. 둘 다 <span class="nb">42%</span> 줄었습니다. <strong>번역문 200개는 저전력 모드를 끄고 번역한 것과 한 글자도 다르지 않았습니다.</strong> 같은 입력에 같은 답을 내도록 temperature 0으로 번역하게 했으니, 저전력 모드는 느려지기만 하고 답을 바꾸지 않은 것입니다.</p>
+<p>8천 토큰짜리 요청을 하루 100번 시키면, 더 드는 요금이 한 달에 <span class="nb">Qwen3.6</span> 35B는 218원에서 120원으로, <span class="nb">Qwen3.8</span> 27B는 <span class="nb">1,117원에서</span> 606원으로 줄어듭니다. 대신 하루에 처리할 수 있는 요청이 <span class="nb">30%쯤</span> 줄어듭니다. 하루 24시간 쉬지 않고 돌릴 때 <span class="nb">Qwen3.6</span> 35B는 1차의 33초로 셈한 <span class="nb">2,622번에서</span> <span class="nb">1,874번이</span> 됩니다. 4편에서 3년에 본전을 내려면 하루 <span class="nb">1,000번</span> 남짓이 필요했으니, 그 안에는 들어옵니다.</p>
+<p>느려지는 것이 문제라면 대화하듯 쓸 때가 문제입니다. <span class="nb">Qwen3.8</span> 27B가 초당 <span class="nb">6.8토큰으로</span> 답을 쓰면, 300토큰짜리 답에 44초가 걸립니다. 밤사이 몰아서 시키는 번역이나 요약처럼 기다려도 되는 일에 잘 맞습니다.</p>
+<h2 id="작은-모델-전기는-줄었지만-번역-점수도-내려갔다">작은 모델: 전기는 줄었지만 번역 점수도 내려갔다</h2>
+<p>같은 8천 토큰짜리 요청을 <span class="nb">Qwen3.5의</span> 작은 모델들에도 보내고, 같은 FLORES 문장을 번역하게 했습니다. 모두 1차, 저전력 모드를 끈 값입니다. 번역 점수는 <span class="nb">chrF++로,</span> 높을수록 정답 번역에 가깝습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>더 쓴 전기</th>
+<th><span class="nb">영→한</span></th>
+<th><span class="nb">한→영</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3.5</span> <span class="nb">0.8B</span></td>
+<td><span class="nb">0.06Wh</span></td>
+<td><span class="nb">9.4</span></td>
+<td><span class="nb">45.4</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 2B</td>
+<td><span class="nb">0.12Wh</span></td>
+<td><span class="nb">24.6</span></td>
+<td><span class="nb">51.8</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 4B</td>
+<td><span class="nb">0.31Wh</span></td>
+<td><span class="nb">30.2</span></td>
+<td><span class="nb">56.0</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 9B</td>
+<td><span class="nb">0.53Wh</span></td>
+<td><span class="nb">34.5</span></td>
+<td><span class="nb">57.3</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td><span class="nb">0.28Wh</span></td>
+<td><span class="nb">34.6</span></td>
+<td><span class="nb">56.6</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td><span class="nb">1.44Wh</span></td>
+<td><span class="nb">36.1</span></td>
+<td><span class="nb">58.0</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>더 쓴 전기는 요청 하나의 값입니다. <span class="nb">Qwen3.5는</span> 모두 <span class="nb">Q4_K_M입니다.</span></p>
+<ul>
+<li><strong>같은 <span class="nb">Qwen3.5</span> 안에서는 작을수록 적게 썼습니다.</strong> <span class="nb">0.8B는</span> 9B의 9분의 1, 4B는 5분의 3이었습니다. 다만 9B를 4B로 바꿔 아끼는 전기는 요청 하나에 <span class="nb">0.22Wh,</span> <span class="nb">0.06원입니다.</span></li>
+<li><strong>한국어로 옮기는 점수는 4B부터 떨어졌습니다.</strong> 9B의 <span class="nb">34.5에서</span> 4B는 <span class="nb">30.2,</span> 2B는 <span class="nb">24.6,</span> <span class="nb">0.8B는</span> <span class="nb">9.4였습니다.</span> 한국어를 영어로 옮기는 점수는 4B가 <span class="nb">56.0으로</span> 9B와 <span class="nb">1.3점</span> 차이였습니다.</li>
+<li><strong><span class="nb">0.8B는</span> 번역에서 2B보다 더 썼습니다.</strong> 같은 말을 끝없이 되풀이하다 <span class="nb">1,024토큰에서</span> 끊긴 답이 8개 나와서, 100문장에 <span class="nb">11,161토큰을</span> 썼습니다. 다른 모델은 <span class="nb">3,100토큰</span> 안팎이었습니다. 그래서 100문장 번역에 2B보다 많은 <span class="nb">0.81Wh를</span> 썼습니다.</li>
+<li><strong><span class="nb">Qwen3.6</span> 35B는 9B보다 적게 쓰고 9B만큼 번역했습니다.</strong> 8천 토큰짜리 요청에는 4B보다도 적게 썼습니다. 번역 100문장에는 <span class="nb">1.19Wh로</span> <span class="nb">4B(0.97Wh)보다</span> <span class="nb">23%</span> 더 썼지만, <span class="nb">9B(1.62Wh)보다는</span> <span class="nb">27%</span> 적게 썼습니다. 전체는 35B지만 토큰마다 3B만 계산하는 MoE 모델이라, 1편에서 본 대로 빠르고 전기도 적게 씁니다. 다만 모델 파일이 <span class="nb">17.7GB라</span> 메모리 16GB인 기계에는 올라가지 않습니다.</li>
+</ul>
+<p>모델을 더 압축하는 것도 봤습니다. <span class="nb">Qwen3.5</span> 9B를 <span class="nb">UD-Q2_K_XL,</span> <span class="nb">Q4_K_M,</span> <span class="nb">Q8_0으로</span> 바꿔 같은 요청을 보내니, 더 쓴 전기가 <span class="nb">0.49Wh,</span> <span class="nb">0.53Wh,</span> <span class="nb">0.54Wh로</span> <span class="nb">Q4_K_M과</span> 견줘 <span class="nb">6%</span> 적거나 <span class="nb">3%</span> 많은 정도였습니다. 이 요청은 글을 읽는 시간이 대부분인데, 읽는 속도는 압축 정도와 상관없이 초당 200토큰 안팎으로 같았습니다. 압축에 따른 품질은 <span class="nb">「로컬</span> LLM <span class="nb">처음부터」</span> <a href="/posts/14-quantization/">14단계</a>에서 봤습니다.</p>
+<p><strong>작은 모델로 바꿔 아끼는 전기는 요청 하나에 1원도 안 됐고, 한국어로 옮기는 점수는 4B부터 떨어졌습니다.</strong> 전기를 아끼려면 크기를 줄이기보다, 같은 품질을 빨리 내는 모델을 고르는 편이 나았습니다.</p>
+<h2 id="생각-끄기-같은-질문에-1857배">생각 끄기: 같은 질문에 <span class="nb">1.8~5.7배</span></h2>
+<p>네 질문을 생각을 끄고, 또 켜고 물은 합계입니다. 1차, 저전력 모드를 끈 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>생각</th>
+<th>걸린 시간</th>
+<th>쓴 토큰</th>
+<th>더 쓴 전기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td>끔</td>
+<td>30초</td>
+<td>764</td>
+<td><span class="nb">0.16Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B</td>
+<td>켬</td>
+<td>159초</td>
+<td><span class="nb">4,192</span></td>
+<td><span class="nb">0.92Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>끔</td>
+<td>69초</td>
+<td>908</td>
+<td><span class="nb">0.61Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>켬</td>
+<td>127초</td>
+<td><span class="nb">1,779</span></td>
+<td><span class="nb">1.12Wh</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>생각을 켜면 <span class="nb">Qwen3.6</span> 35B는 <span class="nb">5.7배,</span> <span class="nb">Qwen3.8</span> 27B는 <span class="nb">1.8배를</span> 썼습니다.</strong> 생각하는 동안 쓴 토큰이 그대로 계산 시간이 됐습니다. <span class="nb">Qwen3.6은</span> 질문마다 <span class="nb">2천~3천5백</span> 자를 생각했고, <span class="nb">Qwen3.8은</span> <span class="nb">4백~1천3백</span> 자로 짧게 생각했습니다.</p>
+<p>이번 네 질문에서는 생각을 꺼도 답이 모자라지 않았습니다. 전기 요금 계산은 네 번 모두 <span class="nb">928.8원을</span> 냈고, Python 코드는 네 번 모두 순서를 지키며 중복을 없앴습니다. 생각을 켠 답도 길이와 내용이 비슷했습니다. 늘어난 토큰은 거의 모두 생각이었습니다. 어려운 문제에서는 생각을 켜야 맞히는 일이 있지만, 이번에는 재지 않았습니다.</p>
+<p>Ollama API에서는 요청에 <code><span class="nb">&quot;think&quot;:</span> false</code>를 넣으면 생각을 끕니다. <span class="nb">Qwen3.6</span> 35B로 질문 하나에 더 쓰는 전기가 <span class="nb">0.23Wh에서</span> <span class="nb">0.04Wh가</span> 되니, 쉬운 질문을 하루 100번 한다면 한 해에 <span class="nb">1,791원을</span> 아낍니다.</p>
+<h2 id="한-해로-모으면">한 해로 모으면</h2>
+<p>4편에서 말한 대로 한 해로 모았습니다. 요청은 8천 토큰짜리를 하루 100번 시킨다고 봤습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>한 해 전기</th>
+<th>한 해 요금</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>켜 두기만</td>
+<td><span class="nb">22.3kWh</span></td>
+<td><span class="nb">5,763원</span></td>
+</tr>
+<tr>
+<td>상태 창</td>
+<td><span class="nb">12.4kWh</span></td>
+<td><span class="nb">3,209원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B 요청</td>
+<td><span class="nb">10.3kWh</span></td>
+<td><span class="nb">2,650원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span> 35B, 저전력</td>
+<td><span class="nb">5.7kWh</span></td>
+<td><span class="nb">1,463원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B 요청</td>
+<td><span class="nb">52.7kWh</span></td>
+<td><span class="nb">13,587원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B, 저전력</td>
+<td><span class="nb">28.6kWh</span></td>
+<td><span class="nb">7,374원</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="nb">「켜</span> <span class="nb">두기만」은</span> 상태 읽기가 없을 때의 <span class="nb">2.55W로</span> 센 값입니다. 요청 줄은 그 위에 더해지는 몫입니다.</p>
+<p>저전력 모드로 아끼는 돈은 한 해에 <span class="nb">Qwen3.6</span> 35B로 <span class="nb">1,187원,</span> <span class="nb">Qwen3.8</span> 27B로 <span class="nb">6,213원입니다.</span> 기계값 <span class="nb">1,490,000원을</span> 3년에 나눠 갚으면 한 해 <span class="nb">496,667원이니,</span> 그 <span class="nb">0.2~1.3%입니다.</span> <strong>전기를 아끼는 설정은 효과가 분명했지만, 손익을 바꾸지는 못했습니다.</strong> 4편에서 본 대로 본전을 정하는 것은 기계값이었습니다.</p>
+<h2 id="다섯-편을-모으면">다섯 편을 모으면</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>편</th>
+<th>알게 된 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1편</td>
+<td>쉴 때 <span class="nb">2.55W(창을</span> 뺀 <span class="nb">값),</span> 일할 때 <span class="nb">24~40W.</span> 빨리 끝내는 모델이 전기도 적게 썼다.</td>
+</tr>
+<tr>
+<td>2편</td>
+<td>2단계 요금으로 토큰 백만 개를 읽는 데 <span class="nb">4~52원,</span> 쓰는 데 <span class="nb">62~249원이</span> 들었다.</td>
+</tr>
+<tr>
+<td>3편</td>
+<td>8천 토큰짜리 요청 하나에 집 전기는 <span class="nb">0.07~0.35원,</span> OpenRouter는 <span class="nb">1~1.5원이었다.</span></td>
+</tr>
+<tr>
+<td>4편</td>
+<td>OpenRouter와 견줘 기계값을 3년에 갚으려면 <span class="nb">Qwen3.6</span> 35B로 하루 <span class="nb">1,006번(창을</span> 뺀 <span class="nb">값)을</span> 시켜야 했다.</td>
+</tr>
+<tr>
+<td>5편</td>
+<td>저전력 모드가 더 쓰는 전기를 <span class="nb">44~46%</span> 줄였다. 모델 내려 두기는 전기를 아끼지 못했다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>집에서 가끔 쓰는 정도로는 로컬 LLM이 클라우드 API보다 싸지 않았습니다. 전기는 작은 몫이었고, 기계값이 대부분이었습니다. 다른 일로 어차피 켜 두는 기계에 얹는다면 이야기가 달라져, 메모리를 늘린 값만 갚으면 됐습니다. 그때 일을 시켜서 더 드는 전기는 저전력 모드로 절반 가까이 줄일 수 있습니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong><span class="nb">1~4편의</span> 쉴 때 전력에는 상태 창의 몫 <span class="nb">1.3~1.4W가</span> 들어 있었다.</strong> 3초마다 SSH로 상태를 읽어 가는 것을 멈추고 재니 쉴 때 <span class="nb">2.55W였다.</span> 창 없이 켜 두기만 한 달 요금은 714원이 아니라 473원이다.</li>
+<li><strong>일을 시켜서 더 쓴 전기와 요청 하나의 값은 거의 그대로로 본다.</strong> 일할 때도 쉴 때도 같은 창이 열려 있어서, 빼는 동안 그 몫이 지워졌다. 일할 때 창의 몫이 0이었더라도 <span class="nb">5%</span> 안쪽이다.</li>
+<li><strong>모델을 내려 둬도 전기를 아끼지 못했다.</strong> 쉴 때 전력이 같았고, 다시 올릴 때 조금 더 썼다.</li>
+<li><strong>저전력 모드는 더 쓰는 전기를 <span class="nb">44~46%</span> 줄였다.</strong> 전력이 35W에서 <span class="nb">14~15W로</span> 줄고 시간이 <span class="nb">1.4~1.5배로</span> 늘었다. 번역문은 한 글자도 바뀌지 않았다.</li>
+<li><strong>작은 모델로 아끼는 전기는 요청 하나에 1원도 안 됐다.</strong> 한국어로 옮기는 점수는 4B부터 떨어졌고, <span class="nb">Qwen3.5</span> <span class="nb">0.8B는</span> 번역을 망가뜨리며 2B보다 더 썼다. MoE인 <span class="nb">Qwen3.6</span> 35B가 9B보다 적게 쓰고 9B만큼 번역했다.</li>
+<li><strong>생각을 켜면 같은 질문에 <span class="nb">1.8~5.7배를</span> 썼다.</strong> 이번 쉬운 질문 네 개에서는 생각을 꺼도 답이 모자라지 않았고, 늘어난 것은 생각 토큰이었다.</li>
+<li><strong>아끼는 돈은 한 해에 몇천 원이었다.</strong> 기계값을 갚는 몫의 <span class="nb">0.2~1.3%다.</span></li>
+</ul>
+<aside class="note" aria-labelledby="note-nkueko"><h3 id="note-nkueko">이번 측정의 한계</h3><ul>
+<li>저전력 모드를 끈 값은 1차에서, 켠 값은 2차에서 쟀다. 두 측정 사이에 열 시간 넘게 지났다. 1차는 상태 창이 읽어 가는 채였고, 일할 때 전력에서 1차의 쉴 때 전력 <span class="nb">4.00W를</span> 빼서 견줬다. 1차의 평균 전력 35W 안팎에도 창의 몫이 들어 있다.</li>
+<li>일하는 동안 상태 창이 더한 전력은 따로 재지 않았다. <span class="nb">4.00W를</span> 빼면서 창의 몫 <span class="nb">1.45W가</span> 일할 때도 그대로 들어 있다고 본 셈이다. 일할 때 그 몫이 0이었다면 1차의 더 쓴 전기는 <span class="nb">5%</span> 안쪽으로 커지고, 저전력 모드로 줄어든 몫은 <span class="nb">46~48%가</span> 된다.</li>
+<li>모델마다 요청은 올라가 있는 채로 두 번, 올리면서 한 번만 보냈다.</li>
+<li>번역 품질은 FLORES 문장 100개의 <span class="nb">chrF++</span> 하나로만 봤다.</li>
+<li>생각 끄기는 쉬운 질문 네 개를 한 번씩, temperature <span class="nb">0.7로만</span> 물었다.</li>
+<li>콘센트 전력계가 아니라 Mac 안의 센서 값이다.</li>
+</ul></aside>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-03"><li><time class="measured" datetime="2026-12-03T00:54+09:00"><span class="nb">00:54</span></time><span class="trail__what">1차 측정 시작, 모델을 모두 내리고 10분 쉼</span><code class="trail__got"><span class="nb">4.01W,</span> 표준편차 <span class="nb">1.2W</span></code></li><li><time class="measured" datetime="2026-12-03T01:05+09:00"><span class="nb">01:05</span></time><span class="trail__what">8천 토큰짜리 요청을 <span class="nb">Qwen3.8,</span> <span class="nb">Qwen3.6,</span> <span class="nb">Qwen3.5</span> 9B에 보냄</span><code class="trail__got">더 쓴 전기 <span class="nb">0.28~1.44Wh</span></code></li><li><time class="measured" datetime="2026-12-03T01:36+09:00"><span class="nb">01:36</span></time><span class="trail__what"><span class="nb">Qwen3.5</span> <span class="nb">0.8B,</span> 2B, 4B와 9B의 Q2, Q8에 같은 요청</span><code class="trail__got"><span class="nb">0.06~0.54Wh</span></code></li><li><time class="measured" datetime="2026-12-03T01:50+09:00"><span class="nb">01:50</span></time><span class="trail__what">여섯 모델로 FLORES 문장 100개 번역</span><code class="trail__got"><span class="nb">0.8B가</span> <span class="nb">11,161토큰을</span> 씀</code></li><li><time class="measured" datetime="2026-12-03T02:12+09:00"><span class="nb">02:12</span></time><span class="trail__what">네 질문을 생각을 끄고 켜고 물음</span><code class="trail__got"><span class="nb">Qwen3.6</span> <span class="nb">5.7배,</span> <span class="nb">Qwen3.8</span> <span class="nb">1.8배</span></code></li><li><time class="measured" datetime="2026-12-03T02:21+09:00"><span class="nb">02:21</span></time><span class="trail__what">저전력 모드가 켜지기를 기다림</span><code class="trail__got">관리자 권한 스크립트를 띄우지 않아 켜지지 않음, <span class="nb">06:26에</span> 끝냄</code></li><li><time class="measured" datetime="2026-12-03T11:47+09:00"><span class="nb">11:47</span></time><span class="trail__what">2차 측정 첫 시도</span><code class="trail__got">측정 스크립트가 옆 파일을 불러오지 못해 바로 멈춤</code></li><li><time class="measured" datetime="2026-12-03T13:49+09:00"><span class="nb">13:49</span></time><span class="trail__what">2차 측정 다시 시작, 상태 창의 읽기를 멈추고 10분 쉼</span><code class="trail__got"><span class="nb">2.55W,</span> 표준편차 <span class="nb">0.08W</span></code></li><li><time class="measured" datetime="2026-12-03T13:59+09:00"><span class="nb">13:59</span></time><span class="trail__what">창과 같은 읽기를 3초마다 돌리며 10분 쉼</span><code class="trail__got"><span class="nb">3.97W</span></code></li><li><time class="measured" datetime="2026-12-03T14:09+09:00"><span class="nb">14:09</span></time><span class="trail__what">저전력 모드를 켜고 30초 뒤부터 10분 쉼</span><code class="trail__got"><span class="nb">2.55W</span></code></li><li><time class="measured" datetime="2026-12-03T14:20+09:00"><span class="nb">14:20</span></time><span class="trail__what">저전력 모드로 같은 요청을 세 모델에 보냄</span><code class="trail__got">전기 <span class="nb">44~46%</span> 줄고 시간 <span class="nb">1.4~1.5배</span></code></li><li><time class="measured" datetime="2026-12-03T14:47+09:00"><span class="nb">14:47</span></time><span class="trail__what">저전력 모드로 <span class="nb">Qwen3.5</span> 9B와 <span class="nb">Qwen3.6</span> 번역</span><code class="trail__got">번역문 200개가 1차와 같음</code></li><li><time class="measured" datetime="2026-12-03T14:56+09:00"><span class="nb">14:56</span></time><span class="trail__what">저전력 모드를 끄고 30초 뒤부터 5분 쉰 뒤 끝냄</span><code class="trail__got"><span class="nb">2.59W</span></code></li></ol></div><nav class="pager" aria-label="다른 글"><a href="/#series-local-cost"><small>처음으로</small><strong>연재 목차</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이번에-할-일">이번에 할 일</a></li><li><a href="#잰-방법">잰 방법</a></li><li><a href="#먼저-짚을-것-쉴-때-4w-가운데-14w는-상태-창의-몫이었다">먼저 짚을 것: 쉴 때 4W 가운데 <span class="nb">1.4W는</span> 상태 창의 몫이었다</a></li><li><a href="#모델-내려-두기-전기는-아끼지-못했다">모델 내려 두기: 전기는 아끼지 못했다</a></li><li><a href="#저전력-모드-같은-일에-더-쓰는-전기가-4446-줄었다">저전력 모드: 같은 일에 더 쓰는 전기가 <span class="nb">44~46%</span> 줄었다</a></li><li><a href="#작은-모델-전기는-줄었지만-번역-점수도-내려갔다">작은 모델: 전기는 줄었지만 번역 점수도 내려갔다</a></li><li><a href="#생각-끄기-같은-질문에-1857배">생각 끄기: 같은 질문에 <span class="nb">1.8~5.7배</span></a></li><li><a href="#한-해로-모으면">한 해로 모으면</a></li><li><a href="#다섯-편을-모으면">다섯 편을 모으면</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

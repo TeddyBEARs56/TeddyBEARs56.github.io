@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>한국어를 가장 정확하게 받아 적은 모델은 무엇일까 | Cyborg</title><meta name="description" content="로컬 STT로 받아쓰기 3편. 2편에서 Mac mini로 받아 적은 300문장을 두 가지 CER로 채점했습니다. kocer로 UNIVA 한국어판이 2.72%로 가장 낮았고, Whisper large-v3, Qwen3-ASR 1.7B, 빔 5로 돌린 Whisper turbo가 3.1~3.2%로 뒤를 이었습니다. 이 셋끼리의 차이는 300문장으로 가릴 수 없는 크기였습니다. 녹음 1시간을 1분 안에 받아 적는 SenseVoice Small은 4.56%였고, VibeVoice-ASR은 20문장을 소리 없음으로 넘기고 짧은 문장 12개를 다른 언어로 적었습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/stt-03-accuracy/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="한국어를 가장 정확하게 받아 적은 모델은 무엇일까 | Cyborg"><meta property="og:description" content="로컬 STT로 받아쓰기 3편. 2편에서 Mac mini로 받아 적은 300문장을 두 가지 CER로 채점했습니다. kocer로 UNIVA 한국어판이 2.72%로 가장 낮았고, Whisper large-v3, Qwen3-ASR 1.7B, 빔 5로 돌린 Whisper turbo가 3.1~3.2%로 뒤를 이었습니다. 이 셋끼리의 차이는 300문장으로 가릴 수 없는 크기였습니다. 녹음 1시간을 1분 안에 받아 적는 SenseVoice Small은 4.56%였고, VibeVoice-ASR은 20문장을 소리 없음으로 넘기고 짧은 문장 12개를 다른 언어로 적었습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/stt-03-accuracy/"><meta property="article:published_time" content="2026-12-04T01:06:00.000Z"><meta property="article:modified_time" content="2026-12-04T01:06:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"한국어를 가장 정확하게 받아 적은 모델은 무엇일까","description":"로컬 STT로 받아쓰기 3편. 2편에서 Mac mini로 받아 적은 300문장을 두 가지 CER로 채점했습니다. kocer로 UNIVA 한국어판이 2.72%로 가장 낮았고, Whisper large-v3, Qwen3-ASR 1.7B, 빔 5로 돌린 Whisper turbo가 3.1~3.2%로 뒤를 이었습니다. 이 셋끼리의 차이는 300문장으로 가릴 수 없는 크기였습니다. 녹음 1시간을 1분 안에 받아 적는 SenseVoice Small은 4.56%였고, VibeVoice-ASR은 20문장을 소리 없음으로 넘기고 짧은 문장 12개를 다른 언어로 적었습니다.","datePublished":"2026-12-04T01:06:00.000Z","dateModified":"2026-12-04T01:06:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/stt-03-accuracy/","mainEntityOfPage":"https://teddybears56.github.io/posts/stt-03-accuracy/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-stt">연재</a></li><li>3편</li></ol></nav><h1 id="post-title">한국어를 가장 정확하게 받아 적은 모델은 무엇일까</h1><p class="post__lead">2편에서는 Mac mini에서 한국어 STT 모델들이 300문장을 받아 적는 데 걸린 시간, 메모리, 전기를 쟀습니다. 이번에는 그 받아 적은 글을 정답과 견줘, 어느 모델이 얼마나 정확한지 봅니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-04"><span class="nb">2026-12-04</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 8분</dd></div></dl></header><div class="prose"><h2 id="채점-방법">채점 방법</h2>
+<p>2편에서 받아 적은 글을 그대로 채점했습니다. 새로 돌린 것은 없습니다.</p>
+<ul>
+<li><strong>시험 문장:</strong> <code>TeamUNIVA/ko_asr_benchmarks</code>의 Zeroth, Common <span class="nb">Voice(아래에서</span> <span class="nb">CV),</span> FLEURS에서 100개씩 뽑은 300문장, 44분 47초다.</li>
+<li><strong>정답:</strong> TeamUNIVA가 사람이 들으며 고친 정답이다. 문장마다 소리 나는 대로 적은 <span class="nb">정답(TN,</span> <span class="nb">「십칠</span> <span class="nb">대」)과</span> 숫자로 적은 <span class="nb">정답(ITN,</span> <span class="nb">「17대」)이</span> 있다. 두 정답으로 각각 세어 문장마다 낮은 쪽을 쓴다.</li>
+<li><strong>CER 두 가지:</strong> 띄어쓰기와 문장부호만 빼고 센 <span class="nb">값(「부호</span> <span class="nb">지움」)과</span> kocer <span class="nb">0.5.3으로</span> 센 값이다. kocer는 띄어쓰기와 문장부호를 세지 않고, 숫자, 영문 약어, 단위의 표기가 달라도 같은 말이면 오류로 세지 않는다.</li>
+<li><strong>합치는 방법:</strong> 300문장의 틀린 글자 수를 모두 더해 정답 글자 수의 합으로 나눴다.</li>
+<li><strong>흔들림:</strong> 300문장 가운데 무작위로 300개를 다시 <span class="nb">뽑아(같은</span> 문장이 여러 번 뽑힐 수 <span class="nb">있다)</span> <span class="nb">2,000번</span> 셈해, 값이 <span class="nb">95%</span> 들어가는 범위를 봤다. 두 모델을 견줄 때는 같은 문장끼리 짝지어 차이를 셌다.</li>
+</ul>
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<p>kocer 순서입니다. 숫자는 <span class="nb">%이고,</span> 낮을수록 정확합니다. 1시간에는 2편에서 잰, 녹음 1시간을 받아 적는 데 걸린 시간입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">kocer</th>
+<th style="text-align:right">부호 지움</th>
+<th style="text-align:right">1시간에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">2.72</span></td>
+<td style="text-align:right"><span class="nb">3.00</span></td>
+<td style="text-align:right"><span class="nb">9.9분</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">3.11</span></td>
+<td style="text-align:right"><span class="nb">3.40</span></td>
+<td style="text-align:right"><span class="nb">10.6분</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">3.19</span></td>
+<td style="text-align:right"><span class="nb">3.34</span></td>
+<td style="text-align:right"><span class="nb">5.9분</span></td>
+</tr>
+<tr>
+<td>Whisper turbo, 빔 5</td>
+<td style="text-align:right"><span class="nb">3.22</span></td>
+<td style="text-align:right"><span class="nb">3.43</span></td>
+<td style="text-align:right"><span class="nb">7.2분</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">3.51</span></td>
+<td style="text-align:right"><span class="nb">3.72</span></td>
+<td style="text-align:right"><span class="nb">6.9분</span></td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td style="text-align:right"><span class="nb">3.76</span></td>
+<td style="text-align:right"><span class="nb">3.94</span></td>
+<td style="text-align:right"><span class="nb">2.8분</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">4.56</span></td>
+<td style="text-align:right"><span class="nb">4.58</span></td>
+<td style="text-align:right"><span class="nb">0.5분</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">4.80</span></td>
+<td style="text-align:right"><span class="nb">4.93</span></td>
+<td style="text-align:right"><span class="nb">2.6분</span></td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td style="text-align:right"><span class="nb">5.58</span></td>
+<td style="text-align:right"><span class="nb">5.86</span></td>
+<td style="text-align:right"><span class="nb">2.3분</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">6.38</span></td>
+<td style="text-align:right"><span class="nb">6.39</span></td>
+<td style="text-align:right"><span class="nb">1.2분</span></td>
+</tr>
+<tr>
+<td>Moonshine base</td>
+<td style="text-align:right"><span class="nb">6.41</span></td>
+<td style="text-align:right"><span class="nb">6.53</span></td>
+<td style="text-align:right"><span class="nb">2.8분</span></td>
+</tr>
+<tr>
+<td>Moonshine tiny</td>
+<td style="text-align:right"><span class="nb">6.44</span></td>
+<td style="text-align:right"><span class="nb">6.45</span></td>
+<td style="text-align:right"><span class="nb">1.7분</span></td>
+</tr>
+<tr>
+<td>VibeVoice 8비트</td>
+<td style="text-align:right"><span class="nb">12.94</span></td>
+<td style="text-align:right"><span class="nb">13.05</span></td>
+<td style="text-align:right"><span class="nb">41.7분</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>도구:</strong> UNIVA 한국어판과 <span class="nb">VibeVoice-ASR은</span> <span class="nb">mlx-audio,</span> Whisper turbo는 <span class="nb">whisper.cpp,</span> 나머지는 <span class="nb">transcribe.cpp로</span> 받아 적은 값이다. 도구에 따른 차이는 아래에 따로 적었다.</li>
+<li><strong><span class="nb">2~4위의</span> 셋은 300문장으로 가릴 수 없었다.</strong> Whisper <span class="nb">large-v3,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B,</span> 빔 5의 Whisper turbo는 서로 <span class="nb">0.03~0.11포인트</span> 차이였고, 같은 문장끼리 짝지은 차이의 <span class="nb">95%</span> 범위가 모두 0을 넘나들었다. 예를 들어 Whisper <span class="nb">large-v3와</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B의</span> 차이는 <span class="nb">0.08포인트,</span> 범위는 <span class="nb">−0.43~+0.29였다.</span></li>
+<li><strong>UNIVA 한국어판은 셋 모두보다 겨우 가려질 만큼 낮았다.</strong> 원래 모델인 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B보다</span> <span class="nb">0.47포인트(범위</span> <span class="nb">0.12~0.81),</span> Whisper <span class="nb">large-v3보다</span> <span class="nb">0.39포인트(0.03~0.75),</span> 빔 5의 Whisper turbo보다 <span class="nb">0.50포인트(0.05~0.97)</span> 낮았다. 같은 <span class="nb">mlx-audio로</span> 돌린 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span> 8비트 판과 견줘도 <span class="nb">0.42포인트(0.07~0.76)</span> 낮았다.</li>
+<li><strong>빠르면서 덜 틀린 모델:</strong> <span class="nb">Fun-ASR-MLT-Nano는</span> 녹음 1시간을 <span class="nb">2.8분에</span> 받아 적고 <span class="nb">3.76%였다.</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B보다</span> <span class="nb">0.57포인트</span> 높았지만, 이 차이도 범위가 0을 <span class="nb">넘나든다(−0.29~+1.51).</span> SenseVoice Small은 녹음 1시간을 30초 남짓에 받아 적고 <span class="nb">4.56%였다.</span></li>
+<li><strong>두 CER의 차이는 <span class="nb">0.3포인트</span> 안쪽이었다.</strong> 두 정답 가운데 낮은 쪽을 쓰면, 숫자를 <span class="nb">「17대」로</span> 적든 <span class="nb">「십칠</span> <span class="nb">대」로</span> 적든 부호 지움에서도 대부분 맞는 것으로 센다.</li>
+<li><strong><span class="nb">VibeVoice-ASR</span> 4비트는 <span class="nb">95.52%였다.</span></strong> CV의 한 문장에서 같은 글자를 8천 자 넘게 이어 쓴 <span class="nb">것(2편)이</span> 대부분이다. 이 문장 하나의 오류가 300문장 정답 글자 수의 <span class="nb">0.76배였다.</span> 이 문장을 빼면 <span class="nb">19.21%다.</span></li>
+</ul>
+<aside class="note" aria-labelledby="note-fzlyla"><h3 id="note-fzlyla">1편의 공개 점수와 견주면</h3><p>1편에서 FLEURS 382문장을 두 정답으로 센 공개 점수는 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span> <span class="nb">1.63%,</span> Whisper <span class="nb">large-v3</span> <span class="nb">1.68%였습니다.</span> 이번 FLEURS 100문장의 부호 지움 값은 <span class="nb">1.60%,</span> <span class="nb">1.75%로</span> 비슷했습니다. UNIVA 한국어판은 TeamUNIVA가 <a href="https://huggingface.co/TeamUNIVA/qwen3_asr_1.7b_ko">모델 카드</a>에 두 정답으로 <span class="nb">1.26%,</span> kocer 옛 판으로 <span class="nb">1.12%를</span> 적었고, 이번에는 부호 지움 <span class="nb">1.33%,</span> kocer <span class="nb">1.09%였습니다.</span> 문장 수와 돌린 판이 달라 그대로 견줄 수는 없지만, 같은 범위에 들었습니다.</p></aside>
+<h2 id="데이터마다">데이터마다</h2>
+<p>kocer 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">Zeroth</th>
+<th style="text-align:right">CV</th>
+<th style="text-align:right">FLEURS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">3.18</span></td>
+<td style="text-align:right"><span class="nb">5.65</span></td>
+<td style="text-align:right"><span class="nb">1.09</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">3.31</span></td>
+<td style="text-align:right"><span class="nb">7.26</span></td>
+<td style="text-align:right"><span class="nb">1.22</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">3.52</span></td>
+<td style="text-align:right"><span class="nb">6.83</span></td>
+<td style="text-align:right"><span class="nb">1.37</span></td>
+</tr>
+<tr>
+<td>Whisper turbo, 빔 5</td>
+<td style="text-align:right"><span class="nb">3.33</span></td>
+<td style="text-align:right"><span class="nb">7.58</span></td>
+<td style="text-align:right"><span class="nb">1.31</span></td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td style="text-align:right"><span class="nb">3.22</span></td>
+<td style="text-align:right"><span class="nb">7.10</span></td>
+<td style="text-align:right"><span class="nb">2.90</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">3.03</span></td>
+<td style="text-align:right"><span class="nb">10.38</span></td>
+<td style="text-align:right"><span class="nb">3.64</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">5.36</span></td>
+<td style="text-align:right"><span class="nb">9.21</span></td>
+<td style="text-align:right"><span class="nb">2.46</span></td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td style="text-align:right"><span class="nb">6.53</span></td>
+<td style="text-align:right"><span class="nb">8.02</span></td>
+<td style="text-align:right"><span class="nb">3.67</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">5.59</span></td>
+<td style="text-align:right"><span class="nb">14.63</span></td>
+<td style="text-align:right"><span class="nb">3.76</span></td>
+</tr>
+<tr>
+<td>Moonshine base</td>
+<td style="text-align:right"><span class="nb">2.78</span></td>
+<td style="text-align:right"><span class="nb">21.95</span></td>
+<td style="text-align:right"><span class="nb">3.50</span></td>
+</tr>
+<tr>
+<td>Moonshine tiny</td>
+<td style="text-align:right"><span class="nb">5.61</span></td>
+<td style="text-align:right"><span class="nb">13.45</span></td>
+<td style="text-align:right"><span class="nb">4.36</span></td>
+</tr>
+<tr>
+<td>VibeVoice 8비트</td>
+<td style="text-align:right"><span class="nb">10.34</span></td>
+<td style="text-align:right"><span class="nb">32.60</span></td>
+<td style="text-align:right"><span class="nb">7.35</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>CV가 가장 어려웠다.</strong> 앞의 넷도 FLEURS보다 <span class="nb">5~6배를</span> 틀렸다. CV 문장은 평균 <span class="nb">4.7초,</span> 띄어쓰기를 넣어 25글자로 짧고, <span class="nb">「뚱허니」,</span> <span class="nb">「숙맥」이</span> 나오는 소설 문장도 섞여 있다. 3초가 안 되는 <span class="nb">「말</span> <span class="nb">조심해.」는</span> <span class="nb">「매우</span> <span class="nb">조심해」,</span> <span class="nb">「매주</span> <span class="nb">시내?」,</span> <span class="nb">「왜</span> <span class="nb">죄신해?」로</span> 모델마다 달랐다. <span class="nb">「기억해.」는</span> 여섯 모델이 <span class="nb">「이렇게」로</span> 받아 적었고, SenseVoice Small과 UNIVA 한국어판만 맞게 적었다.</li>
+<li><strong>대부분의 모델에게 FLEURS가 가장 쉬웠다.</strong> 평균 <span class="nb">12.7초,</span> 띄어쓰기를 넣어 61글자의 또박또박 읽은 문장이다. 앞의 넷은 <span class="nb">1.1~1.4%였다.</span></li>
+<li><strong>Zeroth에서는 작은 모델 둘이 앞섰다.</strong> Moonshine base가 <span class="nb">2.78%,</span> SenseVoice Small이 <span class="nb">3.03%로</span> 큰 모델들보다 낮았다. 두 모델은 CV에서 크게 무너졌다.</li>
+<li><strong><span class="nb">Fun-ASR-MLT-Nano는</span> FLEURS에서만 뒤처졌다.</strong> Zeroth와 CV는 앞의 넷과 비슷했는데, FLEURS는 <span class="nb">2.90%로</span> 두 배 남짓이었다.</li>
+</ul>
+<h3 id="zeroth의-두-문장은-정답이-녹음보다-길어-보였다">Zeroth의 두 문장은 정답이 녹음보다 길어 보였다</h3>
+<p>Zeroth의 두 문장에서는 모델들이 같은 자리에서 받아 적기를 멈췄습니다. 한 문장은 정답이 <span class="nb">「…주임교수는</span> 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 <span class="nb">강조했다」인데,</span> 21가지 결과가 모두 <span class="nb">「…인간에</span> <span class="nb">대해」</span> 언저리에서 끝났습니다. 녹음을 직접 들어 보지는 않았지만, 녹음은 <span class="nb">8.5초로</span> 정답을 다 읽기에는 짧아 녹음이 정답보다 먼저 끝난 것으로 봅니다. 다른 한 문장도 대부분의 모델이 <span class="nb">「아우슈비츠</span> 강제 <span class="nb">수용」</span> 언저리에서 멈췄습니다.</p>
+<p>이 두 문장만으로 모든 모델의 Zeroth 값이 <span class="nb">1.2~1.5포인트,</span> 전체 값이 <span class="nb">0.5포인트</span> 안팎 올라갔습니다. 두 문장을 빼도 전체 순서는 차이가 <span class="nb">0.03포인트</span> 안쪽인 두 쌍만 바뀌어, 표에는 그대로 두었습니다. Zeroth 열만 보면 순서가 꽤 바뀝니다.</p>
+<p>두 번째 문장을 그럴듯한 문장으로 끝낸 것은 UNIVA 한국어판뿐이었습니다. <span class="nb">「강제수용소에</span> 갇혔다고 <span class="nb">말했다」로</span> 끝냈는데, 녹음에 없는 말을 이어 쓴 것으로 보입니다. 이 문장에서는 오히려 덜 틀린 것으로 셌습니다. Cohere Transcribe도 끝을 <span class="nb">「강제</span> <span class="nb">수요일입니다」로</span> 이어 썼습니다.</p>
+<h2 id="틀린-것은-무엇이었나">틀린 것은 무엇이었나</h2>
+<p>kocer는 오류를 네 가지로 나눠 셉니다. 띄어쓰기, 문장부호, <span class="nb">숫자·영문</span> 표기, 그리고 그 뒤에도 남는 오류입니다. 아래는 띄어쓰기까지 그대로 센 오류 가운데 각각의 몫입니다. 정답은 문장마다 <span class="nb">「부호</span> <span class="nb">지움」</span> 오류가 적은 쪽을 썼습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">띄어쓰기</th>
+<th style="text-align:right">문장부호</th>
+<th style="text-align:right"><span class="nb">숫자·영문</span></th>
+<th style="text-align:right">남은 오류</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">25%</span></td>
+<td style="text-align:right"><span class="nb">29%</span></td>
+<td style="text-align:right"><span class="nb">3%</span></td>
+<td style="text-align:right"><span class="nb">42%</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">29%</span></td>
+<td style="text-align:right"><span class="nb">26%</span></td>
+<td style="text-align:right"><span class="nb">3%</span></td>
+<td style="text-align:right"><span class="nb">41%</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">29%</span></td>
+<td style="text-align:right"><span class="nb">24%</span></td>
+<td style="text-align:right"><span class="nb">2%</span></td>
+<td style="text-align:right"><span class="nb">45%</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">25%</span></td>
+<td style="text-align:right"><span class="nb">22%</span></td>
+<td style="text-align:right"><span class="nb">0%</span></td>
+<td style="text-align:right"><span class="nb">53%</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">33%</span></td>
+<td style="text-align:right"><span class="nb">14%</span></td>
+<td style="text-align:right"><span class="nb">0%</span></td>
+<td style="text-align:right"><span class="nb">53%</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>그대로 세면 앞의 셋도 CER이 <span class="nb">4.9~5.7%다.</span> 그 가운데 절반 <span class="nb">남짓(55~59%)이</span> 띄어쓰기와 문장부호였다.</li>
+<li><strong><span class="nb">숫자·영문</span> 표기 차이는 모든 모델이 <span class="nb">3%</span> 아래였다.</strong> 정답이 두 가지라, <span class="nb">「17</span> <span class="nb">18대」를</span> 숫자로 적은 모델도, <span class="nb">「십</span> 칠 십 팔 <span class="nb">대」(SenseVoice</span> Small, <span class="nb">Moonshine)나</span> <span class="nb">「십칠십팔대」(Nemotron</span> <span class="nb">스트리밍)로</span> 소리 나는 대로 적은 모델도 맞는 것으로 셌다.</li>
+<li><strong>SenseVoice Small과 Nemotron 스트리밍은 남은 오류의 몫이 절반을 넘었다.</strong> 표기를 맞춰도 남는, 잘못 받아 적은 글자가 많았다.</li>
+<li>UNIVA 한국어판은 그대로 세어도 셋 가운데 가장 <span class="nb">낮았다(4.93%).</span></li>
+</ul>
+<h2 id="도구에-따라-달라졌나">도구에 따라 달라졌나</h2>
+<p>같은 모델이면 도구가 바뀌어도 거의 같았습니다. <span class="nb">whisper.cpp는</span> Whisper만 돌려서 표에서 뺐습니다. <span class="nb">large-v3가</span> <span class="nb">3.12,</span> turbo가 <span class="nb">3.51이었습니다.</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">transcribe.cpp</th>
+<th style="text-align:right"><span class="nb">mlx-audio</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">3.19</span></td>
+<td style="text-align:right"><span class="nb">3.14</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">4.80</span></td>
+<td style="text-align:right"><span class="nb">4.82</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">4.56</span></td>
+<td style="text-align:right"><span class="nb">4.53</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">3.11</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">3.93</span></td>
+<td style="text-align:right"><span class="nb">3.56</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">6.38</span></td>
+<td style="text-align:right"><span class="nb">6.59</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B의</span> 두 도구 차이는 <span class="nb">0.05포인트,</span> 범위는 <span class="nb">−0.07~+0.16이었다.</span> <span class="nb">mlx-audio의</span> 8비트 판과 <span class="nb">transcribe.cpp의</span> <span class="nb">Q8_0</span> GGUF는 줄인 방법이 다르지만 점수는 거의 같았다.</li>
+<li><strong>Whisper turbo의 차이는 빈 결과에서 왔다.</strong> <span class="nb">transcribe.cpp는</span> 두 <span class="nb">문장(10.8초,</span> <span class="nb">6.5초)에서</span> 아무것도 내지 않았고, <span class="nb">whisper.cpp와</span> <span class="nb">mlx-audio는</span> 한 문장씩이었다. 빈 결과 하나가 그 문장의 글자를 모두 틀린 것으로 만든다.</li>
+<li><strong>빔 5의 차이도 대부분 빈 결과 한 문장에서 왔다.</strong> <span class="nb">whisper.cpp의</span> 빔 5는 <span class="nb">3.22%로</span> 탐욕 <span class="nb">디코딩(3.51%)보다</span> <span class="nb">0.29포인트</span> <span class="nb">낮았다(범위</span> <span class="nb">−0.79~+0.02).</span> 그런데 탐욕은 CV의 <span class="nb">6.5초짜리</span> 한 문장에서 아무것도 내지 않았고, 빔 5는 같은 문장에서 3글자만 틀렸다. 이 문장을 빼면 차이는 <span class="nb">0.08포인트(−0.23~+0.05)다.</span> 시간은 <span class="nb">4%</span> 더 <span class="nb">들었다(2편).</span></li>
+</ul>
+<h2 id="이상하게-받아-적은-것">이상하게 받아 적은 것</h2>
+<ul>
+<li><strong><span class="nb">VibeVoice-ASR은</span> 말이 있는 녹음을 소리 없음으로 넘겼다.</strong> 8비트는 17문장을 <span class="nb">「[Silence]」로,</span> 3문장을 <span class="nb">「[Unintelligible</span> <span class="nb">Speech]」로만</span> 냈다. 4비트는 21문장을 <span class="nb">「[Silence]」로만</span> 냈다. 길이는 <span class="nb">2.0~14.2초로,</span> 짧은 문장에 몰리지는 않았다.</li>
+<li><strong><span class="nb">VibeVoice-ASR은</span> 짧은 CV 12문장을 다른 언어로 적었다.</strong> 4비트와 8비트 모두 <span class="nb">1.7~5.0초짜리</span> 같은 12문장에서 한국어를 한 글자도 쓰지 않고, 타이어, 영어, 일본어, 중국어, 러시아어 등으로 적었다. <span class="nb">「기억해.」는</span> <span class="nb">「OK.」가</span> 됐다.</li>
+<li><strong>Nemotron 스트리밍은 짧은 CV 6문장에서 아무것도 내지 않았다.</strong> 모두 <span class="nb">1.7~3.2초짜리였다.</span> 두 도구 모두 같은 6문장이었다.</li>
+<li><strong>타이 문자가 섞였다.</strong> <span class="nb">transcribe.cpp의</span> Nemotron 스트리밍은 세 문장에서 <span class="nb">「휙รรรรรรรรรร」처럼</span> 낱말 뒤에 타이 문자 하나를 열 번쯤 되풀이해 붙였다. <span class="nb">mlx-audio도</span> 같은 세 문장에서 다른 타이 문자를 되풀이했다.</li>
+<li><strong>Moonshine base는 17문장을 <span class="nb">「audiotext」라는</span> 한 낱말로 냈다.</strong> 16문장이 CV였다. CV 값이 <span class="nb">21.95%로</span> <span class="nb">tiny(13.45%)보다</span> 나빴던 까닭이다. tiny는 한 번도 그러지 않았다.</li>
+</ul>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>정확도로는 UNIVA 한국어판, Whisper <span class="nb">large-v3,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B,</span> 빔 5의 Whisper turbo가 앞섰다.</strong> kocer <span class="nb">2.7~3.2%다.</span> 이 가운데 UNIVA 한국어판만 300문장으로 겨우 가려질 만큼 낮았고, 나머지 셋은 가릴 수 없었다.</li>
+<li><strong>속도까지 보면 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> 앞의 무리에서 가장 빨랐다.</strong> 녹음 1시간에 <span class="nb">5.9분이다.</span> Whisper <span class="nb">large-v3는</span> <span class="nb">10.6분이</span> 걸렸다.</li>
+<li><strong>더 빨라야 하면 <span class="nb">Fun-ASR-MLT-Nano와</span> SenseVoice Small이다.</strong> <span class="nb">2.8분에</span> <span class="nb">3.76%,</span> <span class="nb">0.5분에</span> <span class="nb">4.56%였다.</span> SenseVoice Small은 짧은 CV 문장에서 크게 틀렸다.</li>
+<li><strong>도구는 정확도를 바꾸지 않았다.</strong> 같은 모델이면 <span class="nb">0.2포인트</span> 안팎이었다. 다만 빈 결과가 하나라도 나오면 그만큼 벌어진다.</li>
+<li><strong>모델 차이보다 문장 차이가 컸다.</strong> 같은 모델이 CV에서 FLEURS보다 <span class="nb">2~6배</span> 남짓 틀렸다. 시험 문장의 정답이 녹음보다 긴 곳도 있었다. 점수를 볼 때는 어떤 문장으로 쟀는지부터 본다.</li>
+<li><strong><span class="nb">VibeVoice-ASR은</span> 이번 문장들에 맞지 않았다.</strong> <span class="nb">느리고(2편),</span> 300문장 가운데 20문장을 소리 없음으로 넘기고 짧은 CV 12문장을 다른 언어로 적었다. 긴 녹음에서는 5편에서 다시 본다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-w47wex"><h3 id="note-w47wex">이번 채점의 한계</h3><ul>
+<li>데이터마다 100문장, 모두 300문장이다. 한 모델의 값은 앞의 모델들이 위아래로 <span class="nb">0.7~1.1포인트,</span> 뒤로 갈수록 <span class="nb">1.5포인트까지(VibeVoice-ASR</span> 8비트는 <span class="nb">3포인트)</span> 흔들릴 수 있다.</li>
+<li>모두 또박또박 읽은 녹음이다. 회의나 대화처럼 여러 사람이 섞여 말하는 녹음은 5편에서 본다.</li>
+<li>정답이 녹음보다 긴 두 문장을 표에 그대로 두었다.</li>
+<li>모델마다 한 번씩 받아 적은 결과다. 재기 전에 미리 돌린 3문장은 21가지 모두 본 측정과 글자 하나까지 같았지만, 300문장을 다시 돌리지는 않았다.</li>
+<li>설정은 대부분 기본값에 언어만 한국어로 정했다. 기본값과 다르게 둔 것과 숫자 표기 설정은 2편에 적었다. 모델에 맞춰 설정을 고르면 달라질 수 있다.</li>
+</ul></aside>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-04"><li><time class="measured" datetime="2026-12-04T05:01+09:00"><span class="nb">05:01</span></time><span class="trail__what">2편의 받아 적은 글 21가지를 두 CER로 채점</span><code class="trail__got">깨진 <span class="nb">UTF-8</span> 3줄은 대체 문자로 읽음</code></li><li><time class="measured" datetime="2026-12-04T05:25+09:00"><span class="nb">05:25</span></time><span class="trail__what">문장마다 다시 채점하고 kocer로 오류를 네 가지로 나눔</span><code class="trail__got">띄어쓰기와 문장부호가 오류의 절반 남짓</code></li><li><time class="measured" datetime="2026-12-04T05:26+09:00"><span class="nb">05:26</span></time><span class="trail__what">문장을 다시 뽑아 <span class="nb">2,000번</span> 셈해 범위를 봄</span><code class="trail__got">UNIVA 한국어판만 겨우 가려지고, <span class="nb">2~4위</span> 셋은 가릴 수 없음</code></li><li><time class="measured" datetime="2026-12-04T05:27+09:00"><span class="nb">05:27</span></time><span class="trail__what">모든 모델이 크게 틀린 문장을 찾음</span><code class="trail__got">Zeroth 두 문장은 정답이 녹음보다 길어 보임</code></li><li><time class="measured" datetime="2026-12-04T05:27+09:00"><span class="nb">05:27</span></time><span class="trail__what">빈 결과와 이상한 결과를 셈</span><code class="trail__got">VibeVoice 8비트 빈 결과 20, Moonshine base audiotext 17</code></li><li><time class="measured" datetime="2026-12-04T05:47+09:00"><span class="nb">05:47</span></time><span class="trail__what">오류 나눔의 정답 고르는 규칙을 부호 지움과 맞춰 다시 셈</span><code class="trail__got">UNIVA 한국어판의 <span class="nb">숫자·영문</span> 몫 <span class="nb">25%가</span> <span class="nb">3%로</span></code></li></ol>
+<h2 id="자료">자료</h2>
+<ul>
+<li>채점: <a href="https://github.com/Choi-kwan-u/kocer">kocer</a> <span class="nb">0.5.3,</span> 시험 자료 <a href="https://huggingface.co/datasets/TeamUNIVA/ko_asr_benchmarks">TeamUNIVA/ko_asr_benchmarks</a></li>
+<li>받아 적은 방법과 도구, 모델 파일: <a href="/posts/stt-02-macmini/">2편</a></li>
+<li>공개 점수와 정답 두 가지: <a href="/posts/stt-01-numbers/">1편</a></li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#series-stt"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/stt-04-laptop/" class="pager__next"><small>다음 글</small><strong>4편 노트북 NPU는 받아쓰기를 빠르게 해 줄까</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#채점-방법">채점 방법</a></li><li><a href="#한눈에-보기">한눈에 보기</a></li><li><a href="#데이터마다">데이터마다</a></li><li><a href="#틀린-것은-무엇이었나">틀린 것은 무엇이었나</a></li><li><a href="#도구에-따라-달라졌나">도구에 따라 달라졌나</a></li><li><a href="#이상하게-받아-적은-것">이상하게 받아 적은 것</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li><li><a href="#자료">자료</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

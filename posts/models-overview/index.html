@@ -1,0 +1,996 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연재에서 돌려 본 모델 총정리 | Cyborg</title><meta name="description" content="이 블로그의 연재 다섯 개에서 쓴 모델을 한곳에 모았습니다. 직접 올려 돌린 언어 모델 17개와 올리지 못한 1개, 공개 점수로만 견준 큰 국산 모델, 검색용 임베딩 모델, 클라우드 모델까지, 모델마다 어떤 모델인지, 왜 골랐는지, 해 보니 어땠는지를 연재에서 잰 숫자로 정리하고, 모델을 볼 때 따지는 여덟 가지를 함께 설명합니다."><link rel="canonical" href="https://teddybears56.github.io/posts/models-overview/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="연재에서 돌려 본 모델 총정리 | Cyborg"><meta property="og:description" content="이 블로그의 연재 다섯 개에서 쓴 모델을 한곳에 모았습니다. 직접 올려 돌린 언어 모델 17개와 올리지 못한 1개, 공개 점수로만 견준 큰 국산 모델, 검색용 임베딩 모델, 클라우드 모델까지, 모델마다 어떤 모델인지, 왜 골랐는지, 해 보니 어땠는지를 연재에서 잰 숫자로 정리하고, 모델을 볼 때 따지는 여덟 가지를 함께 설명합니다."><meta property="og:url" content="https://teddybears56.github.io/posts/models-overview/"><meta property="article:published_time" content="2026-11-30T12:14:00.000Z"><meta property="article:modified_time" content="2026-11-30T12:14:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"연재에서 돌려 본 모델 총정리","description":"이 블로그의 연재 다섯 개에서 쓴 모델을 한곳에 모았습니다. 직접 올려 돌린 언어 모델 17개와 올리지 못한 1개, 공개 점수로만 견준 큰 국산 모델, 검색용 임베딩 모델, 클라우드 모델까지, 모델마다 어떤 모델인지, 왜 골랐는지, 해 보니 어땠는지를 연재에서 잰 숫자로 정리하고, 모델을 볼 때 따지는 여덟 가지를 함께 설명합니다.","datePublished":"2026-11-30T12:14:00.000Z","dateModified":"2026-11-30T12:14:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/models-overview/","mainEntityOfPage":"https://teddybears56.github.io/posts/models-overview/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#standalone">단독 글</a></li><li>로컬 LLM</li></ol></nav><h1 id="post-title">연재에서 돌려 본 모델 총정리</h1><p class="post__lead">연재를 다섯 개 이어 오면서 모델을 여러 번 바꿔 끼웠습니다. 글마다 그때 필요한 모델만 설명하다 보니, 어떤 모델이 무엇이고 왜 썼는지가 여러 글에 흩어졌습니다. 이 글은 그 모델들을 한곳에 모은 정리입니다. 새로 잰 것은 없고, 숫자는 모두 연재 글에서 옮겼습니다. 숫자 옆의 글 이름을 누르면 그 숫자를 잰 글로 갑니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-11-30"><span class="nb">2026-11-30</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 26분</dd></div></dl></header><div class="prose"><h2 id="이-글에서-다루는-것">이 글에서 다루는 것</h2>
+<ol>
+<li><strong>모델을 볼 때 따지는 여덟 가지.</strong> 크기, 일반 모델과 MoE, 압축, 파일 형식과 엔진, 대화 기억, 생각 스위치, 대화 형식과 토큰, 라이선스다. 뒤에 나오는 모델 설명은 모두 이 말로 한다.</li>
+<li><strong>모델 지도.</strong> 연재에 나온 모델을 표 하나에 모았다.</li>
+<li><strong>모델별로.</strong> 늘 돌린 세 모델, 코딩 에이전트 후보 넷, 국산 모델, 실험 하나를 위해 고른 모델, 검색용 모델, 클라우드 모델, 그림 모델 순서다.</li>
+<li><strong>일마다 어떤 모델을 먼저 쓸까.</strong> 연재의 결과를 일별로 다시 묶었다.</li>
+<li><strong>연재를 통틀어 알게 된 것.</strong></li>
+</ol>
+<h2 id="모델을-올린-기계">모델을 올린 기계</h2>
+<p>모델을 고를 때 가장 먼저 따진 것은 <span class="nb">「이</span> 기계에 <span class="nb">들어가는가」였습니다.</span> 기계는 셋입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기계</th>
+<th>메모리</th>
+<th>GPU가 쓸 수 있는 몫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mac mini <span class="nb">(M4)</span></td>
+<td>24GB</td>
+<td>처음 <span class="nb">19.07GB,</span> 2단계에서 22GB로</td>
+</tr>
+<tr>
+<td>노트북 <span class="nb">(Core</span> Ultra 7 258V, Arc <span class="nb">140V)</span></td>
+<td>32GB</td>
+<td>처음 18GB, 2단계에서 <span class="nb">23.9GB로</span></td>
+</tr>
+<tr>
+<td>워커 Mac mini <span class="nb">(M5</span> <span class="nb">Pro)</span></td>
+<td>48GB</td>
+<td><span class="nb">37.4GiB</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mac과 이 노트북은 CPU와 GPU가 메모리를 함께 쓴다.</strong> 그래서 <span class="nb">「GPU</span> <span class="nb">메모리」가</span> 따로 있지 않고, 운영체제가 GPU에 내주는 몫이 모델이 들어갈 <span class="nb">자리다(</span><a href="/posts/01-model-file/">1단계</a><span class="nb">).</span></li>
+<li><strong>모델 파일과 대화 기억이 모두 이 몫 안에 들어가야 한다.</strong> 파일만 들어간다고 끝이 아니다. 대화가 길어지면 기억이 자라서 <span class="nb">넘친다(</span><a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span></li>
+<li><strong>워커 Mac mini는 썬더볼트 연재에서 더했다.</strong> 케이블로 이어 두 대의 메모리를 합쳐 쓰는 실험에 <span class="nb">썼다(</span><a href="/posts/thunderbolt-01-connect/">썬더볼트 1편</a><span class="nb">).</span></li>
+</ul>
+<h2 id="모델을-볼-때-따지는-여덟-가지">모델을 볼 때 따지는 여덟 가지</h2>
+<h3 id="1-크기-숫자가-몇-개인가">1. 크기: 숫자가 몇 개인가</h3>
+<p>모델은 거대한 <span class="nb">숫자(매개변수)</span> 묶음입니다. <span class="nb">「27B」는</span> 숫자가 270억 개쯤이라는 뜻입니다. 파일 크기는 거의 <strong>숫자 개수 × 숫자 하나에 쓰는 비트 ÷ 8</strong><span class="nb">입니다(</span><a href="/posts/01-model-file/">1단계</a><span class="nb">).</span> 숫자가 많을수록 대체로 더 많이 알고 더 잘 따지지만, 그만큼 메모리를 많이 쓰고 느립니다.</p>
+<p>이 블로그의 기계에 올린 언어 모델은 6억 <span class="nb">개(Qwen3</span> <span class="nb">0.6B)부터</span> <span class="nb">1,220억</span> <span class="nb">개(Qwen3.5</span> 122B, 두 대를 <span class="nb">합쳐서)까지였습니다.</span> 국산 큰 모델은 <span class="nb">1,122억~7,500억</span> 개여서 올리지 않고 공개된 점수로만 봤습니다.</p>
+<h3 id="2-일반-모델과-moe">2. 일반 모델과 MoE</h3>
+<p><strong>일반 <span class="nb">모델(dense)</span></strong> 은 토큰 하나를 쓸 때마다 모든 숫자를 계산합니다. <strong>전문가 <span class="nb">혼합(MoE)</span></strong> 모델은 숫자를 여러 <span class="nb">「전문가」</span> 묶음으로 나눠 두고, 토큰마다 그중 몇 개만 골라 계산합니다. 이름에 숫자가 두 개 붙은 모델이 MoE입니다. Gemma 4 <span class="nb">26B-A4B는</span> <span class="nb">「전체</span> 260억, 한 번에 <span class="nb">40억」이라는</span> 뜻입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>견준 것</th>
+<th>결과</th>
+<th>글</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 <span class="nb">12B(일반)와</span> 26B-A4B(MoE)</td>
+<td>노트북에서 낼 수 있는 이론상 최고 속도가 초당 19토큰과 60토큰</td>
+<td><a href="/posts/01-model-file/">1단계</a></td>
+</tr>
+<tr>
+<td>코딩 에이전트 일곱 모델</td>
+<td>Mac mini에서 MoE 다섯은 과제 한 바퀴에 <span class="nb">4~34분,</span> 일반 둘은 <span class="nb">36~62분</span></td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 122B-A10B와 <span class="nb">Qwen3.8</span> 27B</td>
+<td>파일이 세 배 가까이 큰 122B가 답을 초당 <span class="nb">17.0토큰,</span> 27B가 <span class="nb">6.1토큰으로</span> 씀</td>
+<td><a href="/posts/thunderbolt-04-giant/">썬더볼트 4편</a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>MoE는 빠르다.</strong> 답을 쓸 때 토큰마다 메모리에서 읽어 오는 숫자가 적기 때문이다. 로컬 기계에서는 이 읽기가 속도를 정한다.</li>
+<li><strong>MoE도 숫자 전부를 메모리에 올려야 한다.</strong> 한 번에 쓰는 것이 일부일 뿐, 어느 전문가가 불릴지 모르므로 전부 올려 둔다. 그래서 크기 걱정은 일반 모델과 같다.</li>
+<li><strong>빠르다고 더 맞히지는 않는다.</strong> 122B는 140문제에서 27B와 같은 수준을 3배 빨리 <span class="nb">풀었다(</span><a href="/posts/thunderbolt-05-smarter/">썬더볼트 5편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="3-압축-숫자-하나에-몇-비트를-쓰나">3. 압축: 숫자 하나에 몇 비트를 쓰나</h3>
+<p>원래 모델은 숫자 하나에 <span class="nb">16비트(BF16)를</span> 씁니다. 이것을 8비트, 4비트, 3비트로 줄이는 일을 양자화라고 합니다. 파일이 작아지고 빨라지는 대신 품질이 조금씩 떨어집니다. 이름에 붙은 기호가 압축 단계입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기호</th>
+<th>숫자 하나에</th>
+<th>쓰인 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16</td>
+<td>16비트, 원본</td>
+<td><span class="nb">Qwen3.5</span> 9B 원본 비교</td>
+</tr>
+<tr>
+<td><span class="nb">Q8_0</span></td>
+<td>약 <span class="nb">8.4비트</span></td>
+<td>썬더볼트 3편의 <span class="nb">Qwen3.8</span> 27B 큰 판</td>
+</tr>
+<tr>
+<td><span class="nb">Q6_K,</span> <span class="nb">Q5_K_M</span></td>
+<td>약 <span class="nb">6.3,</span> <span class="nb">5.7비트</span></td>
+<td>14단계 비교</td>
+</tr>
+<tr>
+<td><span class="nb">Q4_K_M</span></td>
+<td>약 <span class="nb">4.8비트</span></td>
+<td><span class="nb">Qwen3.8</span> 27B, 국산 모델 대부분</td>
+</tr>
+<tr>
+<td><span class="nb">IQ4_XS</span></td>
+<td>약 <span class="nb">4.1비트</span></td>
+<td>Gemma 4, <span class="nb">Qwen3.6</span></td>
+</tr>
+<tr>
+<td>NVFP4</td>
+<td>4비트</td>
+<td>Ollama가 Mac에 내려 주는 MLX 판</td>
+</tr>
+<tr>
+<td><span class="nb">IQ3_S,</span> <span class="nb">Q3_K_XL</span></td>
+<td>3비트 남짓</td>
+<td><span class="nb">Qwen3.5</span> 122B</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>UD가 붙은 이름</strong><span class="nb">(UD-Q4_K_M,</span> <span class="nb">UD-IQ4_XS)은</span> Unsloth가 만든 판이다.</li>
+<li><strong>4비트라는 이름이어도 모든 숫자를 같은 비트로 줄이지는 않는다.</strong> <span class="nb">Qwen3.8</span> 27B의 <span class="nb">UD-Q4_K_M을</span> 열어 숫자 덩어리 866개를 세어 보니, 중요한 곳은 비트를 더 쓰고 덜 중요한 곳은 더 줄여 평균이 <span class="nb">4.85비트였다.</span> 마지막 출력층은 <span class="nb">6.56비트,</span> 생각하는 <span class="nb">층(FFN)은</span> <span class="nb">4.68비트였다(</span><a href="/posts/01-model-file/">1단계</a><span class="nb">).</span></li>
+<li><strong><span class="nb">Q4_K_M은</span> 괜찮은 자리였다.</strong> <span class="nb">Qwen3.5</span> 9B로 아홉 단계를 견주니, <span class="nb">Q4_K_M은</span> 원본의 3분의 1 크기로 답을 <span class="nb">2.8배</span> 빨리 쓰면서 번역 점수가 원본과 같았다. 다음 토큰 1순위는 한국어 글에서 <span class="nb">92.6%</span> 원본과 <span class="nb">같았다(</span><a href="/posts/14-quantization/">14단계</a><span class="nb">).</span></li>
+<li><strong>3비트 아래는 조심한다.</strong> 원본과의 어긋남이 빠르게 커졌고, 가장 작은 2비트 판은 번역을 빼먹거나 같은 말을 <span class="nb">되풀이했다(</span><a href="/posts/14-quantization/">14단계</a><span class="nb">).</span></li>
+<li><strong>더 큰 판이 늘 낫지도 않았다.</strong> <span class="nb">Qwen3.8</span> 27B의 8비트 판을 두 Mac에 나눠 올려도, 4비트 판과 다음 토큰 1순위가 <span class="nb">95%</span> 같았고 번역 점수도 같은 <span class="nb">수준이었다(</span><a href="/posts/thunderbolt-03-bigger/">썬더볼트 3편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="4-파일-형식과-엔진">4. 파일 형식과 엔진</h3>
+<p>같은 모델도 파일 형식이 여럿이고, 형식마다 읽는 <span class="nb">프로그램(엔진)이</span> <span class="nb">다릅니다(</span><a href="/posts/mlx-gguf-ollama/">Ollama 1편</a><span class="nb">).</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>이름</th>
+<th>무엇인가</th>
+<th>이 블로그에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GGUF</td>
+<td>llama.cpp가 읽는 파일 형식</td>
+<td>노트북의 모든 모델, Mac mini의 국산 모델</td>
+</tr>
+<tr>
+<td>MLX</td>
+<td>애플이 만든 계산 틀과 그 파일 형식</td>
+<td>Mac mini의 <span class="nb">Qwen3.8,</span> Gemma 4</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>모델을 받아 띄워 주는 프로그램</td>
+<td>두 엔진을 안에 품고, 모델마다 고른다</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mac에서는 MLX가 답을 빨리 썼다.</strong> 같은 Mac mini에서 Gemma 4는 <span class="nb">50%,</span> <span class="nb">Qwen3.8은</span> <span class="nb">10%</span> <span class="nb">빨랐다(</span><a href="/posts/03-engines/">3단계</a><span class="nb">).</span></li>
+<li><strong>대신 MLX는 긴 대화에서 메모리가 모자라 멈췄다.</strong> 코딩 에이전트 시험에서 MLX 서버가 여러 번 <span class="nb">멈췄다(</span><a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span></li>
+<li><strong>Ollama는 이름 하나로 기계마다 다른 파일을 준다.</strong> Mac에서 <code><span class="nb">qwen3.8:27b</span></code>를 받으면 MLX <span class="nb">판(NVFP4)이,</span> 다른 기계에서는 GGUF가 <span class="nb">온다(</span><a href="/posts/ollama-05-tags/">Ollama 5편</a><span class="nb">).</span></li>
+<li><strong>엔진이 기능을 가른다.</strong> Ollama의 MLX 엔진으로 도는 모델은 JSON 형식 요청에 HTTP 501로 <span class="nb">답했고(</span><a href="/posts/korean-llm-07-forced-format/">국산 7편</a><span class="nb">),</span> <span class="nb">llama.cpp</span> 엔진은 기억할 길이를 넘긴 요청을 중간을 잘라 <span class="nb">넘겼다(</span><a href="/posts/ollama-04-direct/">Ollama 4편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="5-대화-기억kv-캐시">5. 대화 <span class="nb">기억(KV</span> <span class="nb">캐시)</span></h3>
+<p>모델은 앞의 글을 매번 다시 계산하지 않으려고, 토큰마다 계산한 결과를 남겨 둡니다. 이것이 KV 캐시이고, 이 블로그에서는 대화 기억이라고 부릅니다. 크기는 모델 구조마다 크게 <span class="nb">다릅니다(</span><a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>1천 토큰마다</th>
+<th>3만 토큰이면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3.6</span> <span class="nb">35B-A3B</span></td>
+<td>20MB</td>
+<td><span class="nb">0.6GB</span></td>
+</tr>
+<tr>
+<td><span class="nb">GLM-4.7-Flash</span></td>
+<td>54MB</td>
+<td><span class="nb">1.6GB</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>66MB</td>
+<td><span class="nb">2.0GB</span></td>
+</tr>
+<tr>
+<td>Devstral Small 2 24B</td>
+<td>164MB</td>
+<td><span class="nb">4.9GB</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><span class="nb">Qwen3.6과</span> <span class="nb">Qwen3.8은</span> 층 네 개 가운데 하나만 대화 기억을 쌓는다.</strong> 나머지 층은 대화가 길어져도 크기가 그대로인 상태만 둔다.</li>
+<li><strong>Devstral은 40층 모두 쌓는다.</strong> 그래서 같은 대화에서 기억이 <span class="nb">Qwen3.6의</span> 8배로 자란다.</li>
+<li><strong>GLM은 기억을 압축해서 쌓는다.</strong></li>
+</ul>
+<p>파일이 작은 모델이 늘 유리한 것은 아닙니다. Devstral은 파일이 14GB로 작았지만, 대화가 길어지자 기억이 가장 빨리 자랐습니다.</p>
+<h3 id="6-생각-스위치">6. 생각 스위치</h3>
+<p>요즘 모델은 답하기 전에 <span class="nb">「생각」을</span> 길게 쓰는 기능이 있습니다. 생각을 켜면 어려운 문제를 더 잘 풀 수 있지만 느려집니다. 이 연재에서는 이 스위치가 여러 번 결과를 갈랐습니다.</p>
+<ul>
+<li><strong>끌 수 없는 모델이 있다.</strong> <span class="nb">Tri-21B-Think는</span> 생각을 끄라고 보내도 답 안에 <code><span class="nb">&lt;think&gt;</span></code>부터 <span class="nb">썼다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span></li>
+<li><strong>생각 속에 일을 해 버리는 모델이 있다.</strong> <span class="nb">Kanana-2는</span> 생각을 켜면 답과 도구 호출 대부분을 생각 속에 <span class="nb">썼다(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">).</span></li>
+<li><strong>프로그램이 몰래 켜기도 한다.</strong> Ollama는 <span class="nb">Qwen3.8의</span> 생각을 기본으로 켜고, 웹 UI는 끄라는 값을 보내지 않았다. 그래서 대화 제목을 만들 때도 <span class="nb">생각했다(</span><a href="/posts/ollama-08-webui/">Ollama 8편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="7-대화-형식과-토큰">7. 대화 형식과 토큰</h3>
+<p>모델마다 대화를 적는 <span class="nb">틀(chat</span> <span class="nb">template)과</span> 글을 자르는 <span class="nb">방법(토크나이저)이</span> 다릅니다.</p>
+<ul>
+<li><strong>대화 틀이 엄격하면 다른 프로그램과 부딪친다.</strong> Devstral의 틀은 사용자와 모델이 번갈아 말하는지 검사해서, Claude Code가 보내는 메시지 순서를 첫 요청부터 거절했다. 검사 한 줄을 뺀 사본으로만 <span class="nb">돌았다(</span><a href="/posts/agent-02-setup/">12단계</a><span class="nb">).</span></li>
+<li><strong>같은 한국어 글도 모델마다 토큰 수가 다르다.</strong> <span class="nb">2,346자를</span> 보내 세어 보니 100자당 국산 모델은 <span class="nb">45~49토큰,</span> <span class="nb">Qwen3.6은</span> <span class="nb">54토큰이었다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span> 토큰이 적으면 같은 글을 더 빨리 읽고 더 길게 기억한다.</li>
+</ul>
+<h3 id="8-라이선스">8. 라이선스</h3>
+<p>모델을 받아 쓰는 조건입니다. 개인 실험에는 대부분 문제가 없지만, 서비스에 쓸 생각이라면 먼저 봐야 합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>모델</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상업 이용도 <span class="nb">허용(Apache</span> <span class="nb">2.0,</span> <span class="nb">MIT)</span></td>
+<td><span class="nb">Qwen3.8</span> 27B, <span class="nb">Qwen3.5</span> 9B와 122B, Qwen3 4B, <span class="nb">bge-m3,</span> Tri-21B-Think, <span class="nb">Mi:dm</span> <span class="nb">2.0</span> Base</td>
+</tr>
+<tr>
+<td>상업 이용에 조건</td>
+<td><span class="nb">Kanana-2</span> 30B, SEED Think <span class="nb">32B(월</span> 사용자 1천만 명이 넘으면 따로 <span class="nb">허락)</span></td>
+</tr>
+<tr>
+<td>상업 이용 금지</td>
+<td>EXAONE <span class="nb">4.5(연구와</span> 교육 <span class="nb">목적만)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>라이선스는 <a href="/posts/01-model-file/">1단계</a>, <a href="/posts/10-documents/">10단계</a>, <a href="/posts/14-quantization/">14단계</a>, <a href="/posts/thunderbolt-04-giant/">썬더볼트 4편</a>, <a href="/posts/korean-llm-01-numbers/">국산 1편</a>에 적힌 것만 옮겼습니다. 나머지 모델은 이 글에서 따로 확인하지 않았습니다.</p>
+<h2 id="모델-지도">모델 지도</h2>
+<p>연재에 나온 모델을 한 표에 모았습니다. <span class="nb">「처음</span> 나온 <span class="nb">글」은</span> 그 모델을 처음 돌린 글입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>만든 곳</th>
+<th>구조</th>
+<th>처음 나온 글</th>
+<th>한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><span class="nb">Qwen3.8</span> 27B</strong></td>
+<td>알리바바</td>
+<td>일반 277억</td>
+<td><a href="/posts/01-model-file/">1단계</a></td>
+<td>Mac mini의 기본 모델, 꼼꼼하지만 느림</td>
+</tr>
+<tr>
+<td><strong>Gemma 4 <span class="nb">26B-A4B</span></strong></td>
+<td>구글</td>
+<td>MoE 258억 중 40억</td>
+<td><a href="/posts/01-model-file/">1단계</a></td>
+<td>노트북의 기본 모델, 커밋 메시지와 요약을 가장 잘함</td>
+</tr>
+<tr>
+<td><strong><span class="nb">Qwen3.6</span> <span class="nb">35B-A3B</span></strong></td>
+<td>알리바바</td>
+<td>MoE 350억 중 30억</td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+<td>코딩 에이전트와 도구 호출을 가장 잘함, 빠름</td>
+</tr>
+<tr>
+<td>Qwen3-Coder <span class="nb">30B-A3B</span></td>
+<td>알리바바</td>
+<td>MoE 300억 중 30억, 코딩용</td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+<td>이름과 달리 코딩 과제를 가장 적게 풂</td>
+</tr>
+<tr>
+<td>Devstral Small 2 24B</td>
+<td>Mistral AI</td>
+<td>일반 240억, 코딩용</td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+<td>대화 틀 검사로 첫 요청부터 막힘</td>
+</tr>
+<tr>
+<td><span class="nb">GLM-4.7-Flash</span></td>
+<td><span class="nb">Z.ai</span></td>
+<td>MoE 300억 중 30억</td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+<td>대화 기억을 압축해 쌓음</td>
+</tr>
+<tr>
+<td>Laguna XS <span class="nb">2.1</span></td>
+<td>-</td>
+<td>MoE 330억 중 30억, 코딩용</td>
+<td><a href="/posts/agent-01-seven-models/">11단계</a></td>
+<td>로컬 에이전트 코딩용으로 소개된 모델</td>
+</tr>
+<tr>
+<td><span class="nb">Mi:dm</span> <span class="nb">2.0</span> Base</td>
+<td>KT</td>
+<td>일반 115억</td>
+<td><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a></td>
+<td>가장 작은 국산, 글을 붙이면 잘 맞힘</td>
+</tr>
+<tr>
+<td>Tri-21B-Think</td>
+<td>트릴리온랩스</td>
+<td>일반 207억, 생각</td>
+<td><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a></td>
+<td>생각을 끌 수 없어 느림</td>
+</tr>
+<tr>
+<td><span class="nb">Kanana-2</span> 30B</td>
+<td>카카오</td>
+<td>MoE 300억 중 30억</td>
+<td><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a></td>
+<td>국산 가운데 가장 빠름</td>
+</tr>
+<tr>
+<td>EXAONE <span class="nb">4.5</span></td>
+<td>LG</td>
+<td>일반 330억</td>
+<td><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a></td>
+<td>국산 가운데 유일하게 코딩 과제를 풂</td>
+</tr>
+<tr>
+<td>SEED Think 32B</td>
+<td>네이버</td>
+<td>일반 320억, 생각</td>
+<td><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a></td>
+<td>Ollama가 구조를 몰라 올리지 못함</td>
+</tr>
+<tr>
+<td>Qwen3 4B</td>
+<td>알리바바</td>
+<td>일반 40억</td>
+<td><a href="/posts/03-engines/">3단계</a></td>
+<td>노트북 NPU와 미세조정에 쓴 작은 모델</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 4B</td>
+<td>알리바바</td>
+<td>일반 40억, 새 구조</td>
+<td><a href="/posts/10-documents/">10단계</a></td>
+<td>학습이 느려 Qwen3 4B로 바꿈</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> 9B</td>
+<td>알리바바</td>
+<td>일반 90억</td>
+<td><a href="/posts/14-quantization/">14단계</a></td>
+<td>압축 아홉 단계를 견준 모델</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.5</span> <span class="nb">122B-A10B</span></td>
+<td>알리바바</td>
+<td>MoE <span class="nb">1,220억</span> 중 100억</td>
+<td><a href="/posts/thunderbolt-04-giant/">썬더볼트 4편</a></td>
+<td>두 Mac을 합쳐야 들어가는 모델</td>
+</tr>
+<tr>
+<td>Qwen3 <span class="nb">0.6B</span></td>
+<td>알리바바</td>
+<td>일반 6억</td>
+<td><a href="/posts/mlx-gguf-ollama/">Ollama 1편</a></td>
+<td>설정을 빨리 확인하는 아주 작은 모델</td>
+</tr>
+<tr>
+<td>DFlash2</td>
+<td>-</td>
+<td>초안 모델</td>
+<td><a href="/posts/ollama-05-tags/">Ollama 5편</a></td>
+<td>큰 모델의 답을 미리 짐작하는 작은 모델</td>
+</tr>
+<tr>
+<td><span class="nb">bge-m3</span></td>
+<td>BAAI</td>
+<td>임베딩 5억 <span class="nb">6,800만</span></td>
+<td><a href="/posts/10-documents/">10단계</a></td>
+<td>문서 검색에서 글을 벡터로 바꿈</td>
+</tr>
+<tr>
+<td>Claude(Sonnet <span class="nb">5.5</span> <span class="nb">등)</span></td>
+<td>Anthropic</td>
+<td>클라우드</td>
+<td><a href="/posts/08-commit-message/">8단계</a></td>
+<td>견주는 기준과 클라우드 비용의 기준</td>
+</tr>
+<tr>
+<td>Z-Image-Turbo</td>
+<td>-</td>
+<td>그림 모델</td>
+<td>홈 화면</td>
+<td>홈의 사이보그 그림을 만든 모델</td>
+</tr>
+</tbody>
+</table></div>
+<p>굵게 쓴 셋이 연재 내내 가장 많이 쓴 모델입니다. <span class="nb">「-」는</span> 만든 곳을 확인하지 못한 모델입니다.</p>
+<h2 id="늘-돌린-세-모델">늘 돌린 세 모델</h2>
+<h3 id="qwen38-27b-mac-mini의-기본-모델"><span class="nb">Qwen3.8</span> 27B: Mac mini의 기본 모델</h3>
+<p><strong>어떤 모델인가.</strong> 알리바바의 Qwen 계열로, 2026년 8월에 나온 일반 모델입니다. 숫자 277억 개를 토큰마다 모두 계산합니다. 층 네 개 가운데 하나만 대화 기억을 쌓는 새 구조라 대화 기억이 1천 토큰마다 66MB입니다. 모델 소개에는 26만 토큰까지 읽는다고 적혀 있지만, Mac mini에서는 메모리가 그보다 먼저 찹니다. Apache <span class="nb">2.0입니다.</span></p>
+<p><strong>왜 골랐나.</strong> <a href="/posts/01-model-file/">1단계</a>에서 Mac mini의 GPU <span class="nb">몫(그때</span> <span class="nb">19.07GB)에</span> 들어가는 모델 가운데 가장 똑똑한 쪽을 골랐습니다. 느릴 것은 감수했습니다. 압축은 <span class="nb">Q4_K_M(16.56GB)으로</span> 골랐고, 여유가 <span class="nb">2.5GB</span> 남았습니다.</p>
+<p><strong>어떤 판을 썼나.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>판</th>
+<th>크기</th>
+<th>엔진</th>
+<th>쓴 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">UD-Q4_K_M</span> GGUF</td>
+<td><span class="nb">16.56GB</span></td>
+<td><span class="nb">llama.cpp</span></td>
+<td><span class="nb">1~2단계,</span> 썬더볼트 <span class="nb">3·5편</span></td>
+</tr>
+<tr>
+<td>MLX 4bit</td>
+<td><span class="nb">16.07GB</span></td>
+<td>MLX</td>
+<td><span class="nb">3~13단계의</span> Mac mini 서버</td>
+</tr>
+<tr>
+<td>Ollama <code><span class="nb">qwen3.8:27b</span></code><span class="nb">(NVFP4)</span></td>
+<td><span class="nb">18.2GB</span></td>
+<td>Ollama의 MLX 엔진</td>
+<td>Ollama 연재부터 지금까지</td>
+</tr>
+<tr>
+<td><span class="nb">Q8_0</span> GGUF</td>
+<td><span class="nb">29.05GB</span></td>
+<td>llama.cpp, 두 Mac</td>
+<td>썬더볼트 3편</td>
+</tr>
+<tr>
+<td>MLX 8bit</td>
+<td><span class="nb">29.5GB</span></td>
+<td>MLX, 두 Mac</td>
+<td>썬더볼트 6편</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>해 보니.</strong></p>
+<ul>
+<li><strong>느리다.</strong> Mac mini에서 <span class="nb">llama.cpp로</span> 질문 읽기가 초당 62토큰, 답 쓰기가 <span class="nb">6.3토큰이었다(</span><a href="/posts/02-engine/">2단계</a><span class="nb">).</span> MLX로 바꾸자 답 쓰기가 <span class="nb">6.9토큰으로</span> <span class="nb">10%</span> <span class="nb">빨라졌다(</span><a href="/posts/03-engines/">3단계</a><span class="nb">).</span> Ollama의 기본 태그는 <span class="nb">초안(MTP)을</span> 써서 답을 <span class="nb">1.8~2.6배</span> 빨리 <span class="nb">썼다(</span><a href="/posts/ollama-05-tags/">Ollama 5편</a><span class="nb">).</span></li>
+<li><strong>꼼꼼하다.</strong> 웹 UI에서 <span class="nb">「Mac</span> mini · Qwen <span class="nb">3.8</span> <span class="nb">27B」는</span> 꼼꼼한 답용으로 <span class="nb">두었다(</span><a href="/posts/06-chat-web/">6단계</a><span class="nb">).</span> 웹 검색을 켜자 검색어 3개로 결과 13개를 모아 사흘치 날씨를 날짜별로 <span class="nb">정리했다(</span><a href="/posts/07-web-search/">7단계</a><span class="nb">).</span></li>
+<li><strong>커밋 메시지는 지시문을 따라 바뀌었다.</strong> 제목은 7개 모두 맞혔고, 지시문 두 줄을 더하자 본문을 쓴 초안이 2개에서 7개로 늘었다. 작업하면서 알게 된 맥락은 쓰지 <span class="nb">못했다(</span><a href="/posts/08-commit-message/">8단계</a><span class="nb">).</span></li>
+<li><strong>모르는 것은 지어낸다.</strong> 연재 글에 관한 질문 18개를 문서 없이 묻자 3개만 맞혔고, 정전 뒤 켜지게 하는 항목을 <code>autoPowerOn</code>이라고 지어냈다. 글 조각 3개를 붙여 주자 17개를 <span class="nb">맞혔다(</span><a href="/posts/10-documents/">10단계</a><span class="nb">).</span></li>
+<li><strong>코딩 에이전트로는 엔진을 탔다.</strong> MLX 서버에서는 Mac mini 6번 중 3번 통과했고, 서버가 메모리 부족으로 멈춘 일이 <span class="nb">있었다(</span><a href="/posts/agent-01-seven-models/">11단계</a>, <a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span> 같은 과제를 Ollama로 돌리자 6번 모두 <span class="nb">통과했다(</span><a href="/posts/ollama-02-mac-mini/">Ollama 2편</a><span class="nb">).</span></li>
+<li><strong>번역 문단이 가장 쓸 만했다.</strong> FLORES 문장 <span class="nb">점수(chrF++)는</span> <span class="nb">영→한</span> <span class="nb">36.1,</span> <span class="nb">한→영</span> <span class="nb">58.1이었고,</span> 문서와 블로그 글 문단 12개 가운데 쓸 만한 답이 11개로 가장 <span class="nb">많았다(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">).</span></li>
+<li><strong>코드 도우미로는 정확하지만 느렸다.</strong> 빌드 로그 요약 점수가 11점으로 가장 높았고, 긴 로그 하나는 이 모델만 <span class="nb">맞혔다(</span><a href="/posts/local-helper-01-build-logs/">도우미 1편</a><span class="nb">).</span> 코드 찾기 8개와 수정 6개를 모두 맞혔지만 가장 <span class="nb">느렸다(찾기</span> 평균 <span class="nb">67.5초)(</span><a href="/posts/local-helper-02-find-and-patch/">도우미 2편</a><span class="nb">).</span> 심은 결함 6개 가운데 5개를 짚었지만, 깨끗한 커밋 2개에 없는 결함을 <span class="nb">댔다(</span><a href="/posts/local-helper-03-review/">도우미 3편</a><span class="nb">).</span></li>
+<li><strong>혼자 고치게 하면 시간 제한에 걸렸다.</strong> 고장 12번 가운데 9번을 고쳤고, 30분 제한에 다섯 번 <span class="nb">걸렸다(</span><a href="/posts/local-helper-05-local-first/">도우미 5편</a><span class="nb">).</span></li>
+<li><strong>더 큰 모델과 견줘도 같은 수준이었다.</strong> 수학, 한국어 지식, 영어 지식 140문제에서 27B는 68개, 두 Mac을 채운 122B는 71개를 맞혔다. 대신 27B는 2시간 18분, 122B는 46분이 <span class="nb">걸렸다(</span><a href="/posts/thunderbolt-05-smarter/">썬더볼트 5편</a><span class="nb">).</span></li>
+</ul>
+<p><strong>지금.</strong> Mac mini의 Ollama에서 웹 UI의 기본 모델로 돌고, 쉬면 <span class="nb">내려갑니다(</span><a href="/posts/ollama-10-decision/">Ollama 10편</a><span class="nb">).</span></p>
+<h3 id="gemma-4-26b-a4b-노트북의-기본-모델">Gemma 4 <span class="nb">26B-A4B:</span> 노트북의 기본 모델</h3>
+<p><strong>어떤 모델인가.</strong> 구글이 2026년 4월에 낸 MoE 모델입니다. 숫자는 258억 개이고, 토큰마다 그중 40억 개쯤만 계산합니다.</p>
+<p><strong>왜 골랐나.</strong> <a href="/posts/01-model-file/">1단계</a>에서 노트북의 GPU 몫에 남는 <span class="nb">17.6GB를</span> 기준으로 다시 골랐습니다. <span class="nb">IQ4_XS</span> <span class="nb">판(13.60GB)이</span> 들어가고, 노트북에서 낼 수 있는 이론상 속도가 초당 60토큰으로, 일반 모델 Gemma 4 <span class="nb">12B(19토큰)보다</span> 빨랐습니다. 두 기계에 모두 들어가서, <span class="nb">Qwen3.8과</span> 기계끼리, 모델끼리 견주는 데도 썼습니다.</p>
+<p><strong>해 보니.</strong></p>
+<ul>
+<li><strong>Mac에서는 MLX로 <span class="nb">50%</span> 빨랐다.</strong> Mac mini에서 답 쓰기가 <span class="nb">llama.cpp로</span> 초당 <span class="nb">27.0토큰,</span> MLX로 <span class="nb">40.5토큰이었다(</span><a href="/posts/03-engines/">3단계</a><span class="nb">).</span></li>
+<li><strong>빠른 답용이다.</strong> 웹 UI에는 <span class="nb">「노트북</span> · Gemma 4 <span class="nb">26B」로</span> <span class="nb">두었다(</span><a href="/posts/06-chat-web/">6단계</a><span class="nb">).</span> 웹 검색에서는 검색어 1개로 오늘 날씨만 <span class="nb">답했다(</span><a href="/posts/07-web-search/">7단계</a><span class="nb">).</span> 문서 없이 물으면 18개 중 2개를 맞혔고, 답 하나에 평균 <span class="nb">10초였다(</span><a href="/posts/10-documents/">10단계</a><span class="nb">).</span></li>
+<li><strong>커밋 메시지와 요약을 가장 잘했다.</strong> 커밋 메시지 7개가 모두 내용과 형식이 맞은 모델은 이것뿐이었고, 요약에서 틀린 내용이 없었던 것도 <span class="nb">이것뿐이었다(</span><a href="/posts/korean-llm-03-reading-writing/">국산 3편</a><span class="nb">).</span> 답을 JSON으로 받게 해도 7개 모두 <span class="nb">맞았다(</span><a href="/posts/korean-llm-07-forced-format/">국산 7편</a><span class="nb">).</span></li>
+<li><strong>국산 견주기의 기준선이 됐다.</strong> 문서 검색 18개 중 17개, 코딩 6번 모두 통과, <span class="nb">영→한</span> 번역 점수 <span class="nb">37.1로</span> 가장 <span class="nb">높았다(</span><a href="/posts/korean-llm-06-summary/">국산 6편</a>, <a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">).</span></li>
+<li><strong>형식은 가끔 어겼다.</strong> 세 문장으로 요약하라는데 번호 목록으로 <span class="nb">썼다(</span><a href="/posts/korean-llm-03-reading-writing/">국산 3편</a><span class="nb">).</span> 지시서대로 고치기는 JSON 문자열에 탭을 그대로 넣는 등으로 6개 중 3개만 <span class="nb">통과했다(</span><a href="/posts/local-helper-02-find-and-patch/">도우미 2편</a><span class="nb">).</span></li>
+<li><strong>엔진에 따라 같은 모델이 다르게 굴었다.</strong> 노트북의 <span class="nb">llama-server에서는</span> 실행마다 생각을 <span class="nb">1천~1만</span> 자 썼고, Ollama에서는 한 자도 쓰지 않았다. 코딩 과제는 9번 모두에서 6번 중 4번 통과로 <span class="nb">내려갔다(</span><a href="/posts/ollama-03-laptop/">Ollama 3편</a><span class="nb">).</span></li>
+</ul>
+<p><strong>자리.</strong> 국산 견주기를 마칠 때까지 노트북의 <span class="nb">llama-server에서</span> 늘 켜 두고, 웹 UI에서 고를 수 있게 <span class="nb">했습니다(</span><a href="/posts/korean-llm-06-summary/">국산 6편</a><span class="nb">).</span></p>
+<h3 id="qwen36-35b-a3b-코딩과-도구-호출의-기준선"><span class="nb">Qwen3.6</span> <span class="nb">35B-A3B:</span> 코딩과 도구 호출의 기준선</h3>
+<p><strong>어떤 모델인가.</strong> 알리바바의 MoE 모델로, 숫자 350억 개 가운데 토큰마다 30억 개를 계산합니다. 코딩도 하는 범용 모델이고, 대화 기억이 1천 토큰마다 20MB로 이 블로그에서 쓴 모델 가운데 가장 작습니다.</p>
+<p><strong>왜 골랐나.</strong> <a href="/posts/agent-01-seven-models/">11단계</a>의 코딩 에이전트 후보 일곱 가운데 하나로 처음 썼습니다. 가장 잘해서 그 뒤로 MoE의 대표, 국산 모델과 견주는 해외 모델, 코딩 도우미의 주력으로 썼습니다.</p>
+<p><strong>어떤 판을 썼나.</strong> Mac mini의 MLX 서버에는 4비트 MLX <span class="nb">판(19GB),</span> Ollama와 노트북에는 Unsloth의 <span class="nb">UD-IQ4_XS</span> <span class="nb">GGUF(17.7GB)를</span> 썼습니다. Ollama가 Mac에 내려 주는 NVFP4 판은 23GB라 Mac mini에 들어가지 <span class="nb">않았습니다(</span><a href="/posts/ollama-02-mac-mini/">Ollama 2편</a><span class="nb">).</span></p>
+<p><strong>해 보니.</strong></p>
+<ul>
+<li><strong>코딩 에이전트로 가장 나았다.</strong> Mac mini에서 과제 세 개를 한 바퀴에 <span class="nb">4~6분에</span> 끝냈고, 결과물은 두 기계에서 15번 모두 <span class="nb">맞았다(</span><a href="/posts/agent-01-seven-models/">11단계</a><span class="nb">).</span></li>
+<li><strong>도구 호출이 가장 정확했다.</strong> 도구를 부르는 18문항에서 생각을 끄면 17개, 켜도 17개를 <span class="nb">맞혔다(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">).</span></li>
+<li><strong>빠르다.</strong> Mac mini에서 답을 초당 28토큰쯤 썼고, 긴 빌드 로그를 36초에 <span class="nb">읽었다(</span><a href="/posts/local-helper-01-build-logs/">도우미 1편</a><span class="nb">).</span> 코드 찾기는 8개 중 7개를 평균 <span class="nb">12.3초에,</span> 지시서대로 고치기는 6개를 모두 가장 빨리 <span class="nb">해냈다(</span><a href="/posts/local-helper-02-find-and-patch/">도우미 2편</a><span class="nb">).</span></li>
+<li><strong>혼자 고치기에서 클라우드를 한 번도 부르지 않았다.</strong> 고장 12번을 모두 고쳤지만 하나에 평균 <span class="nb">6.9분이</span> 걸렸다. 같은 일을 Sonnet은 12초에 했고, 12번에 아낀 비용은 <span class="nb">$0.77이었다(</span><a href="/posts/local-helper-05-local-first/">도우미 5편</a><span class="nb">).</span></li>
+<li><strong>커밋 메시지와 diff 검토는 약했다.</strong> 커밋 메시지 7개 가운데 내용과 형식이 모두 맞은 것은 <span class="nb">2개였고(</span><a href="/posts/korean-llm-03-reading-writing/">국산 3편</a><span class="nb">),</span> 심은 결함 6개 가운데 3개를 <span class="nb">짚었다(</span><a href="/posts/local-helper-03-review/">도우미 3편</a><span class="nb">).</span></li>
+<li><strong>글을 붙여 줘도 하나를 지어냈다.</strong> 게이트웨이의 버전을 묻자 버전은 맞혔지만, 조각에 없는 해를 붙여 출시일을 <span class="nb">「2024년</span> 10월 <span class="nb">28일」이라고</span> <span class="nb">했다(</span><a href="/posts/korean-llm-04-document-search/">국산 4편</a><span class="nb">).</span></li>
+<li><strong>한국어는 토큰을 더 쓴다.</strong> 같은 한국어 글이 100자당 54토큰으로, 국산 <span class="nb">모델(45~49)보다</span> <span class="nb">많았다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span></li>
+</ul>
+<h2 id="코딩-에이전트-후보-넷">코딩 에이전트 후보 넷</h2>
+<p><a href="/posts/agent-01-seven-models/">11단계</a>에서 Claude Code를 로컬 모델에 붙여 이 블로그의 코드로 과제 세 <span class="nb">개(찾기,</span> 고치기, <span class="nb">더하기)를</span> 맡겼습니다. 위의 세 모델에 더해 넷을 더 올렸습니다. 모두 Mac mini에서 <span class="nb">mlx-community의</span> 4비트 MLX 판을 썼습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>숫자</th>
+<th>파일</th>
+<th>통과</th>
+<th>한 바퀴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-Coder <span class="nb">30B-A3B</span></td>
+<td>300억 / 30억</td>
+<td>16GB</td>
+<td>1</td>
+<td>11, 9분</td>
+</tr>
+<tr>
+<td>Devstral Small 2 24B</td>
+<td>240억 / 240억</td>
+<td>14GB</td>
+<td>2</td>
+<td>62, 36분</td>
+</tr>
+<tr>
+<td><span class="nb">GLM-4.7-Flash</span></td>
+<td>300억 / 30억</td>
+<td>16GB</td>
+<td>3</td>
+<td>13, 15분</td>
+</tr>
+<tr>
+<td>Laguna XS <span class="nb">2.1</span></td>
+<td>330억 / 30억</td>
+<td>18GB</td>
+<td>3</td>
+<td>24, 25분</td>
+</tr>
+</tbody>
+</table></div>
+<p>숫자는 전체와 토큰마다 계산하는 개수, 통과는 Mac mini에서 6번 가운데 통과한 횟수입니다. 같은 시험에서 <span class="nb">Qwen3.6은</span> 5번, Gemma 4는 5번, <span class="nb">Qwen3.8은</span> 3번 통과했습니다.</p>
+<h3 id="qwen3-coder-30b-a3b"><span class="nb">Qwen3-Coder</span> <span class="nb">30B-A3B</span></h3>
+<p>알리바바가 2025년 7월에 낸 코딩용 MoE 모델로, 후보 가운데 가장 오래됐습니다. <strong>이름과 달리 가장 적게 풀었습니다.</strong> 고치기에서 이 블로그에 하나도 없는 <code><span class="nb">.tsx</span></code> 파일을 176번 찾았습니다. 한 바퀴가 빨랐던 데는 같은 일을 빠르게 되풀이하다 40번 한도에 일찍 닿은 탓도 큽니다.</p>
+<h3 id="devstral-small-2-24b">Devstral Small 2 24B</h3>
+<p>Mistral AI의 코딩용 일반 모델입니다. 후보 가운데 유일한 <span class="nb">일반(dense)</span> 코딩 모델이라 노트북에도 올렸습니다.</p>
+<ul>
+<li><strong>대화 틀 때문에 첫 요청부터 막혔다.</strong> 틀이 사용자와 모델이 번갈아 말하는지 검사해서, Claude Code의 메시지 순서를 거절했다. 검사 한 줄을 뺀 사본으로 Mac mini 6번 중 2번, 노트북 9번 중 7번 <span class="nb">통과했다(</span><a href="/posts/agent-02-setup/">12단계</a><span class="nb">).</span></li>
+<li><strong>대화 기억이 가장 빨리 자랐다.</strong> 40층 모두 기억을 쌓아, 2만 7천 토큰에서 <span class="nb">4.5GB가</span> 됐다. 이 기억이 새 요청 때 잠깐 두 벌이 되면 GPU 몫을 <span class="nb">넘는다(</span><a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span></li>
+<li><strong>Ollama에서는 다른 곳에 걸렸다.</strong> 생각 기능이 없어 Claude Code의 생각 요청에 400 오류를 <span class="nb">냈고(</span><a href="/posts/ollama-02-mac-mini/">Ollama 2편</a><span class="nb">),</span> 대화를 요약할 때마다 3만 토큰을 처음부터 다시 읽었다. Claude Code를 Ollama에 바로 붙이자 400 오류는 <span class="nb">사라졌다(</span><a href="/posts/ollama-04-direct/">Ollama 4편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="glm-47-flash"><span class="nb">GLM-4.7-Flash</span></h3>
+<p><span class="nb">Z.ai의</span> MoE 모델로, 코딩도 하는 범용 모델입니다. 6번 중 3번 통과했고, 마지막 파일이 맞았던 것은 5번이었습니다. 대화 기억을 압축해서 쌓아, 2만 8천 토큰에서 <span class="nb">1.5GB였습니다(</span><a href="/posts/agent-03-memory/">13단계</a><span class="nb">).</span></p>
+<h3 id="laguna-xs-21">Laguna XS <span class="nb">2.1</span></h3>
+<p>로컬 기계에서 에이전트 코딩을 하라고 만든 모델이라고 소개된 MoE 모델입니다. 6번 중 3번 통과했고, 한 바퀴에 <span class="nb">24~25분이</span> 걸렸습니다.</p>
+<aside class="note" aria-labelledby="note-kp28gu"><h3 id="note-kp28gu">코딩용이라는 이름</h3><p>코딩용으로 나온 <span class="nb">셋(Qwen3-Coder,</span> Devstral, <span class="nb">Laguna)은</span> 범용 MoE인 <span class="nb">Qwen3.6보다</span> 덜 통과했습니다. 에이전트 코딩은 코드를 쓰는 힘보다 도구를 제때 부르고, 결과를 읽고, 같은 일을 되풀이하지 않는 힘을 더 탔습니다. 과제 세 개, 기계 둘로 본 결과입니다.</p></aside>
+<h2 id="국산-모델">국산 모델</h2>
+<p><a href="/posts/korean-llm-01-numbers/">국산 LLM 견주기</a> 연재에서 국산 모델을 견줬습니다. 정부의 독자 AI 파운데이션 모델 사업에 나온 큰 모델들은 우리 기계에 들어가지 않아 공개된 점수로만 봤고, 기계에 들어갈 만한 다섯 개를 직접 올렸습니다.</p>
+<h3 id="직접-올린-다섯">직접 올린 다섯</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>만든 곳</th>
+<th>숫자</th>
+<th>파일</th>
+<th>라이선스</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Mi:dm</span> <span class="nb">2.0</span> Base</td>
+<td>KT</td>
+<td>115억</td>
+<td><span class="nb">7.0GB</span></td>
+<td>허용</td>
+</tr>
+<tr>
+<td>Tri-21B-Think</td>
+<td>트릴리온랩스</td>
+<td>207억</td>
+<td><span class="nb">12.6GB</span></td>
+<td>허용</td>
+</tr>
+<tr>
+<td><span class="nb">Kanana-2</span> 30B</td>
+<td>카카오</td>
+<td>300억 / 30억</td>
+<td><span class="nb">18.6GB</span></td>
+<td>조건부</td>
+</tr>
+<tr>
+<td>EXAONE <span class="nb">4.5</span></td>
+<td>LG</td>
+<td>330억</td>
+<td><span class="nb">20.0GB</span></td>
+<td>금지</td>
+</tr>
+<tr>
+<td>SEED Think 32B</td>
+<td>네이버</td>
+<td>320억</td>
+<td><span class="nb">21.3GB</span></td>
+<td>조건부</td>
+</tr>
+</tbody>
+</table></div>
+<p>라이선스 칸은 상업 이용을 허용하는지입니다. EXAONE <span class="nb">4.5는</span> 연구와 교육 목적으로만 쓸 수 있습니다.</p>
+<p>모두 Ollama로 4비트 GGUF를 받았습니다. 해외 모델 Gemma 4, <span class="nb">Qwen3.6과</span> 같은 일을 맡겨 <span class="nb">견줬습니다(</span><a href="/posts/korean-llm-06-summary/">국산 6편</a><span class="nb">).</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>요약 핵심</th>
+<th>커밋 메시지</th>
+<th>문서 검색</th>
+<th>코딩</th>
+<th><span class="nb">번역(영→한)</span></th>
+<th>도구 호출</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4</td>
+<td><span class="nb">6.5/9</span></td>
+<td><span class="nb">7/7</span></td>
+<td><span class="nb">17/18</span></td>
+<td><span class="nb">6/6</span></td>
+<td><span class="nb">37.1</span></td>
+<td><span class="nb">16/18</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3.6</span></td>
+<td><span class="nb">5.5/9</span></td>
+<td><span class="nb">2/7</span></td>
+<td><span class="nb">16/18</span></td>
+<td><span class="nb">5/6</span></td>
+<td><span class="nb">34.3</span></td>
+<td><span class="nb">17/18</span></td>
+</tr>
+<tr>
+<td>EXAONE <span class="nb">4.5</span></td>
+<td><span class="nb">6/9</span></td>
+<td><span class="nb">0/7</span></td>
+<td><span class="nb">17/18</span></td>
+<td><span class="nb">3/6</span></td>
+<td><span class="nb">35.4</span></td>
+<td><span class="nb">15/18</span></td>
+</tr>
+<tr>
+<td><span class="nb">Mi:dm</span> <span class="nb">2.0</span></td>
+<td><span class="nb">4/9</span></td>
+<td><span class="nb">0/7</span></td>
+<td><span class="nb">17/18</span></td>
+<td><span class="nb">0/6</span></td>
+<td><span class="nb">36.4</span></td>
+<td><span class="nb">14/18</span></td>
+</tr>
+<tr>
+<td><span class="nb">Kanana-2</span></td>
+<td><span class="nb">6.5/9</span></td>
+<td><span class="nb">0/7</span></td>
+<td><span class="nb">15/18</span></td>
+<td><span class="nb">0/6</span></td>
+<td><span class="nb">23.2</span></td>
+<td><span class="nb">12/18</span></td>
+</tr>
+<tr>
+<td><span class="nb">Tri-21B</span></td>
+<td><span class="nb">4.5/9</span></td>
+<td><span class="nb">0/7</span></td>
+<td><span class="nb">14/18</span></td>
+<td><span class="nb">0/6</span></td>
+<td><span class="nb">10.7</span></td>
+<td><span class="nb">14/18</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>요약, 커밋 메시지, 문서 검색, 코딩은 <a href="/posts/korean-llm-06-summary/">국산 6편</a>의 표이고, 번역은 FLORES 문장 <span class="nb">chrF++(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">),</span> 도구 호출은 생각을 끈 조건의 <span class="nb">18문항(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">)입니다.</span></p>
+<h3 id="midm-20-base-kt"><span class="nb">Mi:dm</span> <span class="nb">2.0</span> Base <span class="nb">(KT)</span></h3>
+<p><strong>가장 작은 국산 모델입니다.</strong> 노트북에서 <span class="nb">10.2GB로</span> 올라갑니다.</p>
+<ul>
+<li><strong>글을 붙여 주면 잘 맞혔다.</strong> 글 조각 3개를 붙이자 Gemma 4와 같은 17개를 맞혔고, 답 하나가 <span class="nb">7.2초로</span> 가장 빨리 <span class="nb">끝났다(</span><a href="/posts/korean-llm-04-document-search/">국산 4편</a><span class="nb">).</span></li>
+<li><strong>번역도 1위와 가까웠다.</strong> 문장 점수는 두 방향 모두 1위와 2점 안쪽이었고, 문단 12개 가운데 9개가 쓸 <span class="nb">만했다(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">).</span></li>
+<li><strong>스스로 일을 이어 가지는 못했다.</strong> 도구 하나를 부르라는 요청은 여섯 개 다 해냈지만, 두 단계로 이어 불러야 할 때는 해도 되는지 <span class="nb">되물었다(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">).</span></li>
+<li><strong>문서 없이는 가장 많이 지어냈다.</strong> 커밋 메시지와 코딩에도 맞지 <span class="nb">않았다(</span><a href="/posts/korean-llm-06-summary/">국산 6편</a><span class="nb">).</span></li>
+</ul>
+<p>공개 점수로는 가장 낮았지만, 문서 검색에서는 가장 많이 맞힌 쪽과 같았습니다. 점수보다 맡길 일로 재 보는 쪽이 쓸모 있었던 예입니다.</p>
+<h3 id="tri-21b-think-트릴리온랩스"><span class="nb">Tri-21B-Think</span> <span class="nb">(트릴리온랩스)</span></h3>
+<p><strong>생각을 끌 수 없는 모델입니다.</strong> 대화 틀에 생각을 끄는 스위치가 없어서, 짧은 일에도 생각을 길게 썼습니다.</p>
+<ul>
+<li><strong>느렸다.</strong> 문서 질문 하나에 중앙값 3분, 평균 4분 가까이 <span class="nb">걸렸다(</span><a href="/posts/korean-llm-04-document-search/">국산 4편</a><span class="nb">).</span> 도구 호출 18문항에 33분이 <span class="nb">걸렸다(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">).</span></li>
+<li><strong>번역은 생각하다 끊긴 답이 많았다.</strong> <span class="nb">영→한</span> 문장 점수가 <span class="nb">10.7이었다(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="kanana-2-30b-카카오"><span class="nb">Kanana-2</span> 30B <span class="nb">(카카오)</span></h3>
+<p><strong>국산 가운데 유일한 MoE이고, 가장 빨랐습니다.</strong> 숫자 300억 개 가운데 토큰마다 30억 개만 계산합니다. Mac mini에서 답을 초당 <span class="nb">30.1토큰으로</span> 다섯 모델 가운데 가장 빨리 <span class="nb">썼습니다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span> 같은 한국어 글을 토큰 <span class="nb">45개(100자당)로</span> 나눠, 가장 적게 썼습니다.</p>
+<ul>
+<li><strong>요약 핵심은 Gemma 4만큼 담았다.</strong> 다만 틀린 내용이 3개였고 번호 목록으로 <span class="nb">썼다(</span><a href="/posts/korean-llm-03-reading-writing/">국산 3편</a><span class="nb">).</span></li>
+<li><strong>도구 호출을 생각 속에 썼다.</strong> 코딩에서는 여섯 번 중 다섯 번 도구 호출이 실행되지 <span class="nb">않았다(</span><a href="/posts/korean-llm-05-coding/">국산 5편</a><span class="nb">).</span> 생각을 켜면 도구 호출 대부분을 생각 속에 써서, 18문항 가운데 5개만 <span class="nb">맞았다(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a><span class="nb">).</span></li>
+<li><strong>번역문만 내지 못한 답이 많았다.</strong> 문장 100개 가운데 28개였고, 그중 14개는 영어 문장을 영어로 돌려줬다. 나머지는 원문을 되풀이하거나 머리말을 붙인 <span class="nb">답이었다(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a><span class="nb">).</span></li>
+<li><strong>JSON으로 받으면 형식은 모두 맞았다.</strong> 커밋 메시지 7개가 두 기계에서 모두 형식이 맞았지만, 내용까지 맞은 것은 <span class="nb">2~3개였다(</span><a href="/posts/korean-llm-07-forced-format/">국산 7편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="exaone-45-lg">EXAONE <span class="nb">4.5</span> <span class="nb">(LG)</span></h3>
+<p><strong>국산 가운데 코딩 과제를 푼 유일한 모델입니다.</strong> 6번 중 3번 <span class="nb">통과했습니다(</span><a href="/posts/korean-llm-05-coding/">국산 5편</a><span class="nb">).</span> 문서 검색도 17개를 맞혔고, 번역과 도구 호출도 해외 모델과 가까웠습니다.</p>
+<ul>
+<li><strong>크고 느리다.</strong> 노트북에서 답을 초당 4토큰으로 썼다. 24GB Mac mini에서는 그림을 읽는 부분을 뺀 판이라야 GPU에 다 들어갔고, 그 전에는 초당 <span class="nb">0.07토큰이었다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span></li>
+<li><strong>상업 이용은 금지다.</strong> 연구와 교육 목적으로만 쓸 수 <span class="nb">있다(</span><a href="/posts/korean-llm-01-numbers/">국산 1편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="seed-think-32b-네이버">SEED Think 32B <span class="nb">(네이버)</span></h3>
+<p>전체 이름은 HyperCLOVA X SEED 32B Think입니다. <strong>Ollama가 모델 구조를 몰라 올라가지 않았습니다.</strong> 두 기계 모두에서 <span class="nb">그랬습니다(</span><a href="/posts/korean-llm-02-on-our-machines/">국산 2편</a><span class="nb">).</span> GGUF 안내에는 네이버 쪽에서 고친 <span class="nb">llama.cpp를</span> 쓰라고 적혀 <span class="nb">있습니다(</span><a href="/posts/korean-llm-01-numbers/">국산 1편</a><span class="nb">).</span></p>
+<h3 id="공개-점수로만-본-큰-국산-모델">공개 점수로만 본 큰 국산 모델</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>만든 곳</th>
+<th><span class="nb">숫자(전체</span> / <span class="nb">토큰마다)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">K-EXAONE</span> <span class="nb">2.0</span></td>
+<td>LG</td>
+<td><span class="nb">7,500억</span> / 370억</td>
+</tr>
+<tr>
+<td><span class="nb">A.X</span> K2</td>
+<td>SK텔레콤</td>
+<td><span class="nb">6,880억</span> / 330억</td>
+</tr>
+<tr>
+<td>Motif 3</td>
+<td>모티프</td>
+<td>약 <span class="nb">3,140억</span> / 132억</td>
+</tr>
+<tr>
+<td>Solar Open 2</td>
+<td>업스테이지</td>
+<td><span class="nb">2,500억</span> / 150억</td>
+</tr>
+<tr>
+<td>VAETKI</td>
+<td>NC AI</td>
+<td><span class="nb">1,122억</span> / 101억</td>
+</tr>
+</tbody>
+</table></div>
+<p>모두 MoE이고, 1천억 개가 넘어 우리 기계에 들어가지 않습니다. <a href="/posts/korean-llm-01-numbers/">국산 1편</a>에서 독립 <span class="nb">평가(Artificial</span> Analysis <span class="nb">지수)와</span> 한국어 <span class="nb">리더보드(Horangi</span> <span class="nb">4)로</span> 봤습니다.</p>
+<ul>
+<li><strong>8월 기준 국산 1위는 Motif 3였다.</strong> Artificial Analysis 지수 8월 판에서 47점이었고, 같은 판의 전체 1위는 63점이었다.</li>
+<li><strong>이 블로그의 <span class="nb">Qwen3.8</span> 27B도 생각을 켠 설정에서는 같은 판의 국산 모델보다 높았다.</strong></li>
+<li><strong>같은 모델도 판과 잰 곳에 따라 점수가 크게 달랐다.</strong> <span class="nb">K-EXAONE</span> <span class="nb">2.0은</span> 8월 판에서 31점, 지금 판에서 8점이다. 숫자는 같은 표, 같은 판 안에서만 견준다.</li>
+</ul>
+<h2 id="실험-하나를-위해-고른-모델">실험 하나를 위해 고른 모델</h2>
+<h3 id="qwen3-4b-npu와-미세조정">Qwen3 4B: NPU와 미세조정</h3>
+<p><strong>노트북의 NPU를 돌리려고 처음 골랐습니다.</strong> NPU는 AI 계산만 하는 작은 칩인데, <span class="nb">llama.cpp의</span> OpenVINO판에서는 정해진 압축 방식과 검증된 작은 모델만 돌립니다. Gemma의 <span class="nb">IQ4_XS는</span> 처리하지 못해서, 검증 목록에 있는 Qwen3 <span class="nb">4B(Q4_K_M,</span> <span class="nb">2.50GB)를</span> <span class="nb">받았습니다(</span><a href="/posts/03-engines/">3단계</a><span class="nb">).</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>엔진</th>
+<th>질문 <span class="nb">읽기(초당)</span></th>
+<th>답 <span class="nb">쓰기(초당)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vulkan</td>
+<td><span class="nb">1,363.7</span></td>
+<td><span class="nb">33.5</span></td>
+</tr>
+<tr>
+<td>SYCL</td>
+<td><span class="nb">398.4</span></td>
+<td><span class="nb">34.1</span></td>
+</tr>
+<tr>
+<td>OpenVINO GPU</td>
+<td><span class="nb">1,897.1</span></td>
+<td><span class="nb">21.0</span></td>
+</tr>
+<tr>
+<td>OpenVINO NPU</td>
+<td><span class="nb">323.5</span></td>
+<td><span class="nb">12.0</span></td>
+</tr>
+<tr>
+<td>CPU만</td>
+<td><span class="nb">103.2</span></td>
+<td><span class="nb">20.5</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>NPU로도 LLM이 돌았지만, 답 쓰기는 CPU보다 느렸습니다. NPU의 장점은 빠르기보다 전기를 적게 쓰는 데 있는데, 그때는 전력을 재지 못했습니다.</p>
+<p><strong><span class="nb">미세조정(LoRA)에도</span> 이 모델을 썼습니다.</strong> Mac mini의 27B는 올려 두기만 해도 16GB가 넘어, 학습할 자리가 없었습니다. 2507판을 MLX로 25분 <span class="nb">가르쳤습니다(</span><a href="/posts/10-documents/">10단계</a><span class="nb">).</span></p>
+<ul>
+<li><strong>LoRA는 원래 숫자를 그대로 두고, 층마다 작은 덧붙임 숫자만 학습한다.</strong> 이번에는 덧붙임이 <span class="nb">3,300만</span> 개로 원래 모델의 <span class="nb">0.8%였고,</span> 다 만든 어댑터 파일은 132MB였다.</li>
+<li><strong>가르친 것보다 찾아 붙인 쪽이 나았다.</strong> 같은 4B로 견주면, 글을 찾아 붙이자 18개 중 1개가 17개가 됐고, 25분 가르치자 4개가 됐다. 학습하지 않은 4B에 조각 3개를 붙이면 답 하나에 5초였다.</li>
+<li><strong>말투가 먼저 바뀌었다.</strong> 가르친 모델은 문제집처럼 짧고 단정하게 답했고, 글에 없는 질문에도 지어냈다.</li>
+</ul>
+<h3 id="qwen35-4b-학습이-느렸던-새-구조"><span class="nb">Qwen3.5</span> 4B: 학습이 느렸던 새 구조</h3>
+<p>미세조정에 처음 고른 모델입니다. <span class="nb">Qwen3.8과</span> 같은 새 구조인데, MLX로 학습하자 초당 27토큰밖에 나오지 않았습니다. 같은 크기의 Qwen3 4B는 180토큰이었습니다. 새 <span class="nb">층(선형</span> <span class="nb">어텐션)을</span> 학습하는 계산이 아직 느린 것으로 <span class="nb">보입니다(</span><a href="/posts/10-documents/">10단계</a><span class="nb">).</span></p>
+<h3 id="qwen35-9b-압축-아홉-단계"><span class="nb">Qwen3.5</span> 9B: 압축 아홉 단계</h3>
+<p><strong>원본이 24GB Mac mini에 들어가는 모델이라 골랐습니다.</strong> 압축하지 않은 BF16 판이 18GB라, 원본과 압축 판을 같은 기계에서 견줄 수 있었습니다. Apache <span class="nb">2.0입니다(</span><a href="/posts/14-quantization/">14단계</a><span class="nb">).</span></p>
+<ul>
+<li><strong>BF16부터 2비트 남짓까지 아홉 단계를 받아, 원본과 다음 낱말 확률이 얼마나 <span class="nb">어긋나는지(KL</span> <span class="nb">발산),</span> 번역 점수, 크기와 속도를 쟀다.</strong> 결과는 위 <span class="nb">「압축」에</span> 적었다.</li>
+<li><strong>썬더볼트 연재에서도 썼다.</strong> 워커 Mac <span class="nb">mini(M5</span> <span class="nb">Pro)에서</span> 바로 돌리면 <span class="nb">Q4_K_M이</span> 답을 초당 45토큰, 썬더볼트 너머로 빌려 쓰면 <span class="nb">42.5토큰,</span> 두 대에 나눠 올리면 <span class="nb">24.4토큰이었다(</span><a href="/posts/thunderbolt-02-split/">썬더볼트 2편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="qwen35-122b-a10b-두-mac을-합쳐야-들어가는-모델"><span class="nb">Qwen3.5</span> <span class="nb">122B-A10B:</span> 두 Mac을 합쳐야 들어가는 모델</h3>
+<p><strong>어느 한 대에도 들어가지 않는 모델이 필요해서 골랐습니다.</strong> 숫자 <span class="nb">1,220억</span> 개 가운데 토큰마다 100억 개를 계산하는 MoE이고, Apache <span class="nb">2.0입니다(</span><a href="/posts/thunderbolt-04-giant/">썬더볼트 4편</a><span class="nb">).</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>판</th>
+<th>크기</th>
+<th>읽기</th>
+<th>쓰기</th>
+<th>글</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">UD-IQ3_S</span></td>
+<td><span class="nb">46.6GB</span></td>
+<td><span class="nb">205.7</span></td>
+<td><span class="nb">17.0</span></td>
+<td><a href="/posts/thunderbolt-04-giant/">4편</a></td>
+</tr>
+<tr>
+<td>UD-Q3_K_XL</td>
+<td><span class="nb">57.0GB</span></td>
+<td><span class="nb">232.6</span></td>
+<td><span class="nb">17.3</span></td>
+<td><a href="/posts/thunderbolt-05-smarter/">5편</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>읽기와 쓰기는 초당 토큰이고, 글은 썬더볼트 연재의 편입니다.</p>
+<ul>
+<li><strong>27B보다 답을 빨리 썼다.</strong> MoE라 토큰마다 읽는 양이 적어서다.</li>
+<li><strong>번역 점수와 140문제 결과는 27B와 같은 수준이었다.</strong> 크기가 네 배 넘는다고 이 시험에서 더 잘하지는 않았다. 두 대로 얻은 것은 <span class="nb">「더</span> <span class="nb">똑똑함」이</span> 아니라 <span class="nb">「같은</span> 수준을 3배 <span class="nb">빨리」였다.</span></li>
+<li><strong>더 큰 모델은 들어가지 않았다.</strong> <span class="nb">Qwen3.8-Flash-Next(약</span> <span class="nb">1,770억</span> 개, 가장 작은 판 <span class="nb">66.4GB)와</span> <span class="nb">GLM-5.3-Flash(약</span> <span class="nb">3,210억</span> 개, <span class="nb">93.1GB)는</span> 두 Mac을 합쳐도 자리가 없었다.</li>
+<li><strong>빌려주는 쪽의 메모리도 따져야 했다.</strong> 워커에 약 26GB를 올리자 다른 프로그램이 스왑으로 밀려났고, 워커에 다른 프로그램이 함께 올라와 있던 때는 GPU 오류로 멈췄다.</li>
+</ul>
+<h3 id="qwen3-06b-설정을-확인하는-작은-모델">Qwen3 <span class="nb">0.6B:</span> 설정을 확인하는 작은 모델</h3>
+<p><span class="nb">0.8GiB짜리</span> 아주 작은 모델입니다. 큰 모델을 올렸다 내렸다 하지 않고 설정과 동작만 빨리 확인할 때 썼습니다.</p>
+<ul>
+<li><strong>Ollama가 모델마다 엔진을 고르는 것을 확인했다.</strong> <span class="nb">Qwen3.8과</span> Gemma 4는 MLX 엔진, 이 모델은 <span class="nb">llama.cpp</span> 엔진으로 <span class="nb">돌았다(</span><a href="/posts/mlx-gguf-ollama/">Ollama 1편</a><span class="nb">).</span></li>
+<li><strong>여러 모델을 함께 올려 두는지 확인했다.</strong> Gemma <span class="nb">MLX(15.0GiB)를</span> 올린 채 이 모델을 부르자 둘이 함께 <span class="nb">올라갔다(</span><a href="/posts/ollama-06-defaults/">Ollama 6편</a><span class="nb">).</span></li>
+<li><strong>작은 모델에 에이전트 일을 맡기면 엉뚱해졌다.</strong> Claude Code의 도구를 다 붙이자 <span class="nb">12,057토큰</span> 가운데 <span class="nb">2,050토큰만</span> 받았고, 파일을 읽어 달라는 부탁 대신 새 파일을 <span class="nb">만들었다(</span><a href="/posts/ollama-04-direct/">Ollama 4편</a><span class="nb">).</span></li>
+</ul>
+<h3 id="dflash2-답을-미리-짐작하는-초안-모델">DFlash2: 답을 미리 짐작하는 초안 모델</h3>
+<p>큰 모델이 답을 쓸 때 작은 모델이 다음 토큰 몇 개를 미리 짐작하고, 큰 모델은 맞았는지만 확인하면 빨라집니다. 이를 추측 디코딩이라고 하고, 짐작하는 쪽을 초안 모델이라고 합니다. <span class="nb">Qwen3.8과</span> Gemma 4의 Ollama 기본 태그는 모델에 붙은 초안 <span class="nb">머리(MTP)를</span> 쓰고, DFlash2는 따로 둔 초안 <span class="nb">모델입니다(</span><a href="/posts/ollama-05-tags/">Ollama 5편</a><span class="nb">).</span></p>
+<ul>
+<li><strong>초안이 맞은 비율은 <span class="nb">Qwen3.8이</span> <span class="nb">76%,</span> Gemma 4가 <span class="nb">62%였다.</span></strong></li>
+<li><strong>DFlash2는 한 번에 7토큰씩 짐작해, 한국어 답을 오히려 느리게 썼다.</strong> 초안은 코드에서 잘 맞고 한국어에서 덜 맞았다.</li>
+<li><strong>초안을 쓰면 같은 질문에도 답이 갈렸다.</strong> <span class="nb">Qwen3.8의</span> 기본 태그에 같은 질문을 다섯 번 보내자 답이 세 가지로 나왔다.</li>
+</ul>
+<h3 id="gemma-4-12b-표에만-오른-후보">Gemma 4 12B: 표에만 오른 후보</h3>
+<p><a href="/posts/01-model-file/">1단계</a>에서 노트북 후보로 견주기만 했습니다. 파일은 <span class="nb">6.98GB로</span> 넉넉하지만, 일반 모델이라 이론상 속도가 초당 19토큰으로 MoE인 <span class="nb">26B-A4B(60토큰)보다</span> 느렸습니다. 더 작은 모델이 더 느릴 수 있다는 것을 처음 본 표입니다.</p>
+<h2 id="검색용-모델-임베딩">검색용 모델: 임베딩</h2>
+<p>임베딩 모델은 답을 쓰지 않습니다. 글을 숫자 <span class="nb">목록(벡터)으로</span> 바꿔서, 뜻이 가까운 글끼리 숫자도 가깝게 만듭니다. 웹 UI의 문서 검색은 질문과 글 조각을 모두 벡터로 바꾼 뒤 가까운 조각을 찾아 대화 모델에게 붙여 줍니다. 그래서 대화 모델이 아무리 똑똑해도, 임베딩 모델이 답이 든 조각을 못 찾으면 맞힐 수 없습니다.</p>
+<p><a href="/posts/10-documents/">10단계</a>에서 연재 글 질문 18개로 네 모델을 견줬습니다. 숫자는 답이 든 조각이 검색 결과 몇 위 안에 들었는지입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>숫자</th>
+<th>1위</th>
+<th>3위 안</th>
+<th>10위 안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all-MiniLM-L6-v2</td>
+<td><span class="nb">2,300만</span></td>
+<td>3</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong><span class="nb">bge-m3</span></strong></td>
+<td>5억 <span class="nb">6,800만</span></td>
+<td><strong>13</strong></td>
+<td><strong>17</strong></td>
+<td>17</td>
+</tr>
+<tr>
+<td>Qwen3-Embedding-0.6B</td>
+<td>6억</td>
+<td>9</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr>
+<td><span class="nb">KURE-v1</span></td>
+<td>5억 <span class="nb">6,800만</span></td>
+<td>11</td>
+<td>17</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>웹 UI의 기본값 <span class="nb">all-MiniLM-L6-v2는</span> 영어로 학습한 작은 모델이라 한국어에 약했다.</strong> 조각 10개를 붙여도 18개 중 8개에서 답이 든 조각이 빠졌다.</li>
+<li><strong><span class="nb">bge-m3를</span> 골랐다.</strong> 1위가 가장 많고, 질문 앞에 따로 지시문을 붙이지 않아도 되고, MIT 라이선스다. <span class="nb">KURE-v1은</span> <span class="nb">bge-m3를</span> 한국어로 더 학습한 모델로, 10위 안은 가장 많았지만 1위는 <span class="nb">bge-m3보다</span> 적었다.</li>
+<li><strong>엔진을 바꿔도 찾는 순위는 같았다.</strong> <span class="nb">llama.cpp(Q8_0,</span> 635MB, <span class="nb">CPU만)</span> 대신 Ollama로 돌리자 검색 순위는 같고, 글을 벡터로 바꾸는 속도는 <span class="nb">3.6배</span> 빨랐다. 다만 Ollama가 한 번에 모델 하나만 올리게 해 두어서, 질문마다 대화 모델이 내려갔다 올라와 답이 <span class="nb">29.4초에서</span> <span class="nb">45.7초로</span> 늦어졌다. 모델을 두 개까지 올리게 하자 <span class="nb">29.3초로</span> <span class="nb">돌아왔다(</span><a href="/posts/ollama-09-documents/">Ollama 9편</a><span class="nb">).</span></li>
+</ul>
+<h2 id="클라우드-모델-claude">클라우드 모델: Claude</h2>
+<p>로컬 모델을 재는 자로 클라우드 모델 Claude를 썼습니다.</p>
+<ul>
+<li><strong>커밋 메시지의 기준.</strong> Claude가 실제로 쓴 지난 커밋 메시지 7개와 로컬 모델의 초안을 견줬다. 제목은 로컬 모델도 모두 맞혔지만, 작업하면서 알게 된 맥락은 Claude만 <span class="nb">썼다(</span><a href="/posts/08-commit-message/">8단계</a><span class="nb">).</span></li>
+<li><strong>Claude Code의 모델 이름을 로컬로 돌리기.</strong> Claude Code는 일에 따라 Opus, Sonnet, Haiku 이름을 골라 부르므로, 세 이름을 모두 같은 로컬 모델로 돌려 놓아야 <span class="nb">했다(</span><a href="/posts/agent-02-setup/">12단계</a><span class="nb">).</span></li>
+<li><strong>클라우드 비용의 기준.</strong> 고장 난 빌드를 Claude <span class="nb">Code(Sonnet</span> <span class="nb">5.5)에게</span> 고치게 하면서 로그를 건네는 방법마다 비용을 쟀다. 2만 3천 자짜리 로그를 지시문에 붙여 넣으면 아무것도 주지 않을 때의 두 배 가까이 들었고, 로컬 모델의 세 줄 요약이 아낀 몫은 <span class="nb">6~8%였다(</span><a href="/posts/local-helper-04-cloud-tokens/">도우미 4편</a><span class="nb">).</span></li>
+<li><strong>속도의 기준.</strong> 같은 고장을 Sonnet은 12초에, <span class="nb">Qwen3.6은</span> 평균 <span class="nb">6.9분에</span> <span class="nb">고쳤다(</span><a href="/posts/local-helper-05-local-first/">도우미 5편</a><span class="nb">).</span></li>
+</ul>
+<h2 id="그림-모델-z-image-turbo">그림 모델: <span class="nb">Z-Image-Turbo</span></h2>
+<p>블로그 홈의 사이보그 그림을 만든 모델입니다. 언어 모델은 아니지만 같은 Mac mini에서 돌렸습니다. Mac용 그림 도구 mflux로, 8비트로 줄인 <span class="nb">판(Apache-2.0)을</span> 썼습니다.</p>
+<h2 id="일마다-어떤-모델을-먼저-쓸까">일마다 어떤 모델을 먼저 쓸까</h2>
+<p>연재의 결과를 일별로 다시 묶었습니다. 우리 기계와 우리 시험에서 나온 결과이고, 모델이 새로 나오면 달라질 수 있습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>일</th>
+<th>먼저 쓸 모델</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>꼼꼼한 대화, 번역 문단</td>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>번역 문단 12개 중 <span class="nb">11개(</span><a href="/posts/korean-llm-08-translation/">국산 8편</a>)</td>
+</tr>
+<tr>
+<td>커밋 메시지, 요약</td>
+<td>Gemma 4 <span class="nb">26B-A4B</span></td>
+<td>커밋 메시지 <span class="nb">7/7,</span> 요약에 틀린 내용 <span class="nb">없음(</span><a href="/posts/korean-llm-03-reading-writing/">국산 3편</a>)</td>
+</tr>
+<tr>
+<td>코딩 에이전트, 도구 호출</td>
+<td><span class="nb">Qwen3.6</span> <span class="nb">35B-A3B</span></td>
+<td>결과물 15번 모두 <span class="nb">맞음(</span><a href="/posts/agent-01-seven-models/">11단계</a><span class="nb">),</span> 도구 호출 <span class="nb">17/18(</span><a href="/posts/korean-llm-09-tool-calls/">국산 9편</a>)</td>
+</tr>
+<tr>
+<td>빌드 로그 세 줄 요약</td>
+<td><span class="nb">Qwen3.6(빠름),</span> <span class="nb">Qwen3.8(긴</span> <span class="nb">로그)</span></td>
+<td>긴 로그 36초, 긴 로그 하나는 <span class="nb">Qwen3.8만</span> <span class="nb">맞힘(</span><a href="/posts/local-helper-01-build-logs/">도우미 1편</a>)</td>
+</tr>
+<tr>
+<td>diff 먼저 훑기</td>
+<td><span class="nb">Qwen3.8</span> 27B</td>
+<td>결함 6개 중 5개, 대신 헛경보 <span class="nb">2개(</span><a href="/posts/local-helper-03-review/">도우미 3편</a>)</td>
+</tr>
+<tr>
+<td>문서를 붙여 묻기</td>
+<td>Gemma 4, 국산이면 <span class="nb">Mi:dm</span> <span class="nb">2.0</span></td>
+<td>둘 다 <span class="nb">17/18,</span> <span class="nb">Mi:dm이</span> 가장 빨리 <span class="nb">끝남(</span><a href="/posts/korean-llm-04-document-search/">국산 4편</a>)</td>
+</tr>
+<tr>
+<td>문서 검색의 임베딩</td>
+<td><span class="nb">bge-m3</span></td>
+<td>1위 13개로 가장 <span class="nb">많음(</span><a href="/posts/10-documents/">10단계</a>)</td>
+</tr>
+<tr>
+<td>한 대에 안 들어가는 큰 모델</td>
+<td><span class="nb">Qwen3.5</span> 122B-A10B, 두 Mac</td>
+<td>27B와 같은 수준을 3배 <span class="nb">빨리(</span><a href="/posts/thunderbolt-05-smarter/">썬더볼트 5편</a>)</td>
+</tr>
+<tr>
+<td>문서 없이 사실 묻기</td>
+<td>맡기지 않음</td>
+<td>답한 모델 모두 <span class="nb">지어냄(</span><a href="/posts/korean-llm-06-summary/">국산 6편</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="연재를-통틀어-알게-된-것">연재를 통틀어 알게 된 것</h2>
+<ul>
+<li><strong>로컬 기계에서는 <span class="nb">「들어가는가」가</span> 먼저다.</strong> 모델을 고를 때마다 GPU 몫에서 시작했다. 파일 크기에 대화 기억까지 더해 셈해야 했다.</li>
+<li><strong>MoE가 빨랐다.</strong> Gemma 4, <span class="nb">Qwen3.6,</span> <span class="nb">Kanana-2,</span> <span class="nb">Qwen3.5</span> 122B 모두 크기에 비해 답을 빨리 썼다. 같은 기계에서 일반 모델보다 큰 MoE가 더 빠른 일이 흔했다.</li>
+<li><strong>크다고 더 맞히지는 않았다.</strong> 122B는 27B와 같은 수준이었고, 8비트 판은 4비트 판과 번역 점수가 같았다. <span class="nb">4비트(Q4_K_M)</span> 언저리가 크기와 품질의 괜찮은 자리였다.</li>
+<li><strong>이름과 공개 점수보다 맡길 일로 재 본 결과가 쓸모 있었다.</strong> 코딩용 <span class="nb">Qwen3-Coder가</span> 코딩 과제를 가장 적게 풀었고, 공개 점수가 가장 낮은 <span class="nb">Mi:dm</span> <span class="nb">2.0이</span> 문서 검색에서는 가장 많이 맞힌 쪽과 같았다.</li>
+<li><strong>모델 밖의 것이 결과를 자주 갈랐다.</strong> 대화 <span class="nb">틀(Devstral),</span> 생각 <span class="nb">스위치(Tri-21B,</span> <span class="nb">Kanana-2),</span> <span class="nb">엔진(MLX</span> 엔진의 JSON 501, <span class="nb">llama.cpp</span> 엔진의 <span class="nb">자르기),</span> <span class="nb">지시문(커밋</span> 메시지 지시문은 <span class="nb">Qwen3.8에</span> 맞춰 다듬은 <span class="nb">것)이</span> 모델 자체만큼 영향을 줬다.</li>
+<li><strong>같은 모델도 엔진과 기계에 따라 달랐다.</strong> Gemma 4는 Mac에서 MLX로 <span class="nb">50%</span> 빨랐고, 노트북에서는 <span class="nb">llama-server와</span> Ollama 사이에 생각하는 양과 통과 수가 달랐다.</li>
+<li><strong>문서 없이 사실을 묻는 일은 어느 모델에게도 맡기지 않는다.</strong> 모두 모르는 것을 지어냈고, 미세조정한 작은 모델도 그랬다. 글을 찾아 붙여 주는 쪽이 나았다.</li>
+</ul>
+<h2 id="이-글을-읽을-때">이 글을 읽을 때</h2>
+<ul>
+<li><strong>숫자는 모두 연재 글에서 옮겼다.</strong> 각 숫자를 잰 글을 옆에 달았다. 대부분 한 번씩 잰 결과다.</li>
+<li><strong>우리 기계의 4비트 판으로 잰 결과다.</strong> 더 큰 판이나 다른 엔진, 다른 기계에서는 달라질 수 있다.</li>
+<li><strong>2026년 11월 30일까지의 정리다.</strong> 모델은 계속 새로 나오고, 새로 쓴 모델은 이 글에 더해 갈 생각이다.</li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#standalone"><small>처음으로</small><strong>단독 글</strong></a><a href="/posts/local-cost-01-power/" class="pager__next"><small>다음 글</small><strong>1편 Mac mini가 쉴 때와 답할 때 쓰는 전력</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이-글에서-다루는-것">이 글에서 다루는 것</a></li><li><a href="#모델을-올린-기계">모델을 올린 기계</a></li><li><a href="#모델을-볼-때-따지는-여덟-가지">모델을 볼 때 따지는 여덟 가지</a></li><li><a href="#모델-지도">모델 지도</a></li><li><a href="#늘-돌린-세-모델">늘 돌린 세 모델</a></li><li><a href="#코딩-에이전트-후보-넷">코딩 에이전트 후보 넷</a></li><li><a href="#국산-모델">국산 모델</a></li><li><a href="#실험-하나를-위해-고른-모델">실험 하나를 위해 고른 모델</a></li><li><a href="#검색용-모델-임베딩">검색용 모델: 임베딩</a></li><li><a href="#클라우드-모델-claude">클라우드 모델: Claude</a></li><li><a href="#그림-모델-z-image-turbo">그림 모델: <span class="nb">Z-Image-Turbo</span></a></li><li><a href="#일마다-어떤-모델을-먼저-쓸까">일마다 어떤 모델을 먼저 쓸까</a></li><li><a href="#연재를-통틀어-알게-된-것">연재를 통틀어 알게 된 것</a></li><li><a href="#이-글을-읽을-때">이 글을 읽을 때</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

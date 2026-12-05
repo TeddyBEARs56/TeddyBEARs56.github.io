@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mac mini에서 녹음 1시간을 받아 적는 데 몇 분 걸릴까 | Cyborg</title><meta name="description" content="로컬 STT로 받아쓰기 2편. Mac mini(M4, 메모리 24GB)에 transcribe.cpp, whisper.cpp, mlx-audio를 깔고, 한국어 STT 모델 12개로 같은 300문장(44분 47초)을 받아 적게 했습니다. 녹음 1시간을 받아 적는 데 SenseVoice Small은 1분이 안 걸렸고, Whisper large-v3 turbo는 도구와 상관없이 6~7분, VibeVoice-ASR은 34~42분 걸렸습니다. 더 쓴 전기는 가장 많이 쓴 조합도 1시간에 4.3원어치였습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/stt-02-macmini/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Mac mini에서 녹음 1시간을 받아 적는 데 몇 분 걸릴까 | Cyborg"><meta property="og:description" content="로컬 STT로 받아쓰기 2편. Mac mini(M4, 메모리 24GB)에 transcribe.cpp, whisper.cpp, mlx-audio를 깔고, 한국어 STT 모델 12개로 같은 300문장(44분 47초)을 받아 적게 했습니다. 녹음 1시간을 받아 적는 데 SenseVoice Small은 1분이 안 걸렸고, Whisper large-v3 turbo는 도구와 상관없이 6~7분, VibeVoice-ASR은 34~42분 걸렸습니다. 더 쓴 전기는 가장 많이 쓴 조합도 1시간에 4.3원어치였습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/stt-02-macmini/"><meta property="article:published_time" content="2026-12-04T01:05:00.000Z"><meta property="article:modified_time" content="2026-12-04T01:05:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mac mini에서 녹음 1시간을 받아 적는 데 몇 분 걸릴까","description":"로컬 STT로 받아쓰기 2편. Mac mini(M4, 메모리 24GB)에 transcribe.cpp, whisper.cpp, mlx-audio를 깔고, 한국어 STT 모델 12개로 같은 300문장(44분 47초)을 받아 적게 했습니다. 녹음 1시간을 받아 적는 데 SenseVoice Small은 1분이 안 걸렸고, Whisper large-v3 turbo는 도구와 상관없이 6~7분, VibeVoice-ASR은 34~42분 걸렸습니다. 더 쓴 전기는 가장 많이 쓴 조합도 1시간에 4.3원어치였습니다.","datePublished":"2026-12-04T01:05:00.000Z","dateModified":"2026-12-04T01:05:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/stt-02-macmini/","mainEntityOfPage":"https://teddybears56.github.io/posts/stt-02-macmini/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-stt">연재</a></li><li>2편</li></ol></nav><h1 id="post-title">Mac mini에서 녹음 1시간을 받아 적는 데 몇 분 걸릴까</h1><p class="post__lead">1편에서 공개된 점수를 견줘 봤습니다. 이번에는 Mac mini에 실행 도구 세 가지를 깔고, 한국어 STT 모델들로 같은 300문장을 받아 적게 해 녹음 1시간을 받아 적는 데 걸리는 시간, 메모리, 전기를 잽니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-04"><span class="nb">2026-12-04</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 12분</dd></div></dl></header><div class="prose"><h2 id="이-글에서-잰-것">이 글에서 잰 것</h2>
+<ul>
+<li><strong>기계:</strong> Mac <span class="nb">mini(M4,</span> CPU 10코어, GPU 10코어, 메모리 <span class="nb">24GB),</span> macOS <span class="nb">27.0.1</span></li>
+<li><strong>시험 문장:</strong> 1편에서 정한 대로 <code>TeamUNIVA/ko_asr_benchmarks</code>의 Zeroth, Common Voice, FLEURS에서 100개씩 300개를 뽑았다. 데이터마다 id 순으로 늘어놓고 같은 간격으로 골랐다. 모두 44분 <span class="nb">47초(2,687초)이고,</span> 한 문장은 평균 9초다.</li>
+<li><strong>소리 파일:</strong> 모두 16kHz 모노 WAV로 바꿔 썼다. 세 도구가 모두 받는 형식이다.</li>
+<li><strong>잰 것:</strong> 300문장을 받아 적는 데 걸린 시간, 메모리의 가장 큰 값, 그동안 더 쓴 전기. 녹음 1시간에 맞춰 바꿔 적는다. 정확도는 3편에서 따로 본다.</li>
+</ul>
+<h2 id="실행-도구-세-가지-깔기">실행 도구 세 가지 깔기</h2>
+<p>세 도구 모두 Mac mini에 Homebrew와 Xcode 명령행 도구가 있으면 깔 수 있습니다. 소리 파일을 바꾸는 데 쓸 <code>ffmpeg</code>만 따로 받았습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>ffmpeg, <span class="nb">transcribe.cpp,</span> <span class="nb">whisper.cpp</span></span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">brew</span><span style="color:var(--astro-code-token-string)"> install</span><span style="color:var(--astro-code-token-string)"> ffmpeg</span><span style="color:var(--astro-code-token-string)"> cmake</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">git</span><span style="color:var(--astro-code-token-string)"> clone</span><span style="color:var(--astro-code-token-string)"> --depth</span><span style="color:var(--astro-code-token-constant)"> 1</span><span style="color:var(--astro-code-token-string)"> --branch</span><span style="color:var(--astro-code-token-string)"> v0.5.2</span><span style="color:var(--astro-code-token-string)"> https://github.com/handy-computer/transcribe.cpp</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cd</span><span style="color:var(--astro-code-token-string)"> transcribe.cpp</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cmake</span><span style="color:var(--astro-code-token-string)"> -B</span><span style="color:var(--astro-code-token-string)"> build</span><span style="color:var(--astro-code-token-string)"> -DCMAKE_BUILD_TYPE=Release</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cmake</span><span style="color:var(--astro-code-token-string)"> --build</span><span style="color:var(--astro-code-token-string)"> build</span><span style="color:var(--astro-code-token-string)"> -j</span><span style="color:var(--astro-code-token-constant)"> 8</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cd</span><span style="color:var(--astro-code-token-string)"> ..</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">git</span><span style="color:var(--astro-code-token-string)"> clone</span><span style="color:var(--astro-code-token-string)"> --depth</span><span style="color:var(--astro-code-token-constant)"> 1</span><span style="color:var(--astro-code-token-string)"> --branch</span><span style="color:var(--astro-code-token-string)"> v1.9.6</span><span style="color:var(--astro-code-token-string)"> https://github.com/ggml-org/whisper.cpp</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cd</span><span style="color:var(--astro-code-token-string)"> whisper.cpp</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cmake</span><span style="color:var(--astro-code-token-string)"> -B</span><span style="color:var(--astro-code-token-string)"> build</span><span style="color:var(--astro-code-token-string)"> -DCMAKE_BUILD_TYPE=Release</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">cmake</span><span style="color:var(--astro-code-token-string)"> --build</span><span style="color:var(--astro-code-token-string)"> build</span><span style="color:var(--astro-code-token-string)"> -j</span><span style="color:var(--astro-code-token-constant)"> 8</span></span></code></pre></figure>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio</span></span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">uv</span><span style="color:var(--astro-code-token-string)"> venv</span><span style="color:var(--astro-code-token-string)"> venv</span><span style="color:var(--astro-code-token-string)"> --python</span><span style="color:var(--astro-code-token-constant)"> 3.12</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">VIRTUAL_ENV</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)">$PWD</span><span style="color:var(--astro-code-token-string)">/venv</span><span style="color:var(--astro-code-token-function)"> uv</span><span style="color:var(--astro-code-token-string)"> pip</span><span style="color:var(--astro-code-token-string)"> install</span><span style="color:var(--astro-code-token-string)"> mlx-audio==</span><span style="color:var(--astro-code-token-constant)">0.6.9</span></span></code></pre></figure>
+<p>내려받기와 빌드는 <span class="nb">transcribe.cpp가</span> 30초, <span class="nb">whisper.cpp가</span> 24초 걸렸습니다. 둘 다 Mac에서는 따로 고르지 않아도 <span class="nb">GPU(Metal)를</span> 씁니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>소리 파일을 16kHz 모노 WAV로</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">ffmpeg</span><span style="color:var(--astro-code-token-string)"> -i</span><span style="color:var(--astro-code-token-string)"> 원본.mp3</span><span style="color:var(--astro-code-token-string)"> -ar</span><span style="color:var(--astro-code-token-constant)"> 16000</span><span style="color:var(--astro-code-token-string)"> -ac</span><span style="color:var(--astro-code-token-constant)"> 1</span><span style="color:var(--astro-code-token-string)"> -c:a</span><span style="color:var(--astro-code-token-string)"> pcm_s16le</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span></code></pre></figure>
+<h2 id="받아-적게-하는-명령">받아 적게 하는 명령</h2>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">transcribe.cpp</span></span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">transcribe-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> Qwen3-ASR-1.7B-Q8_0.gguf</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span></code></pre></figure>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">whisper.cpp</span></span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">whisper-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> ggml-large-v3-turbo-q8_0.bin</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span><span style="color:var(--astro-code-token-string)"> -f</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span></code></pre></figure>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio,</span> Python</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">from</span><span style="color:var(--astro-code-foreground)"> mlx_audio</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">stt </span><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> load</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">model </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> load</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&quot;mlx-community/Qwen3-ASR-1.7B-8bit&quot;</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">print</span><span style="color:var(--astro-code-token-punctuation)">(model.</span><span style="color:var(--astro-code-token-function)">generate</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&quot;녹음.wav&quot;</span><span style="color:var(--astro-code-token-punctuation)">, language</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&quot;ko&quot;</span><span style="color:var(--astro-code-token-punctuation)">).text)</span></span></code></pre></figure>
+<h2 id="잰-방법">잰 방법</h2>
+<p>12월 4일 <span class="nb">02:11부터</span> <span class="nb">04:51까지</span> 한 번에 이어서 쟀습니다. 도구와 모델의 조합마다 모델을 한 번 올리고 300문장을 차례로 받아 적게 했습니다.</p>
+<ul>
+<li><strong>넘기는 방법:</strong> <span class="nb">transcribe.cpp는</span> 파일 목록을 <code><span class="nb">--batch</span></code>로, <span class="nb">whisper.cpp는</span> <code><span class="nb">-f</span></code>를 300번 이어 붙여 넘겼다. <span class="nb">mlx-audio는</span> Python에서 모델을 한 번 올리고 파일마다 <code><span class="nb">generate()</span></code>를 불렀다. 걸린 시간에는 모델을 올리는 시간도 들어 있다.</li>
+<li><strong>먼저 한 번:</strong> 처음 돌릴 때만 드는 시간을 빼려고, 재기 전에 같은 모델로 3문장을 받아 적게 했다. 미리 시험할 때 <span class="nb">transcribe.cpp는</span> 맨 처음 한 번 GPU <span class="nb">프로그램(Metal</span> <span class="nb">셰이더)을</span> 컴파일하느라 4초 남짓 더 걸렸다.</li>
+<li><strong>언어:</strong> 한국어로 정해 줬다. <span class="nb">transcribe.cpp의</span> Nemotron 스트리밍은 <code><span class="nb">-l</span> ko</code>를 받지 않아 자동으로 두었고, <span class="nb">mlx-audio의</span> Nemotron 스트리밍과 <span class="nb">VibeVoice-ASR에는</span> 언어를 넘기지 않았다.</li>
+<li><strong>디코딩:</strong> <span class="nb">whisper.cpp는</span> 기본값이 빔 5라서, 한 길로만 찾는 <span class="nb">탐욕(greedy)</span> <span class="nb">디코딩(</span><code><span class="nb">-bs</span> 1 <span class="nb">-bo</span> 1</code><span class="nb">)과</span> 기본값을 둘 다 돌렸다. <span class="nb">transcribe.cpp와</span> <span class="nb">mlx-audio는</span> 기본값 그대로 두었다. 두 도구 모두 Whisper의 기본값은 탐욕 디코딩이다.</li>
+<li><strong>숫자 표기:</strong> 숫자를 <span class="nb">「십칠」</span> 대신 <span class="nb">「17」로</span> 바꾸는 <span class="nb">설정(ITN)은</span> SenseVoice가 <span class="nb">transcribe.cpp에서</span> 기본으로 켜져 있어, <span class="nb">mlx-audio에서도</span> <code><span class="nb">use_itn=True</span></code>로 켰다. <span class="nb">transcribe.cpp는</span> <span class="nb">Fun-ASR-MLT-Nano에서</span> 이 설정을 기본으로 끄는데, 그대로 두었다.</li>
+<li><strong>시간:</strong> 300문장을 받아 적는 데 걸린 시간을 녹음 1시간에 맞춰 바꿨다. <span class="nb">「1시간에</span> <span class="nb">6분」이면</span> 녹음보다 10배 빠르다.</li>
+<li><strong>메모리:</strong> <code>macmon</code>이 <span class="nb">0.25초마다</span> 읽은 GPU 메모리 사용량의 가장 큰 값이다. 세 도구 모두 GPU에서 돌아서 이 값으로 견줬다. 쉴 때는 <span class="nb">0.1GB</span> 아래였다. 다만 <span class="nb">transcribe.cpp의</span> Nemotron 스트리밍은 CPU도 많이 써서, 이 값에 다 잡히지 않았을 수 있다.</li>
+<li><strong>단위:</strong> GB는 10억 바이트로 셌다. Mac mini의 메모리 24GB는 이 단위로 <span class="nb">25.8GB다.</span></li>
+<li><strong>전기:</strong> 손익 연재와 같다. <span class="nb">0.25초마다</span> 읽은 시스템 전체 전력으로, 일을 시켜서 더 쓴 전기만 센다. 쉴 때 전력은 측정 앞뒤로 5분씩 재서 <span class="nb">2.55W와</span> <span class="nb">2.64W였고,</span> 앞의 값을 뺐다. 요금은 한전 주택용 <span class="nb">2단계(1kWh에</span> <span class="nb">258원)로</span> 셌다.</li>
+</ul>
+<p>이 Mac mini에는 웹 <span class="nb">UI(Open</span> <span class="nb">WebUI),</span> API <span class="nb">중계(LiteLLM),</span> 임베딩 서버가 늘 떠 있습니다. 측정하는 동안에도 이 서비스들을 그대로 두었고, 쉴 때 Mac mini 전체가 메모리를 <span class="nb">4.6~6.0GB</span> 썼습니다.</p>
+<aside class="note" aria-labelledby="note-b10n3q"><h3 id="note-b10n3q"><span class="nb">transcribe.cpp의</span> 메모리는 프로세스 값으로 보면 작게 나온다</h3><p><span class="nb">transcribe.cpp는</span> 모델 파일을 메모리에 복사하지 않고 그대로 <span class="nb">비춰(mmap)</span> 씁니다. 그래서 프로세스가 차지한 메모리에는 가중치가 잡히지 않아 <span class="nb">0.1~0.5GB로</span> 나옵니다. <code><span class="nb">--no-mmap</span></code>으로 복사하게 하고 3문장으로 다시 재니 Whisper turbo가 <span class="nb">0.18GB에서</span> <span class="nb">1.08GB로,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> <span class="nb">0.41GB에서</span> <span class="nb">2.62GB로</span> 올라 GPU 메모리 값과 비슷해졌습니다.</p></aside>
+<h2 id="같은-whisper-turbo를-세-도구로">같은 Whisper turbo를 세 도구로</h2>
+<p>먼저 세 도구 모두에서 돌아가는 Whisper <span class="nb">large-v3</span> turbo로 도구를 견줬습니다. 가중치는 모두 8비트이고, 시간과 전기는 녹음 1시간 기준입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th style="text-align:right">1시간에</th>
+<th style="text-align:right">메모리</th>
+<th style="text-align:right">더 쓴 전기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>transcribe.cpp</td>
+<td style="text-align:right"><span class="nb">7.1분</span></td>
+<td style="text-align:right"><span class="nb">1.2GB</span></td>
+<td style="text-align:right"><span class="nb">3.8Wh</span></td>
+</tr>
+<tr>
+<td>whisper.cpp</td>
+<td style="text-align:right"><span class="nb">6.9분</span></td>
+<td style="text-align:right"><span class="nb">1.3GB</span></td>
+<td style="text-align:right"><span class="nb">3.5Wh</span></td>
+</tr>
+<tr>
+<td>whisper.cpp, 빔 5</td>
+<td style="text-align:right"><span class="nb">7.2분</span></td>
+<td style="text-align:right"><span class="nb">1.4GB</span></td>
+<td style="text-align:right"><span class="nb">3.5Wh</span></td>
+</tr>
+<tr>
+<td><span class="nb">mlx-audio</span></td>
+<td style="text-align:right"><span class="nb">6.3분</span></td>
+<td style="text-align:right"><span class="nb">1.7GB</span></td>
+<td style="text-align:right"><span class="nb">3.2Wh</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>탐욕 디코딩끼리는 <span class="nb">transcribe.cpp가</span> 가장 빠른 <span class="nb">mlx-audio보다</span> <span class="nb">12%</span> 더 걸렸다. <span class="nb">mlx-audio는</span> 메모리를 가장 많이 썼다.</li>
+<li><span class="nb">transcribe.cpp와</span> <span class="nb">whisper.cpp는</span> 받은 곳이 다른 두 <span class="nb">8비트(Q8_0)</span> 파일을 썼는데, 300문장 가운데 290문장을 똑같이 받아 적었다. 띄어쓰기만 다른 5문장을 더하면 295문장이다.</li>
+<li><span class="nb">whisper.cpp의</span> 기본값인 빔 5는 탐욕 디코딩보다 <span class="nb">4%</span> 더 걸렸다. 정확도가 얼마나 달라지는지는 3편에서 본다.</li>
+</ul>
+<h2 id="모델마다-걸린-시간">모델마다 걸린 시간</h2>
+<p>녹음 1시간을 받아 적는 데 걸린 시간입니다. 표의 Moonshine은 한국어판이고, VibeVoice는 <span class="nb">VibeVoice-ASR입니다.</span> 빈칸은 그 도구가 모델을 돌리지 못하거나 이번에 돌리지 않은 것입니다. <span class="nb">whisper.cpp는</span> Whisper만 돌려서 표에서 뺐습니다. turbo는 위의 <span class="nb">6.9분,</span> <span class="nb">large-v3는</span> <span class="nb">11.0분이었습니다.</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">transcribe.cpp</th>
+<th style="text-align:right"><span class="nb">mlx-audio</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">0.5분</span></td>
+<td style="text-align:right"><span class="nb">0.4분</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">1.2분</span></td>
+<td style="text-align:right"><span class="nb">6.7분</span></td>
+</tr>
+<tr>
+<td>Moonshine tiny</td>
+<td style="text-align:right"><span class="nb">1.7분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td style="text-align:right"><span class="nb">2.3분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">2.6분</span></td>
+<td style="text-align:right"><span class="nb">2.6분</span></td>
+</tr>
+<tr>
+<td>Moonshine base</td>
+<td style="text-align:right"><span class="nb">2.8분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td style="text-align:right"><span class="nb">2.8분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">5.9분</span></td>
+<td style="text-align:right"><span class="nb">6.1분</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">7.1분</span></td>
+<td style="text-align:right"><span class="nb">6.3분</span></td>
+</tr>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">9.9분</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">10.6분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>VibeVoice 4비트</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">34.5분</span></td>
+</tr>
+<tr>
+<td>VibeVoice 8비트</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">41.7분</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>SenseVoice Small은 녹음보다 <span class="nb">110~160배</span> 빨랐다.</strong> <a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">모델 카드</a>에 따르면 글자를 하나씩 이어 쓰지 않고 한 번에 내놓는 구조다.</li>
+<li><strong>같은 8비트 판끼리는 도구에 따른 차이가 작았다.</strong> <span class="nb">Qwen3-ASR은</span> 두 도구에서 <span class="nb">3%</span> 남짓, Whisper turbo는 <span class="nb">12%</span> 차이가 났다.</li>
+<li><strong>정밀도가 다른 판끼리는 차이가 컸다.</strong> SenseVoice는 <span class="nb">transcribe.cpp의</span> 8비트 판보다 <span class="nb">mlx-audio의</span> 32비트 판이 <span class="nb">1.4배</span> 빨랐다. Nemotron 스트리밍은 <span class="nb">transcribe.cpp의</span> 8비트 판이 <span class="nb">1.2분,</span> <span class="nb">mlx-audio의</span> <span class="nb">1.2GB짜리</span> <span class="nb">판(8비트로</span> 줄이지 않은 <span class="nb">판)이</span> <span class="nb">6.7분으로</span> <span class="nb">5.5배</span> 차이가 났다.</li>
+<li><strong>UNIVA 한국어판은 <span class="nb">mlx-audio의</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span> 8비트 판보다 <span class="nb">1.6배</span> 느렸다.</strong> 한국어로 더 학습한 모델로, 원 저장소의 <span class="nb">16비트(bf16)</span> 파일을 8비트로 줄이지 않고 그대로 돌렸다.</li>
+<li><strong><span class="nb">VibeVoice-ASR은</span> 녹음보다 <span class="nb">1.4~1.7배</span> 빠른 데 그쳤다.</strong> 16비트로 <span class="nb">16.7GB인</span> 큰 모델이고, 받아 적은 글 대부분에 시작과 끝 시각, 말한 사람 번호를 JSON으로 함께 썼다. 4비트의 <span class="nb">34.5분에는</span> 아래에 적은, 한 문장에 6분을 쓴 일이 들어 있다. 그 문장을 빼면 <span class="nb">26.6분이다.</span></li>
+</ul>
+<h2 id="메모리">메모리</h2>
+<p>받아 적는 동안 GPU 메모리를 가장 많이 쓴 값입니다. <span class="nb">whisper.cpp는</span> turbo가 <span class="nb">1.3GB,</span> <span class="nb">large-v3가</span> <span class="nb">2.5GB였습니다.</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">transcribe.cpp</th>
+<th style="text-align:right"><span class="nb">mlx-audio</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moonshine tiny</td>
+<td style="text-align:right"><span class="nb">0.2GB</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Moonshine base</td>
+<td style="text-align:right"><span class="nb">0.3GB</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">0.4GB</span></td>
+<td style="text-align:right"><span class="nb">6.0GB</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">0.9GB</span></td>
+<td style="text-align:right"><span class="nb">2.3GB</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">1.2GB</span></td>
+<td style="text-align:right"><span class="nb">1.7GB</span></td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td style="text-align:right"><span class="nb">1.3GB</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">1.5GB</span></td>
+<td style="text-align:right"><span class="nb">2.1GB</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">2.3GB</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td style="text-align:right"><span class="nb">2.9GB</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">2.9GB</span></td>
+<td style="text-align:right"><span class="nb">3.8GB</span></td>
+</tr>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">5.4GB</span></td>
+</tr>
+<tr>
+<td>VibeVoice 4비트</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">7.8GB</span></td>
+</tr>
+<tr>
+<td>VibeVoice 8비트</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">11.7GB</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>같은 모델이면 <span class="nb">transcribe.cpp가</span> 가장 적게 썼다. <span class="nb">mlx-audio는</span> <span class="nb">Qwen3-ASR에서</span> <span class="nb">0.6~0.9GB를</span> 더 썼다. <span class="nb">transcribe.cpp의</span> Nemotron 스트리밍 <span class="nb">0.9GB는</span> GPU 몫만이라, 실제로는 더 썼을 수 있다.</li>
+<li>12개 모델이 모두 24GB Mac mini에 들어갔다. <span class="nb">VibeVoice-ASR</span> 8비트를 돌리는 동안에도 Mac mini 전체의 메모리 사용은 <span class="nb">17.1GB였다.</span></li>
+<li><strong><span class="nb">mlx-audio의</span> SenseVoice는 표의 <span class="nb">6.0GB로</span> 끝나지 않았다.</strong> 프로세스가 차지한 메모리는 <span class="nb">18.2GB였고,</span> Mac mini 전체 사용이 <span class="nb">22.7GB까지</span> 올라 메모리 압력이 잠깐 경고 단계가 됐다. 까닭은 아래에 적었다.</li>
+</ul>
+<h3 id="nemotron-35-transcribe-30b는-올리지-못했다">Nemotron <span class="nb">3.5</span> Transcribe 30B는 올리지 못했다</h3>
+<p>1편에서 빠듯하다고 적은 Nemotron <span class="nb">3.5</span> Transcribe 30B의 4비트 MLX <span class="nb">판(19.3GB)도</span> 내려받아 3문장으로 시험했습니다. 다른 서비스를 켜 둔 채 쉴 때 Mac mini 전체가 <span class="nb">4.6~6.0GB를</span> 쓰므로, <span class="nb">19.3GB를</span> 더하면 <span class="nb">25.8GB에서</span> 2GB도 남지 않습니다. 모델을 돌리는 데 드는 메모리까지 넣으면 빠듯해서 스왑이 3GB 넘게 늘거나 메모리 압력이 위험 단계에 닿으면 바로 끄도록 감시를 붙였습니다.</p>
+<p>올리기 시작한 지 4초 만에 메모리 압력이 위험 단계에 닿아 감시가 프로세스를 껐습니다. 그런데 꺼진 것은 메모리를 재려고 감싼 <code><span class="nb">/usr/bin/time</span></code>뿐이었고, 안의 Python은 계속 모델을 올리고 있었습니다. 올리기 시작한 지 20초쯤 지나 이 Python이 18GB를 차지하고 스왑이 <span class="nb">1.8GB</span> 늘어난 것을 보고 손으로 껐습니다. 그 뒤 서비스 셋이 모두 정상으로 답하는 것을 확인했습니다.</p>
+<p>다른 서비스를 켜 둔 이 Mac mini에서는 이 모델을 재지 못했습니다. 끝까지 올려 보지 않았으므로, 스왑을 써서 돌아가는지도 확인하지 않았습니다.</p>
+<h2 id="전기">전기</h2>
+<p>받아 적는 동안 Mac mini 전체 전력은 평균 <span class="nb">17~35W였습니다.</span> 쉴 때 <span class="nb">2.55W에서</span> <span class="nb">7~14배로</span> 오른 셈입니다. 그래도 걸리는 시간이 짧아, 녹음 1시간에 더 쓴 전기는 <span class="nb">0.15~5.1Wh에</span> 그쳤습니다. <span class="nb">VibeVoice-ASR만</span> <span class="nb">15~17Wh였습니다.</span></p>
+<p>모델 일곱 개를 골라 모델마다 가장 빨리 끝낸 도구의 값을 적었습니다. <span class="nb">VibeVoice-ASR은</span> 더 많이 쓴 8비트 판을 적었습니다. 값은 모두 녹음 1시간 기준입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">평균 전력</th>
+<th style="text-align:right">더 쓴 전기</th>
+<th style="text-align:right">요금</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">26.5W</span></td>
+<td style="text-align:right"><span class="nb">0.15Wh</span></td>
+<td style="text-align:right"><span class="nb">0.04원</span></td>
+</tr>
+<tr>
+<td>Nemotron 스트리밍</td>
+<td style="text-align:right"><span class="nb">26.6W</span></td>
+<td style="text-align:right"><span class="nb">0.49Wh</span></td>
+<td style="text-align:right"><span class="nb">0.13원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">24.4W</span></td>
+<td style="text-align:right"><span class="nb">0.93Wh</span></td>
+<td style="text-align:right"><span class="nb">0.24원</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">29.4W</span></td>
+<td style="text-align:right"><span class="nb">2.65Wh</span></td>
+<td style="text-align:right"><span class="nb">0.68원</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">33.0W</span></td>
+<td style="text-align:right"><span class="nb">3.22Wh</span></td>
+<td style="text-align:right"><span class="nb">0.83원</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">31.4W</span></td>
+<td style="text-align:right"><span class="nb">5.09Wh</span></td>
+<td style="text-align:right"><span class="nb">1.31원</span></td>
+</tr>
+<tr>
+<td>VibeVoice 8비트</td>
+<td style="text-align:right"><span class="nb">26.8W</span></td>
+<td style="text-align:right"><span class="nb">16.84Wh</span></td>
+<td style="text-align:right"><span class="nb">4.34원</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>21가지 조합 가운데 가장 많이 쓴 것이 <span class="nb">VibeVoice-ASR</span> 8비트의 1시간에 <span class="nb">4.34원이었다.</span> 대부분은 1원 아래였다.</li>
+<li>같은 모델이면 도구에 따라 더 쓴 전기가 많아야 <span class="nb">20%</span> 남짓 달랐다. 예외는 Nemotron 스트리밍으로, <span class="nb">5.5배</span> 느린 <span class="nb">mlx-audio가</span> <span class="nb">3.6배를</span> 썼다.</li>
+<li>Mac mini 안의 Neural Engine은 어느 도구도 쓰지 않았다. Neural Engine 전력은 모든 조합에서 평균 <span class="nb">0.03W</span> 아래였다.</li>
+</ul>
+<h2 id="올리면서-막힌-것">올리면서 막힌 것</h2>
+<h3 id="mlx-audio의-sensevoice가-메모리를-18gb까지-차지했다"><span class="nb">mlx-audio의</span> SenseVoice가 메모리를 18GB까지 차지했다</h3>
+<p>SenseVoice Small은 MLX 판 파일이 <span class="nb">0.94GB입니다.</span> 그런데 300문장을 받아 적는 동안 프로세스가 <span class="nb">18.2GB를</span> 차지했습니다. MLX가 센 값으로는 실제로 쓰는 메모리가 <span class="nb">1.48GB였습니다.</span></p>
+<p>나머지는 MLX의 캐시였습니다. MLX는 다 쓴 GPU 메모리를 바로 돌려주지 않고, 다음에 다시 쓰려고 쥐고 있습니다. 300문장을 받아 적는 동안 이 캐시가 <span class="nb">17.1GB까지</span> 쌓였습니다. <a href="https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.set_cache_limit.html">MLX 문서</a>에 따르면 이 캐시의 한도는 따로 정하지 않으면 메모리 한도와 같습니다.</p>
+<p>같은 300문장을 세 가지로 다시 돌렸습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th style="text-align:right">프로세스 메모리</th>
+<th style="text-align:right">캐시 최대</th>
+<th style="text-align:right">걸린 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그대로</td>
+<td style="text-align:right"><span class="nb">18.2GB</span></td>
+<td style="text-align:right"><span class="nb">17.1GB</span></td>
+<td style="text-align:right"><span class="nb">16.5초</span></td>
+</tr>
+<tr>
+<td>파일마다 캐시 비우기</td>
+<td style="text-align:right"><span class="nb">1.7GB</span></td>
+<td style="text-align:right"><span class="nb">0.6GB</span></td>
+<td style="text-align:right"><span class="nb">15.4초</span></td>
+</tr>
+<tr>
+<td>캐시 한도 1GB</td>
+<td style="text-align:right"><span class="nb">2.7GB</span></td>
+<td style="text-align:right"><span class="nb">1.1GB</span></td>
+<td style="text-align:right"><span class="nb">14.4초</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>이 표의 시간은 모델을 올린 뒤부터 쟀습니다. 캐시 한도는 <code>1 <span class="nb">&lt;&lt;</span> 30</code><span class="nb">바이트(1.07GB)로</span> 줬는데, 캐시가 이를 조금 넘은 때가 있었습니다. 캐시를 비워도 느려지지 않았습니다. 여러 파일을 이어서 받아 적는 프로그램이라면 둘 중 하나를 넣는 것이 좋습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio,</span> 파일마다 캐시 비우기</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> mlx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">core </span><span style="color:var(--astro-code-token-keyword)">as</span><span style="color:var(--astro-code-foreground)"> mx</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">from</span><span style="color:var(--astro-code-foreground)"> mlx_audio</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">stt </span><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> load</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">model </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> load</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&quot;mlx-community/SenseVoiceSmall&quot;</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">files </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> [</span><span style="color:var(--astro-code-token-string-expression)">&quot;녹음1.wav&quot;</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-string-expression)"> &quot;녹음2.wav&quot;</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-string-expression)"> &quot;녹음3.wav&quot;</span><span style="color:var(--astro-code-foreground)">]</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">for</span><span style="color:var(--astro-code-foreground)"> path </span><span style="color:var(--astro-code-token-keyword)">in</span><span style="color:var(--astro-code-foreground)"> files</span><span style="color:var(--astro-code-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">    print</span><span style="color:var(--astro-code-token-punctuation)">(model.</span><span style="color:var(--astro-code-token-function)">generate</span><span style="color:var(--astro-code-token-punctuation)">(path, language</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&quot;ko&quot;</span><span style="color:var(--astro-code-token-punctuation)">, use_itn</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">True</span><span style="color:var(--astro-code-token-punctuation)">).text)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">    mx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">clear_cache</span><span style="color:var(--astro-code-token-punctuation)">()</span></span></code></pre></figure>
+<p>다른 <span class="nb">mlx-audio</span> 모델은 프로세스 메모리와 GPU 메모리 값의 차이가 <span class="nb">1.1GB</span> 안쪽이었습니다. SenseVoice에서만 캐시가 크게 쌓인 까닭은 따로 확인하지 않았습니다.</p>
+<h3 id="vibevoice-asr-4비트가-7초짜리-문장을-6분-동안-받아-적었다"><span class="nb">VibeVoice-ASR</span> 4비트가 7초짜리 문장을 6분 동안 받아 적었다</h3>
+<p>Common Voice의 <span class="nb">7.3초짜리</span> 문장 하나에서 4비트 판이 <span class="nb">「뚜루루루…」를</span> 8천 자 넘게 이어 쓰다가 355초 만에 멈췄습니다. 8비트 판은 같은 문장을 <span class="nb">5.8초에</span> 받아 적었습니다. <span class="nb">mlx-audio의</span> <span class="nb">VibeVoice-ASR은</span> 한 번에 쓸 수 있는 토큰이 기본 <span class="nb">8,192개라,</span> 되풀이에 빠지면 거기까지 갑니다.</p>
+<p>다시 돌려도 똑같이 되풀이했습니다. <code><span class="nb">max_tokens=256</span></code>을 주자 같은 문장이 <span class="nb">11.4초에</span> 끝났습니다. 받아 적은 글은 여전히 되풀이였지만, 한 문장이 몇 분씩 붙잡히지는 않습니다. 녹음 길이에 맞춰 한도를 주는 편이 안전합니다.</p>
+<h3 id="transcribecpp의-nemotron-스트리밍은-언어를-정하면-오류를-내고-끝난다"><span class="nb">transcribe.cpp의</span> Nemotron 스트리밍은 언어를 정하면 오류를 내고 끝난다</h3>
+<p><code><span class="nb">-l</span> ko</code>를 붙이면 <code>run: unsupported language</code>를 내고 끝납니다. 다른 모델에는 모두 <code><span class="nb">-l</span> ko</code>를 붙여 돌렸기 때문에, 이 모델만 따로 뺐습니다. <code><span class="nb">-l</span></code>을 빼면 한국어를 알아서 받아 적었습니다.</p>
+<h3 id="예전-mlx-whisper-turbo-판은-열리지-않았다">예전 MLX Whisper turbo 판은 열리지 않았다</h3>
+<p><code>mlx-community/whisper-large-v3-turbo-8bit</code>는 <span class="nb">mlx-audio</span> <span class="nb">0.6.9에서</span> <code>Processor not found. Make sure the model was loaded with a HuggingFace processor.</code>를 내고 열리지 않았습니다. 같은 곳의 <code>whisper-large-v3-turbo-asr-8bit</code>는 열립니다.</p>
+<h3 id="transcribecpp의-결과-3줄에-깨진-글자가-있었다"><span class="nb">transcribe.cpp의</span> 결과 3줄에 깨진 글자가 있었다</h3>
+<p><span class="nb">transcribe.cpp가</span> 낸 결과 <span class="nb">3,000줄</span> 가운데 3줄에 <span class="nb">UTF-8로</span> 읽을 수 없는 바이트가 있었습니다. Moonshine 두 판은 24초짜리 문장을 끝까지 받아 적지 못하고 한 글자의 중간에서 멈췄습니다. Whisper turbo는 3초짜리 짧은 문장에서 엉뚱한 글자를 내다가, 그 사이에 한 글자의 일부만 섞었습니다. 결과를 엄격하게 읽으면 그 자리에서 오류가 납니다. 이번에는 읽을 수 없는 바이트를 대체 문자로 바꿔 읽었습니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>같은 8비트 판끼리는 도구보다 모델이 속도를 정했다.</strong> 같은 Whisper turbo가 세 도구에서 <span class="nb">6.3~7.2분이었고,</span> 같은 <span class="nb">Qwen3-ASR은</span> 두 도구에서 <span class="nb">3%</span> 남짓 달랐다. 정밀도가 다른 판끼리는 SenseVoice가 <span class="nb">1.4배,</span> Nemotron 스트리밍이 <span class="nb">5.5배</span> 달랐다.</li>
+<li><strong>녹음 1시간을 받아 적는 데</strong> SenseVoice Small은 1분이 안 걸렸고, Nemotron <span class="nb">스트리밍·Moonshine·Cohere</span> <span class="nb">Transcribe·Qwen3-ASR</span> <span class="nb">0.6B·Fun-ASR은</span> <span class="nb">transcribe.cpp에서</span> <span class="nb">1~3분,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B와</span> Whisper turbo는 <span class="nb">6~7분</span> 안팎, Whisper <span class="nb">large-v3는</span> 11분 안팎, <span class="nb">VibeVoice-ASR은</span> <span class="nb">34~42분</span> 걸렸다.</li>
+<li><strong>전기는 따질 거리가 못 된다.</strong> 가장 많이 쓴 조합도 녹음 1시간에 <span class="nb">4.3원어치였고,</span> 대부분은 1원 아래였다.</li>
+<li><strong>메모리는 <span class="nb">transcribe.cpp가</span> 가장 적게 썼다.</strong> 12개 모델은 모두 24GB에 들어갔다. 다른 서비스를 켜 둔 Mac mini에서 30B 4비트는 올리기 시작한 지 4초 만에 메모리 압력이 위험 단계에 닿았다.</li>
+<li><strong><span class="nb">mlx-audio로</span> 여러 파일을 이어 받아 적을 때는 MLX의 캐시를 비운다.</strong> 그대로 두면 1GB가 안 되는 모델이 18GB를 차지했다.</li>
+<li><strong>빠른 모델이 정확한지는 아직 모른다.</strong> 같은 300문장의 받아 적은 글로 3편에서 정확도를 견준다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-1kxrjx"><h3 id="note-1kxrjx">이번 측정의 한계</h3><ul>
+<li>한 문장이 평균 9초인 짧은 녹음이다. 긴 녹음을 잘라 받아 적을 때의 속도는 5편에서 본다.</li>
+<li>조합마다 한 번씩만 쟀다.</li>
+<li>메모리는 GPU 메모리 사용량으로 견줬다. 프로세스가 차지한 메모리는 도구마다 세는 방법이 달라 표에 넣지 않았다.</li>
+<li>전력은 콘센트 전력계가 아니라 Mac 안의 센서 값이다.</li>
+<li><span class="nb">VibeVoice-ASR</span> 4비트의 시간에는 6분 동안 같은 글자를 되풀이한 한 문장이 들어 있다.</li>
+</ul></aside>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-04"><li><time class="measured" datetime="2026-12-04T02:11+09:00"><span class="nb">02:11</span></time><span class="trail__what">측정 시작, 5분 쉼</span><code class="trail__got"><span class="nb">2.55W,</span> 표준편차 <span class="nb">0.08W</span></code></li><li><time class="measured" datetime="2026-12-04T02:16+09:00"><span class="nb">02:16</span></time><span class="trail__what"><span class="nb">transcribe.cpp로</span> 모델 10개</span><code class="trail__got"><span class="nb">0.5~10.6분,</span> 모두 정상 종료</code></li><li><time class="measured" datetime="2026-12-04T02:54+09:00"><span class="nb">02:54</span></time><span class="trail__what"><span class="nb">whisper.cpp로</span> Whisper turbo 두 가지와 <span class="nb">large-v3</span></span><code class="trail__got"><span class="nb">6.9~11.0분</span></code></li><li><time class="measured" datetime="2026-12-04T03:16+09:00"><span class="nb">03:16</span></time><span class="trail__what"><span class="nb">mlx-audio로</span> 모델 6개</span><code class="trail__got"><span class="nb">0.4~9.9분,</span> SenseVoice가 메모리 <span class="nb">18.2GB</span></code></li><li><time class="measured" datetime="2026-12-04T03:46+09:00"><span class="nb">03:46</span></time><span class="trail__what"><span class="nb">mlx-audio로</span> <span class="nb">VibeVoice-ASR</span> 4비트와 8비트</span><code class="trail__got"><span class="nb">34.5분과</span> <span class="nb">41.7분</span></code></li><li><time class="measured" datetime="2026-12-04T04:46+09:00"><span class="nb">04:46</span></time><span class="trail__what">5분 쉬고 측정 끝</span><code class="trail__got"><span class="nb">2.64W</span></code></li><li><time class="measured" datetime="2026-12-04T05:01+09:00"><span class="nb">05:01</span></time><span class="trail__what">받아 적은 글을 채점하려고 읽음</span><code class="trail__got"><span class="nb">transcribe.cpp</span> 결과 3줄에 깨진 <span class="nb">UTF-8</span></code></li><li><time class="measured" datetime="2026-12-04T05:02+09:00"><span class="nb">05:02</span></time><span class="trail__what">SenseVoice를 캐시 설정 세 가지로 다시 돌림</span><code class="trail__got">파일마다 비우면 <span class="nb">18.2GB가</span> <span class="nb">1.7GB</span></code></li><li><time class="measured" datetime="2026-12-04T05:14+09:00"><span class="nb">05:14</span></time><span class="trail__what">Nemotron <span class="nb">3.5</span> Transcribe 30B 4비트를 3문장으로 시험</span><code class="trail__got">4초 만에 메모리 압력 위험 단계. 감시가 바깥 프로그램만 꺼서 Python은 손으로 끔</code></li></ol>
+<h2 id="자료">자료</h2>
+<ul>
+<li>실행 도구: <a href="https://github.com/handy-computer/transcribe.cpp/releases/tag/v0.5.2"><span class="nb">transcribe.cpp</span> <span class="nb">0.5.2</span></a>, <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6"><span class="nb">whisper.cpp</span> <span class="nb">1.9.6</span></a>, <a href="https://github.com/Blaizzy/mlx-audio"><span class="nb">mlx-audio</span></a>, <a href="https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.set_cache_limit.html">MLX의 캐시 한도</a>와 <a href="https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.clear_cache.html">캐시 비우기</a></li>
+<li>모델 파일: <span class="nb">transcribe.cpp는</span> <a href="https://huggingface.co/handy-computer"><span class="nb">handy-computer</span></a>의 <span class="nb">Q8_0</span> GGUF를 썼다. <span class="nb">whisper.cpp는</span> <a href="https://huggingface.co/ggerganov/whisper.cpp"><span class="nb">ggerganov/whisper.cpp</span></a>에서 turbo는 <span class="nb">8비트(q8_0)</span> 파일을 받았고, <span class="nb">large-v3는</span> 16비트 파일을 <code><span class="nb">whisper-quantize</span></code>로 8비트로 줄였다. <span class="nb">mlx-audio는</span> <a href="https://huggingface.co/mlx-community"><span class="nb">mlx-community</span></a>의 <span class="nb">Whisper·Qwen3-ASR</span> 8비트 판, <span class="nb">VibeVoice-ASR</span> <span class="nb">4비트·8비트</span> 판, SenseVoice <span class="nb">Small(32비트),</span> Nemotron 스트리밍, <a href="https://huggingface.co/TeamUNIVA/qwen3_asr_1.7b_ko">TeamUNIVA/qwen3_asr_1.7b_ko</a>, <a href="https://huggingface.co/nativ-community/Nemotron-3.5-Transcribe-30B-A4B-EA-4bit">Nemotron <span class="nb">3.5</span> Transcribe 4비트</a>를 썼다.</li>
+<li>전력: <a href="https://github.com/vladkens/macmon">macmon</a>, 요금 단가는 <a href="/posts/local-cost-02-bill/">손익 계산 2편</a></li>
+<li>시험 자료: <a href="https://huggingface.co/datasets/TeamUNIVA/ko_asr_benchmarks">TeamUNIVA/ko_asr_benchmarks</a></li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#series-stt"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/stt-03-accuracy/" class="pager__next"><small>다음 글</small><strong>3편 한국어를 가장 정확하게 받아 적은 모델은 무엇일까</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이-글에서-잰-것">이 글에서 잰 것</a></li><li><a href="#실행-도구-세-가지-깔기">실행 도구 세 가지 깔기</a></li><li><a href="#받아-적게-하는-명령">받아 적게 하는 명령</a></li><li><a href="#잰-방법">잰 방법</a></li><li><a href="#같은-whisper-turbo를-세-도구로">같은 Whisper turbo를 세 도구로</a></li><li><a href="#모델마다-걸린-시간">모델마다 걸린 시간</a></li><li><a href="#메모리">메모리</a></li><li><a href="#전기">전기</a></li><li><a href="#올리면서-막힌-것">올리면서 막힌 것</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li><li><a href="#자료">자료</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">58</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-05T19:22:48.186Z"><span class="nb">12-06</span> <span class="nb">04:22</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>
