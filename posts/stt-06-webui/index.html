@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>웹 UI에 말로 물으려면 무엇을 더 붙여야 할까 | Cyborg</title><meta name="description" content="로컬 STT로 받아쓰기 6편. Mac mini의 Open WebUI는 마이크 버튼을 눌러도 받아 적지 못했습니다. 웹 UI를 가볍게 띄우는 설정이 내장 Whisper를 껐고, LAN 주소의 http로 들어가면 브라우저가 마이크를 열어 주지 않았습니다. whisper.cpp 서버를 붙이자 한 문장에 1초, 오류율은 3편과 같거나 조금 낮았습니다. 다만 서버의 기본 언어가 영어라, 언어를 정하지 않으면 한국어 질문을 영어로 적었습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/stt-06-webui/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="웹 UI에 말로 물으려면 무엇을 더 붙여야 할까 | Cyborg"><meta property="og:description" content="로컬 STT로 받아쓰기 6편. Mac mini의 Open WebUI는 마이크 버튼을 눌러도 받아 적지 못했습니다. 웹 UI를 가볍게 띄우는 설정이 내장 Whisper를 껐고, LAN 주소의 http로 들어가면 브라우저가 마이크를 열어 주지 않았습니다. whisper.cpp 서버를 붙이자 한 문장에 1초, 오류율은 3편과 같거나 조금 낮았습니다. 다만 서버의 기본 언어가 영어라, 언어를 정하지 않으면 한국어 질문을 영어로 적었습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/stt-06-webui/"><meta property="article:published_time" content="2026-12-07T15:38:00.000Z"><meta property="article:modified_time" content="2026-12-07T15:38:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"웹 UI에 말로 물으려면 무엇을 더 붙여야 할까","description":"로컬 STT로 받아쓰기 6편. Mac mini의 Open WebUI는 마이크 버튼을 눌러도 받아 적지 못했습니다. 웹 UI를 가볍게 띄우는 설정이 내장 Whisper를 껐고, LAN 주소의 http로 들어가면 브라우저가 마이크를 열어 주지 않았습니다. whisper.cpp 서버를 붙이자 한 문장에 1초, 오류율은 3편과 같거나 조금 낮았습니다. 다만 서버의 기본 언어가 영어라, 언어를 정하지 않으면 한국어 질문을 영어로 적었습니다.","datePublished":"2026-12-07T15:38:00.000Z","dateModified":"2026-12-07T15:38:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/stt-06-webui/","mainEntityOfPage":"https://teddybears56.github.io/posts/stt-06-webui/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-stt">연재</a></li><li>6편</li></ol></nav><h1 id="post-title">웹 UI에 말로 물으려면 무엇을 더 붙여야 할까</h1><p class="post__lead">2편부터 5편까지는 녹음 파일을 받아 적게 했습니다. 마지막 편에서는 Mac mini에 띄워 둔 웹 <span class="nb">UI(Open</span> <span class="nb">WebUI)에</span> STT 서버를 붙여, 브라우저에서 말로 질문할 수 있게 합니다. 어디서 막히는지, 웹 UI를 거치면 얼마나 걸리는지, 같은 Mac mini의 LLM과 메모리를 나눠 쓸 수 있는지 봅니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-07"><span class="nb">2026-12-07</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 14분</dd></div></dl></header><div class="prose"><h2 id="이-글에서-잰-것">이 글에서 잰 것</h2>
+<ul>
+<li><strong>기계:</strong> Mac <span class="nb">mini(M4,</span> 메모리 <span class="nb">24GB),</span> macOS <span class="nb">27.0.1</span></li>
+<li><strong>웹 UI와 LLM:</strong> Open WebUI <span class="nb">0.13.3,</span> Ollama <span class="nb">0.40.16의</span> <span class="nb">Qwen3.8</span> 27B</li>
+<li><strong>STT 서버:</strong> <span class="nb">whisper.cpp</span> <span class="nb">1.9.6의</span> <span class="nb">whisper-server(Whisper</span> <span class="nb">large-v3</span> turbo <span class="nb">8비트),</span> <span class="nb">mlx-audio</span> <span class="nb">0.6.9의</span> <span class="nb">서버(Qwen3-ASR</span> <span class="nb">1.7B</span> 8비트, UNIVA 한국어판, SenseVoice <span class="nb">Small)</span></li>
+<li><strong>브라우저와 HTTPS:</strong> Playwright <span class="nb">1.65.3의</span> Chromium <span class="nb">159(가짜</span> <span class="nb">마이크),</span> Caddy <span class="nb">2.11.9</span></li>
+<li><strong>시험 녹음:</strong> 3편의 300문장을 브라우저가 보내는 webm으로 바꾼 것, 그리고 macOS 음성으로 읽힌 질문 하나다.</li>
+<li><strong>잰 것:</strong> 웹 UI를 거쳐 받아 적는 데 걸린 시간, 3편과 같은 kocer, STT 서버의 메모리, LLM과 함께 올렸을 때의 메모리 압박, 주소마다 브라우저가 마이크를 열어 주는지다.</li>
+</ul>
+<h2 id="마이크-버튼을-누르면-일어나는-일">마이크 버튼을 누르면 일어나는 일</h2>
+<p>Open WebUI의 입력칸 오른쪽에는 받아쓰기 <span class="nb">버튼(마이크</span> <span class="nb">모양)이</span> 있습니다. 누르면 브라우저가 마이크 소리를 녹음합니다. 녹음을 마치면 브라우저가 녹음 파일을 웹 UI 서버의 <code>/api/v1/audio/transcriptions</code>로 올리고, 서버가 관리자 설정에서 고른 STT 엔진에 넘깁니다. 받아 적은 글은 입력칸에 들어갑니다. 개인 설정에서 바로 보내기를 켜지 않았다면 그대로 기다리니, 고친 뒤 보내면 됩니다.</p>
+<p>관리자가 고를 수 있는 엔진은 여섯 가지입니다.</p>
+<ul>
+<li><strong>Whisper <span class="nb">(Local):</span></strong> 기본값이다. 웹 UI 안에 든 <span class="nb">Whisper(faster-whisper)를</span> 웹 UI가 직접 CPU로 돌린다.</li>
+<li><strong>OpenAI:</strong> OpenAI의 받아쓰기 API와 같은 모양으로 요청을 받는 서버다. 주소를 바꿀 수 있으니 로컬 STT 서버를 넣을 수 있다.</li>
+<li><strong>Web API:</strong> 녹음을 웹 UI 서버로 보내지 않고 브라우저의 음성 인식 기능을 쓴다. 사용자도 개인 설정에서 이것을 고를 수 있다.</li>
+<li><strong>Deepgram, Azure, Mistral:</strong> 클라우드 서비스다.</li>
+</ul>
+<p>Web API는 녹음을 웹 UI 서버로 보내지 않습니다. 그런데 MDN은 <span class="nb">「일부</span> 브라우저는 기본으로 서버 쪽 인식 엔진을 써서 소리를 웹 서비스로 <span class="nb">보낸다」고</span> 적고 있습니다. 기기 안에서만 인식하게 하는 <span class="nb">옵션(</span><code>processLocally</code><span class="nb">)이</span> 따로 있지만, 이 판의 Open WebUI 코드는 그 옵션을 쓰지 않습니다. 녹음을 밖으로 내보내지 않으려면 내장 Whisper나 로컬 서버를 쓰는 OpenAI 방식이 남습니다.</p>
+<h2 id="처음-눌렀을-때-막힌-두-곳">처음 눌렀을 때 막힌 두 곳</h2>
+<p><strong>첫째, 웹 UI가 내장 Whisper를 꺼 두고 있었습니다.</strong> <a href="/posts/06-chat-web/">웹 UI 붙이기</a>에서 웹 UI가 문서 검색 모델을 GPU에 올려 LLM 서버와 부딪치지 않도록 <code><span class="nb">USE_SLIM_DOCKER=true</span></code>로 띄웠습니다. 이 설정은 웹 UI를 가볍게 하는 대신 내장 Whisper도 끕니다. 엔진이 기본값인 채로 녹음을 올리면 서버가 503과 함께 이렇게 답했습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>엔진이 기본값일 때 웹 UI의 답</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>{&quot;detail&quot;:&quot;Configure an external speech-to-text engine. Local Whisper is unavailable in slim.&quot;}</span></span></code></pre></figure>
+<p>다른 엔진으로 바꾼 뒤에는 기본값으로 되돌리는 것도 막혀 있습니다. 이 설정에서는 외부 엔진을 붙이는 길만 있습니다. 또 이 설정은 녹음 파일의 형식을 바꾸지 않고 그대로 STT 서버에 넘깁니다. 브라우저가 보낸 webm을 STT 서버가 직접 읽어야 합니다.</p>
+<p><strong>둘째, LAN 주소의 http로 들어가면 브라우저가 마이크를 열어 주지 않았습니다.</strong> 같은 네트워크의 다른 PC는 웹 UI에 <code><span class="nb">http://192.168.x.x:3000</span></code>으로 들어옵니다. 브라우저는 마이크를 HTTPS 페이지나 자기 <span class="nb">자신(</span><code>localhost</code>, <code><span class="nb">127.0.0.1</span></code><span class="nb">)의</span> 페이지에서만 엽니다. MDN의 설명으로는 안전하지 않은 페이지에서는 <code><span class="nb">navigator.mediaDevices</span></code>가 아예 없습니다. Mac mini의 Chromium으로 주소마다 확인해 봤습니다. LAN 주소로 들어간 줄이 다른 PC와 같은 조건입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>들어간 주소</th>
+<th>안전한 페이지</th>
+<th>마이크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">127.0.0.1</span></td>
+<td>예</td>
+<td>열림</td>
+</tr>
+<tr>
+<td>LAN 주소로 http</td>
+<td>아니오</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>http + 실행 옵션</td>
+<td>예</td>
+<td>열림</td>
+</tr>
+<tr>
+<td>HTTPS(Caddy)</td>
+<td>예</td>
+<td>열림</td>
+</tr>
+</tbody>
+</table></div>
+<p>마이크가 없으면 Open WebUI는 <span class="nb">「Permission</span> denied when accessing <span class="nb">microphone」을</span> 띄웁니다. 브라우저는 권한을 묻지도 않았는데 권한을 거부했다고 나오니, 쓰는 사람은 마이크 설정만 뒤지게 됩니다. 표의 아래 두 줄은 <span class="nb">「다른</span> PC에서 마이크 <span class="nb">쓰기」에</span> 적었습니다.</p>
+<h2 id="stt-서버-붙이기">STT 서버 붙이기</h2>
+<p>STT 서버 두 가지를 Mac mini에 띄웠습니다. 둘 다 웹 UI와 같은 Mac mini에 두고 <code><span class="nb">127.0.0.1</span></code>에서만 받게 했습니다.</p>
+<p><strong><span class="nb">whisper.cpp의</span> <span class="nb">whisper-server는</span></strong> 실행 파일 하나입니다. 2편에서 빌드한 <span class="nb">whisper.cpp에</span> 함께 들어 있습니다.</p>
+<figure class="code code--wrap"><figcaption class="code__bar"><span>Mac mini, <span class="nb">whisper.cpp</span> 서버</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:var(--astro-code-token-function)">whisper-server</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> ggml-large-v3-turbo-q8_0.bin</span><span style="color:var(--astro-code-token-string)"> --host</span><span style="color:var(--astro-code-token-constant)"> 127.0.0.1</span><span style="color:var(--astro-code-token-string)"> --port</span><span style="color:var(--astro-code-token-constant)"> 8301</span><span style="color:var(--astro-code-token-string)"> --inference-path</span><span style="color:var(--astro-code-token-string)"> /v1/audio/transcriptions</span><span style="color:var(--astro-code-token-string)"> --convert</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span></span></code></pre></figure>
+<ul>
+<li><code><span class="nb">--inference-path</span></code>는 웹 UI가 부르는 <span class="nb">주소(</span><code>…/v1/audio/transcriptions</code><span class="nb">)로</span> 받게 한다.</li>
+<li><code><span class="nb">--convert</span></code>는 받은 녹음을 ffmpeg로 WAV로 바꾼다. 브라우저가 보낸 webm을 읽으려고 붙였다.</li>
+<li><code><span class="nb">-l</span> ko</code>는 언어를 한국어로 정한다. 왜 필요한지는 아래에 적었다.</li>
+</ul>
+<p><strong><span class="nb">mlx-audio의</span> 서버는</strong> 3편과 5편에서 쓴 모델을 그대로 올릴 수 있습니다. 서버 기능을 쓰려면 <code><span class="nb">mlx-audio[server]</span></code>로 FastAPI와 uvicorn을 더 깔아야 합니다. 그리고 그대로는 웹 UI와 말이 맞지 않아, 짧은 시작 스크립트를 <span class="nb">붙였습니다(아래).</span></p>
+<p>웹 UI 쪽은 관리자 패널의 <strong>설정</strong>에서 오디오 항목의 음성 인식 엔진을 <strong>OpenAI</strong>로 바꾸고 세 칸을 채웠습니다.</p>
+<ul>
+<li><strong>API 주소:</strong> <span class="nb">whisper.cpp</span> 서버는 <code><span class="nb">http://127.0.0.1:8301/v1</span></code>, <span class="nb">mlx-audio</span> 서버는 아래에서 더한 <code>http://127.0.0.1:8302/owui/v1</code></li>
+<li><strong>API 키:</strong> 아무 글자나 넣었다. 두 서버 모두 키를 보지 않는다.</li>
+<li><strong>모델:</strong> <span class="nb">whisper.cpp</span> 서버는 이 값을 보지 않는다. <span class="nb">mlx-audio</span> 서버는 이 값을 모델 폴더 경로로 읽는다.</li>
+</ul>
+<h2 id="서버-기본값-때문에-막힌-곳">서버 기본값 때문에 막힌 곳</h2>
+<p><strong><span class="nb">whisper.cpp</span> 서버는 기본 언어가 영어입니다.</strong> <code><span class="nb">-l</span></code>을 빼고 띄우면 <code>en</code>으로 받아 적습니다. 웹 UI도 사용자가 개인 설정에서 언어를 정하지 않으면 언어를 보내지 않습니다. 이 상태로 30문장을 보냈더니 한국어로 적은 것은 5문장뿐이었습니다. 19문장은 영어로 옮겼고, 6문장은 빈 글을 냈습니다. 영어로 옮긴 것도 번역이 아니라 비슷한 말을 늘어놓은 것이 많았습니다. <span class="nb">「몬터규는</span> 자녀들이 사랑을 제대로 못 받고 크면 매우 심각한 결과가 초래된다는 결론을 <span class="nb">내렸습니다」를</span> <span class="nb">「Montague</span> is that children <span class="nb">don’t</span> have love for their children. They have a serious result of a serious <span class="nb">result.」로</span> 적는 식입니다.</p>
+<p><strong><span class="nb">mlx-audio</span> 서버는 응답 형식이 달랐습니다.</strong> 이 서버는 <code><span class="nb">response_format</span></code>을 받지 않으면 결과를 한 줄에 JSON 하나씩 흘려보내는 <span class="nb">형식(ndjson)으로</span> 줍니다. 웹 UI는 <code>model</code>과 <code>language</code>만 보내고 답을 JSON으로 읽으려다 이렇게 멈췄습니다. 서버는 받아 적기를 마쳤는데 웹 UI가 답을 읽지 못한 것입니다.</p>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">mlx-audio</span> 서버를 그대로 붙였을 때 웹 UI의 오류</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>Error transcribing chunk: External: 200, message=&#39;Attempt to decode JSON with unexpected mimetype: application/x-ndjson&#39;, url=&#39;http://127.0.0.1:8302/v1/audio/transcriptions&#39;</span></span></code></pre></figure>
+<p>라이브러리를 고치지 않고, 같은 처리 함수를 <code><span class="nb">response_format=json</span></code>으로 부르는 주소 하나를 시작 스크립트에서 더했습니다. 웹 UI에는 이 주소를 넣었습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio</span> 서버 시작 스크립트에 더한 주소</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-comment)"># FastAPI, uvicorn, typing의 import 줄은 생략했다</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">from</span><span style="color:var(--astro-code-foreground)"> mlx_audio </span><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> server </span><span style="color:var(--astro-code-token-keyword)">as</span><span style="color:var(--astro-code-foreground)"> s</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">@s</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">app</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">post</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&#39;/owui/v1/audio/transcriptions&#39;</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">async</span><span style="color:var(--astro-code-token-keyword)"> def</span><span style="color:var(--astro-code-token-function)"> owui</span><span style="color:var(--astro-code-foreground)">(</span><span style="color:var(--astro-code-token-parameter)">request</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-foreground)"> Request</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-parameter)"> file</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-foreground)"> UploadFile </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> File</span><span style="color:var(--astro-code-token-punctuation)">(...),</span></span>
+<span class="line"><span style="color:var(--astro-code-token-parameter)">               model</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-constant)"> str</span><span style="color:var(--astro-code-token-keyword)"> =</span><span style="color:var(--astro-code-token-function)"> Form</span><span style="color:var(--astro-code-token-punctuation)">(...),</span><span style="color:var(--astro-code-token-parameter)"> language</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-foreground)"> Optional</span><span style="color:var(--astro-code-token-punctuation)">[</span><span style="color:var(--astro-code-token-constant)">str</span><span style="color:var(--astro-code-token-punctuation)">]</span><span style="color:var(--astro-code-token-keyword)"> =</span><span style="color:var(--astro-code-token-function)"> Form</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-constant)">None</span><span style="color:var(--astro-code-token-punctuation)">)</span><span style="color:var(--astro-code-foreground)">):</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">    return</span><span style="color:var(--astro-code-token-keyword)"> await</span><span style="color:var(--astro-code-foreground)"> s</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">stt_transcriptions</span><span style="color:var(--astro-code-token-punctuation)">(</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">        request</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">request, file</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">file, model</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">model, language</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">language,</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">        response_format</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&#39;json&#39;</span><span style="color:var(--astro-code-token-punctuation)">, ...)</span><span style="color:var(--astro-code-token-comment)">  # 나머지 인자는 서버의 기본값을 그대로 넘겼다</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">uvicorn</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">run</span><span style="color:var(--astro-code-token-punctuation)">(s.app, host</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&#39;127.0.0.1&#39;</span><span style="color:var(--astro-code-token-punctuation)">, port</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">8302</span><span style="color:var(--astro-code-token-punctuation)">)</span></span></code></pre></figure>
+<h2 id="300문장을-웹-ui로-보내-보니">300문장을 웹 UI로 보내 보니</h2>
+<p>웹 UI의 마이크 버튼과 같은 요청으로 300문장을 한 문장씩 보냈습니다. 녹음은 브라우저처럼 <span class="nb">webm(Opus)으로</span> 바꿨습니다. 받아 적은 글은 3편과 같은 kocer로 채점했습니다. 숫자는 <span class="nb">%이고,</span> 낮을수록 정확합니다. <span class="nb">「언어</span> <span class="nb">없음」은</span> 웹 UI가 기본으로 보내는 요청, <span class="nb">「ko」는</span> 사용자가 언어를 한국어로 정했을 때의 요청입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">언어 없음</th>
+<th style="text-align:right">ko</th>
+<th style="text-align:right">3편</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">2.88</span></td>
+<td style="text-align:right"><span class="nb">2.87</span></td>
+<td style="text-align:right"><span class="nb">2.72</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">3.63</span></td>
+<td style="text-align:right"><span class="nb">3.24</span></td>
+<td style="text-align:right"><span class="nb">3.51</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">3.49</span></td>
+<td style="text-align:right"><span class="nb">3.32</span></td>
+<td style="text-align:right"><span class="nb">3.14</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">4.71</span></td>
+<td style="text-align:right"><span class="nb">4.51</span></td>
+<td style="text-align:right"><span class="nb">4.53</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Whisper turbo는</strong> 요청에 언어를 넣지 않고 서버 쪽에서 정했다. <span class="nb">「ko」는</span> 서버를 <code><span class="nb">-l</span> ko</code>로, <span class="nb">「언어</span> <span class="nb">없음」은</span> <code><span class="nb">-l</span> auto</code>로 띄워 언어를 알아서 고르게 한 값이다. <span class="nb">기본값(</span><code>en</code><span class="nb">)은</span> 위에 적은 대로 쓸 수 없었다.</li>
+<li><strong>3편의 값은</strong> 같은 모델을 같은 <span class="nb">도구(mlx-audio,</span> <span class="nb">whisper.cpp)로,</span> WAV를 하나씩 받아 적은 값이다. Whisper turbo는 탐욕 디코딩의 <span class="nb">whisper.cpp</span> 값인데, 3편에서는 한 문장이 빈 글을 내서 높게 나왔다. 이번에는 빈 글이 없었다.</li>
+</ul>
+<p>언어를 한국어로 정하면 3편과 거의 같았습니다. UNIVA 한국어판과 <span class="nb">Qwen3-ASR은</span> <span class="nb">0.1~0.2포인트</span> 높았습니다. 이 가운데 webm으로 줄인 몫을 보려고, <span class="nb">Qwen3-ASR에</span> 원래 WAV를 같은 길로 보냈더니 <span class="nb">3.20%였습니다.</span> 한 번 잰 값으로 <span class="nb">0.12포인트</span> 차이인데, 300문장으로는 가리기 어려운 크기입니다. Chromium이 가짜 마이크로 녹음한 파일도 확인했습니다. Opus, 48kHz, 한 채널이었고, 녹음기에는 128kbps로 잡혀 있었지만 실제로는 58kbps쯤이었습니다. 이번에 만든 <span class="nb">webm(64kbps)과</span> 비슷합니다.</p>
+<h2 id="언어를-정하지-않으면">언어를 정하지 않으면</h2>
+<p>UNIVA 한국어판을 뺀 세 모델은 언어를 정하지 않으면 짧은 문장을 다른 말로 적었습니다. 300문장 가운데 한글이 하나도 없는 결과가 Whisper turbo 5문장, <span class="nb">Qwen3-ASR</span> 6문장, SenseVoice 4문장이었습니다. 영어, 스웨덴어, 중국어, 일본어 같은 말이었고, Whisper turbo와 SenseVoice는 한자가 섞인 문장도 하나씩 더 있었습니다. 모두 <span class="nb">1.7~3.2초짜리</span> Common Voice 문장이었습니다. Whisper turbo는 <span class="nb">3.2초짜리</span> 한국어 문장을 <span class="nb">「Jag</span> har känsla om det <span class="nb">här.」라는</span> 스웨덴어로, <span class="nb">Qwen3-ASR은</span> <span class="nb">1.7초짜리</span> 문장을 <span class="nb">「You</span> <span class="nb">okay?」로</span> 적었습니다. UNIVA 한국어판은 이런 문장이 없었고, 언어를 ko로 정하자 네 모델 모두 없었습니다. 말로 하는 질문은 대개 짧으니 그대로 둘 일이 아닙니다.</p>
+<p>Whisper turbo는 언어를 알아서 고르게 하자 시간도 두 배가 됐습니다. 한 문장에 <span class="nb">1.07초이던</span> 것이 <span class="nb">2.03초</span> 걸렸습니다.</p>
+<p>언어를 정하는 곳은 세 군데입니다.</p>
+<ul>
+<li><strong>STT 서버에서:</strong> <span class="nb">whisper.cpp</span> 서버의 <code><span class="nb">-l</span> ko</code>처럼 서버를 띄울 때 정한다. 누가 보내든 한국어로 받아 적는다.</li>
+<li><strong>웹 UI 서버에서:</strong> 환경 변수 <code><span class="nb">WHISPER_LANGUAGE=ko</span></code>를 주면 이름과 달리 OpenAI 방식 엔진에도 이 언어를 보낸다. 사람마다 정한 언어보다 먼저 적용된다. 웹 UI를 다시 띄워야 한다.</li>
+<li><strong>사람마다:</strong> 각자 개인 설정의 오디오 항목에 있는 받아쓰기 언어 칸에 <code>ko</code>를 넣는다. 비워 둔 사람은 위의 문제를 그대로 겪는다.</li>
+</ul>
+<h2 id="짧은-질문에서-걸린-시간">짧은 질문에서 걸린 시간</h2>
+<p>녹음을 올리고 글이 돌아올 때까지의 시간입니다. 언어를 ko로 정했을 때 300문장의 중앙값이고, <span class="nb">「5초</span> <span class="nb">미만」은</span> 그 가운데 5초보다 짧은 56문장의 중앙값입니다. 처음 요청은 서버를 띄운 뒤 첫 문장의 시간입니다. 메모리는 300문장을 받아 적은 뒤 서버 프로세스의 <span class="nb">메모리(footprint)입니다.</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">한 문장</th>
+<th style="text-align:right">5초 미만</th>
+<th style="text-align:right">메모리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">0.18초</span></td>
+<td style="text-align:right"><span class="nb">0.13초</span></td>
+<td style="text-align:right"><span class="nb">1.2GB</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">1.05초</span></td>
+<td style="text-align:right"><span class="nb">0.52초</span></td>
+<td style="text-align:right"><span class="nb">2.7GB</span></td>
+</tr>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">1.07초</span></td>
+<td style="text-align:right"><span class="nb">1.00초</span></td>
+<td style="text-align:right"><span class="nb">1.1GB</span></td>
+</tr>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">1.61초</span></td>
+<td style="text-align:right"><span class="nb">0.70초</span></td>
+<td style="text-align:right"><span class="nb">4.3GB</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Whisper turbo는 문장 길이와 상관없이 1초쯤 걸렸다.</strong> 5초 미만은 <span class="nb">1.00초,</span> 10초 넘는 문장은 <span class="nb">1.13초였다.</span> Whisper는 짧은 녹음도 30초 길이로 채워 계산한다.</li>
+<li><strong>나머지는 녹음이 짧을수록 빨랐다.</strong> <span class="nb">Qwen3-ASR은</span> 5초 미만에서 <span class="nb">0.52초로</span> Whisper turbo의 절반이었다.</li>
+<li><strong><span class="nb">mlx-audio</span> 서버는 첫 요청 때 모델을 올렸다.</strong> 첫 문장이 <span class="nb">Qwen3-ASR</span> <span class="nb">2.1~2.2초,</span> UNIVA 한국어판 <span class="nb">2.8~3.9초,</span> SenseVoice <span class="nb">0.9초</span> 걸렸다. <span class="nb">whisper.cpp</span> 서버는 띄울 때 모델을 올려서 첫 문장도 <span class="nb">1.07초였다.</span></li>
+<li><strong>메모리는 순간 최대가 더 높았다.</strong> MLX가 센 최대 메모리는 <span class="nb">Qwen3-ASR</span> <span class="nb">3.5GB,</span> UNIVA 한국어판 <span class="nb">5.2GB,</span> SenseVoice <span class="nb">1.5GB였다.</span></li>
+</ul>
+<p>웹 UI를 거치는 데 드는 시간은 크지 않았습니다. SenseVoice는 업로드, 웹 UI, 녹음 디코딩, 받아 적기까지 모두 <span class="nb">0.18초에</span> 끝났습니다. 다만 같은 Mac mini 안에서 보낸 값이라 네트워크 시간은 거의 들어 있지 않습니다.</p>
+<h2 id="llm과-같은-mac-mini에-두면">LLM과 같은 Mac mini에 두면</h2>
+<p>이 Mac mini는 웹 UI의 <span class="nb">LLM(Qwen3.8</span> <span class="nb">27B)도</span> 돌립니다. LLM을 올리면 프로세스 메모리가 17GB, 답을 쓴 뒤에는 <span class="nb">18~19GB로,</span> 24GB 가운데 대부분을 씁니다. STT 서버를 먼저 띄워 둔 채 LLM을 올리고, LLM이 쉴 때 30문장, 답을 쓸 때 10문장을 보냈습니다.</p>
+<p>Mac mini 전체가 멈추지 않도록 감시 스크립트를 함께 돌렸습니다. 메모리 압박이 위험 단계로 10초쯤 이어지거나 스왑이 시작보다 4GB 넘게 늘면 STT 서버를 멈춥니다. 처음에는 위험 단계에 잠깐 닿기만 해도 멈추게 했는데, LLM만 올려도 그렇게 돼서 이 기준으로 늦췄습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>STT 서버</th>
+<th style="text-align:right">메모리</th>
+<th style="text-align:right">LLM이 쉴 때</th>
+<th style="text-align:right">LLM이 쓸 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whisper turbo</td>
+<td style="text-align:right"><span class="nb">1.1GB</span></td>
+<td style="text-align:right"><span class="nb">1.04초</span></td>
+<td style="text-align:right"><span class="nb">1.70초(1.8)</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">2.7GB</span></td>
+<td style="text-align:right"><span class="nb">1.07초</span></td>
+<td style="text-align:right"><span class="nb">6.4~9.5초</span></td>
+</tr>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">4.3GB</span></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>시간은 중앙값이고 괄호는 가장 오래 걸린 문장이다.</strong> <span class="nb">Qwen3-ASR의</span> <span class="nb">「LLM이</span> 쓸 <span class="nb">때」는</span> 답을 쓰는 동안 받은 세 문장의 <span class="nb">범위다(아래).</span></li>
+<li><strong>LLM만 올려도 메모리 압박이 2초쯤 위험 단계에 닿았다.</strong> 올리는 동안 스왑이 <span class="nb">2.9GB</span> 늘었다가 일부만 내려왔다. 다 내린 뒤에도 시작보다 <span class="nb">0.7GB</span> 많았다.</li>
+<li><strong>Whisper turbo 서버는 이 기준을 넘지 않고 LLM 옆에서 버텼다.</strong> LLM을 올린 뒤에는 메모리 압박이 가장 높아도 경고 단계였다. 답을 쓰는 동안 보낸 10문장도 모두 2초 안에 받아 적었다.</li>
+<li><strong><span class="nb">Qwen3-ASR과</span> UNIVA 한국어판 서버는 이 기준에서 멈췄다.</strong> 둘 다 LLM을 올리는 사이 스왑이 4GB 넘게 늘었다. <span class="nb">Qwen3-ASR만</span> 기준을 위험 단계 20초, 스왑 <span class="nb">+8GB로</span> 늦춰 다시 쟀고, 이때는 버텼다. LLM을 올린 뒤에도 위험 단계에 세 번 잠깐 닿았다. UNIVA 한국어판은 다시 재지 않았다.</li>
+<li><strong><span class="nb">Qwen3-ASR은</span> LLM이 답을 쓰는 동안 느려졌다.</strong> 그 사이 받은 세 문장이 <span class="nb">6.4~9.5초</span> 걸렸다. 나머지 일곱 문장은 LLM이 답을 다 쓴 뒤에 받아 <span class="nb">0.4~1.5초였다.</span></li>
+<li><strong>LLM도 느려졌다.</strong> LLM 혼자 답을 쓸 때 초당 <span class="nb">13.0토큰이었는데,</span> 받아 적기를 섞자 Whisper turbo 서버 옆에서 <span class="nb">8.7토큰,</span> <span class="nb">Qwen3-ASR</span> 서버 옆에서 <span class="nb">10.4토큰이었다.</span> 받아 적기가 섞인 시간이 서로 달라 두 값을 그대로 견줄 수는 없다.</li>
+</ul>
+<p>STT 서버가 멈추면 웹 UI는 HTTP 500과 함께 <span class="nb">「Error</span> transcribing chunk: Open WebUI: Server Connection <span class="nb">Error」를</span> 돌려줍니다. 감시 스크립트가 서버를 멈춘 동안 보낸 문장은 모두 이 오류로 돌아왔습니다.</p>
+<h2 id="다른-pc에서-마이크-쓰기">다른 PC에서 마이크 쓰기</h2>
+<p>다른 PC의 브라우저가 마이크를 열게 하는 방법 두 가지를 확인했습니다.</p>
+<p><strong>하나는 PC마다 Chrome에 이 주소를 안전한 페이지로 치게 하는 것입니다.</strong> <code><span class="nb">chrome://flags</span></code>의 <span class="nb">「Insecure</span> origins treated as <span class="nb">secure」</span> 항목이 이 설정이고, 같은 설정을 실행 옵션 <code>--unsafely-treat-insecure-origin-as-secure</code>로도 줄 수 있습니다. 값은 <code><span class="nb">http://192.168.x.x:3000</span></code>입니다. 이번에는 실행 옵션으로 Chromium에 줘서 확인했습니다. 헤드리스 전용 Chromium에서는 그대로였고, 정식 Chromium에 사용자 데이터 폴더를 따로 주자 마이크가 열렸습니다. <code><span class="nb">chrome://flags</span></code> 화면에서 바꾸는 것은 확인하지 않았습니다. 실험 기능이라 판이 바뀌면 없어질 수 있습니다.</p>
+<p><strong>다른 하나는 웹 UI 앞에 HTTPS를 붙이는 것입니다.</strong> Caddy를 Mac mini에 깔아 3443 포트에서 HTTPS로 받아 웹 UI로 넘기게 했습니다. 인증서는 Caddy가 스스로 만든 인증 기관에서 받습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span>Mac mini, Caddyfile</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>{</span></span>
+<span class="line"><span>	skip_install_trust</span></span>
+<span class="line"><span>	admin off</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span>https://192.168.x.x:3443 {</span></span>
+<span class="line"><span>	tls internal</span></span>
+<span class="line"><span>	reverse_proxy 127.0.0.1:3000</span></span>
+<span class="line"><span>}</span></span></code></pre></figure>
+<ul>
+<li><code>tls internal</code>은 Caddy의 인증 기관이 그 IP 주소의 인증서를 만들게 한다. 인증서는 12시간짜리로, Caddy가 알아서 바꾼다.</li>
+<li><code><span class="nb">skip_install_trust</span></code>는 Mac mini의 키체인에 인증 기관을 넣지 않게 한다. 넣으려면 관리자 암호가 필요하다. <code>admin off</code>는 Caddy의 설정 API를 끈다.</li>
+<li>이 주소에서 마이크가 열렸고, Chromium이 가짜 마이크로 녹음한 질문을 HTTPS로 올려 1초 안팎에 받아 적었다.</li>
+</ul>
+<p>대신 각 PC가 Caddy의 루트 <span class="nb">인증서(10년짜리)를</span> 한 번 믿게 해야 합니다. 루트 인증서를 준 curl은 연결했고, 주지 않은 curl은 인증서 검증에서 멈췄습니다. 브라우저도 루트 인증서가 없으면 인증서 경고를 띄웁니다. 이번 Chromium 시험은 경고를 무시하게 하고 확인했습니다.</p>
+<h2 id="웹-ui가-남겨-두는-녹음">웹 UI가 남겨 두는 녹음</h2>
+<p>웹 UI는 받은 녹음 파일과 받아 적은 글을 데이터 폴더의 <code>cache/audio/transcriptions</code>에 남깁니다. 받아 적기에 실패한 녹음도 남습니다. 이번 시험만으로 파일 <span class="nb">5,776개,</span> 291MB가 쌓였습니다. 이 판의 코드에서 이 폴더를 비우는 곳은 찾지 못했습니다. 같은 네트워크의 여러 사람이 쓰면 그 사람들의 목소리가 서버에 계속 쌓이니, 지우는 일정을 따로 두는 편이 좋겠습니다. 시험 파일은 다 지웠습니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>마이크 버튼은 STT 서버만으로는 살아나지 않았다.</strong> 웹 UI의 가벼운 설정과 브라우저의 HTTPS 규칙을 풀어야 했고, STT 서버도 <span class="nb">whisper.cpp는</span> 기본 언어를, <span class="nb">mlx-audio는</span> 응답 형식을 손봐야 했다.</li>
+<li><strong>언어는 정해야 했다.</strong> <span class="nb">whisper.cpp</span> 서버의 기본값은 한국어 질문을 영어로 옮겼고, 알아서 고르게 하면 UNIVA 한국어판을 뺀 세 모델이 짧은 문장을 다른 말로 적었다. 한국어로 정하면 웹 UI를 거쳐도 정확도가 3편과 거의 같았다.</li>
+<li><strong>27B LLM과 같은 24GB Mac mini에는 Whisper turbo 서버가 맞았다.</strong> <span class="nb">1.1GB에</span> 한 문장 1초 안팎이고, LLM을 올린 뒤에도 메모리 압박이 경고 단계를 넘지 않았다. <span class="nb">Qwen3-ASR은</span> 감시 기준을 늦춰야 버텼고, 더 정확한 UNIVA 한국어판은 LLM과 함께 재지 못했다.</li>
+<li><strong>LLM이 쉴 때 짧은 질문이 빨라야 하면 <span class="nb">Qwen3-ASR이나</span> SenseVoice다.</strong> <span class="nb">Qwen3-ASR은</span> 5초 미만 질문에서 Whisper turbo의 절반이었지만, LLM이 답을 쓰는 동안에는 6초를 넘겼다. SenseVoice는 <span class="nb">0.13초였지만</span> 가장 많이 틀렸다.</li>
+<li><strong>다른 PC에서 쓰려면 브라우저가 웹 UI를 안전한 페이지로 쳐야 했다.</strong> PC마다 Chrome 설정을 바꾸거나, Caddy로 HTTPS를 붙이고 PC마다 루트 인증서를 넣는다.</li>
+<li><strong>웹 UI는 녹음을 지우지 않았다.</strong> 받아쓰기를 여러 사람에게 열기 전에 지우는 방법부터 정해야 한다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-rekxau"><h3 id="note-rekxau">이번 측정의 한계</h3><ul>
+<li>로그인한 브라우저에서 마이크 버튼을 눌러 입력칸에 글이 들어오는 것까지는 확인하지 않았다. 주소마다 마이크가 열리는지와 Chromium이 가짜 마이크로 만든 녹음을 웹 UI에 올리는 것을 따로 확인했다.</li>
+<li>다른 PC는 쓰지 않았다. Mac mini의 Chromium으로 LAN 주소에 들어가 같은 조건을 만들었다.</li>
+<li>시험 녹음은 읽은 문장과 macOS 음성으로 읽힌 질문 하나다. 실제로 말로 하는 질문, 잡음이 많은 방, 다른 마이크는 넣지 않았다.</li>
+<li>브라우저는 Chromium만 확인했다. Chrome 앱, Safari, Firefox는 확인하지 않았다.</li>
+<li>300문장 시험은 조합마다 한 번씩 돌렸다. LLM과 함께 올린 시험은 감시 기준을 바꿔 가며 Whisper turbo와 <span class="nb">Qwen3-ASR을</span> 두 번씩 돌렸고, 표에는 마지막 결과를 넣었다. STT 서버를 먼저 띄우는 순서 하나뿐이다.</li>
+<li><span class="nb">whisper.cpp</span> 서버에 <code><span class="nb">--convert</span></code> 없이 webm을 보내 보지는 않았다.</li>
+</ul></aside>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-07"><li><time class="measured" datetime="2026-12-07T19:38+09:00"><span class="nb">19:38</span></time><span class="trail__what">엔진이 기본값인 채로 웹 UI에 녹음을 올림</span><code class="trail__got">503, slim에서는 내장 Whisper를 쓸 수 없다는 답</code></li><li><time class="measured" datetime="2026-12-07T19:44+09:00"><span class="nb">19:44</span></time><span class="trail__what"><span class="nb">whisper.cpp</span> 서버를 언어 없이 띄워 30문장</span><code class="trail__got">한국어 5, 영어 19, 빈 글 6</code></li><li><time class="measured" datetime="2026-12-07T19:45+09:00"><span class="nb">19:45</span></time><span class="trail__what"><span class="nb">whisper.cpp</span> 서버 <span class="nb">-l</span> ko로 300문장</span><code class="trail__got"><span class="nb">3.24%,</span> 한 문장 <span class="nb">1.07초</span></code></li><li><time class="measured" datetime="2026-12-07T19:50+09:00"><span class="nb">19:50</span></time><span class="trail__what"><span class="nb">whisper.cpp</span> 서버 <span class="nb">-l</span> auto로 300문장</span><code class="trail__got"><span class="nb">3.63%,</span> <span class="nb">2.03초,</span> 다른 말 5문장</code></li><li><time class="measured" datetime="2026-12-07T20:00+09:00"><span class="nb">20:00</span></time><span class="trail__what"><span class="nb">mlx-audio</span> 서버를 그대로 붙임</span><code class="trail__got">ndjson을 읽지 못해 오류</code></li><li><time class="measured" datetime="2026-12-07T20:00+09:00"><span class="nb">20:00</span></time><span class="trail__what">JSON으로 답하는 주소를 더해 세 모델로 300문장</span><code class="trail__got">UNIVA <span class="nb">2.88%,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">3.49%,</span> SenseVoice <span class="nb">4.71%</span></code></li><li><time class="measured" datetime="2026-12-07T20:16+09:00"><span class="nb">20:16</span></time><span class="trail__what">언어 ko를 보내 세 모델 다시</span><code class="trail__got"><span class="nb">2.87%,</span> <span class="nb">3.32%,</span> <span class="nb">4.51%</span></code></li><li><time class="measured" datetime="2026-12-07T20:32+09:00"><span class="nb">20:32</span></time><span class="trail__what"><span class="nb">Qwen3-ASR에</span> 원래 WAV를 보냄</span><code class="trail__got"><span class="nb">3.20%</span></code></li><li><time class="measured" datetime="2026-12-07T20:48+09:00"><span class="nb">20:48</span></time><span class="trail__what"><span class="nb">whisper.cpp</span> 서버를 띄운 채 LLM을 올림</span><code class="trail__got">감시 스크립트가 서버를 멈춤, 30문장 모두 Server Connection Error</code></li><li><time class="measured" datetime="2026-12-07T20:49+09:00"><span class="nb">20:49</span></time><span class="trail__what">LLM만 올려 봄</span><code class="trail__got">2초쯤 위험 단계, 스왑 <span class="nb">2.9GB</span> 늘었다 일부 내려옴</code></li><li><time class="measured" datetime="2026-12-07T20:53+09:00"><span class="nb">20:53</span></time><span class="trail__what">감시 기준을 늦춰 Whisper turbo 서버와 LLM을 함께</span><code class="trail__got"><span class="nb">1.04초,</span> LLM이 쓸 때 <span class="nb">1.70초</span></code></li><li><time class="measured" datetime="2026-12-07T20:58+09:00"><span class="nb">20:58</span></time><span class="trail__what"><span class="nb">Qwen3-ASR,</span> UNIVA 한국어판 서버와 LLM을 차례로</span><code class="trail__got">둘 다 스왑이 4GB 넘게 늘어 감시 스크립트가 멈춤</code></li><li><time class="measured" datetime="2026-12-07T21:07+09:00"><span class="nb">21:07</span></time><span class="trail__what">기준을 더 늦춰 <span class="nb">Qwen3-ASR</span> 서버와 LLM을 함께</span><code class="trail__got">버팀, LLM이 쓰는 동안 받은 세 문장 <span class="nb">6.4~9.5초</span></code></li><li><time class="measured" datetime="2026-12-07T21:12+09:00"><span class="nb">21:12</span></time><span class="trail__what">Chromium으로 주소마다 마이크 확인</span><code class="trail__got">LAN 주소의 http만 막힘, 실행 옵션을 주자 열림</code></li><li><time class="measured" datetime="2026-12-07T21:14+09:00"><span class="nb">21:14</span></time><span class="trail__what">Caddy로 HTTPS를 붙이고 Chromium 녹음을 올림</span><code class="trail__got">마이크 열림, <span class="nb">「맥</span> 미니 전기 요금이 한 달에 얼마나 <span class="nb">나와」</span></code></li><li><time class="measured" datetime="2026-12-07T21:15+09:00"><span class="nb">21:15</span></time><span class="trail__what">웹 UI가 남긴 시험 녹음을 지움</span><code class="trail__got"><span class="nb">5,776개,</span> 291MB</code></li></ol>
+<h2 id="자료">자료</h2>
+<ul>
+<li>웹 UI: <a href="https://github.com/open-webui/open-webui">Open WebUI</a> <span class="nb">0.13.3.</span> 오디오 처리는 이 판의 <code><span class="nb">routers/audio</span></code>, 녹음은 <code>MessageInput/VoiceRecording.svelte</code>를 읽었다.</li>
+<li>STT 서버: <a href="https://github.com/ggml-org/whisper.cpp/tree/v1.9.6/examples/server"><span class="nb">whisper.cpp</span> <span class="nb">1.9.6의</span> 서버</a>, <a href="https://github.com/Blaizzy/mlx-audio"><span class="nb">mlx-audio</span></a> <span class="nb">0.6.9.</span> 모델 파일은 <a href="/posts/stt-02-macmini/">2편</a>과 같다.</li>
+<li>브라우저 규칙: MDN의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia">getUserMedia</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts">안전한 페이지</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">SpeechRecognition</a></li>
+<li>HTTPS: <a href="https://caddyserver.com/docs/automatic-https#local-https">Caddy</a>의 로컬 HTTPS</li>
+<li>채점: <a href="https://github.com/Choi-kwan-u/kocer">kocer</a> <span class="nb">0.5.3,</span> 시험 자료 <a href="https://huggingface.co/datasets/TeamUNIVA/ko_asr_benchmarks">TeamUNIVA/ko_asr_benchmarks</a>, 3편의 값은 <a href="/posts/stt-03-accuracy/">3편</a></li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#series-stt"><small>처음으로</small><strong>연재 목차</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이-글에서-잰-것">이 글에서 잰 것</a></li><li><a href="#마이크-버튼을-누르면-일어나는-일">마이크 버튼을 누르면 일어나는 일</a></li><li><a href="#처음-눌렀을-때-막힌-두-곳">처음 눌렀을 때 막힌 두 곳</a></li><li><a href="#stt-서버-붙이기">STT 서버 붙이기</a></li><li><a href="#서버-기본값-때문에-막힌-곳">서버 기본값 때문에 막힌 곳</a></li><li><a href="#300문장을-웹-ui로-보내-보니">300문장을 웹 UI로 보내 보니</a></li><li><a href="#언어를-정하지-않으면">언어를 정하지 않으면</a></li><li><a href="#짧은-질문에서-걸린-시간">짧은 질문에서 걸린 시간</a></li><li><a href="#llm과-같은-mac-mini에-두면">LLM과 같은 Mac mini에 두면</a></li><li><a href="#다른-pc에서-마이크-쓰기">다른 PC에서 마이크 쓰기</a></li><li><a href="#웹-ui가-남겨-두는-녹음">웹 UI가 남겨 두는 녹음</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li><li><a href="#자료">자료</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">59</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-12T11:14:22.620Z"><span class="nb">12-12</span> <span class="nb">20:14</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

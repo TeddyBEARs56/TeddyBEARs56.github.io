@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>긴 녹음을 통째로 넣으면 어디서 틀릴까 | Cyborg</title><meta name="description" content="로컬 STT로 받아쓰기 5편. 3편의 300문장을 이어 붙인 54분 녹음과 다섯 사람이 나오는 27분 라디오 대담을 Mac mini에서 통째로 받아 적게 했습니다. Qwen3-ASR 1.7B는 3.2~3.6%로 3편과 거의 같았고, Whisper turbo는 6%대로 두 배 가까이 틀리며 말이 없는 구간에 문장을 지어냈습니다. 3편에서 가장 정확했던 UNIVA 한국어판은 20분 조각에서 같은 문장을 수백 번 되풀이했고, 가장 나빴던 VibeVoice-ASR은 6.56%에 다섯 화자를 98% 맞게 나눴습니다."><link rel="canonical" href="https://teddybears56.github.io/posts/stt-05-long/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="긴 녹음을 통째로 넣으면 어디서 틀릴까 | Cyborg"><meta property="og:description" content="로컬 STT로 받아쓰기 5편. 3편의 300문장을 이어 붙인 54분 녹음과 다섯 사람이 나오는 27분 라디오 대담을 Mac mini에서 통째로 받아 적게 했습니다. Qwen3-ASR 1.7B는 3.2~3.6%로 3편과 거의 같았고, Whisper turbo는 6%대로 두 배 가까이 틀리며 말이 없는 구간에 문장을 지어냈습니다. 3편에서 가장 정확했던 UNIVA 한국어판은 20분 조각에서 같은 문장을 수백 번 되풀이했고, 가장 나빴던 VibeVoice-ASR은 6.56%에 다섯 화자를 98% 맞게 나눴습니다."><meta property="og:url" content="https://teddybears56.github.io/posts/stt-05-long/"><meta property="article:published_time" content="2026-12-07T02:43:00.000Z"><meta property="article:modified_time" content="2026-12-07T02:43:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"긴 녹음을 통째로 넣으면 어디서 틀릴까","description":"로컬 STT로 받아쓰기 5편. 3편의 300문장을 이어 붙인 54분 녹음과 다섯 사람이 나오는 27분 라디오 대담을 Mac mini에서 통째로 받아 적게 했습니다. Qwen3-ASR 1.7B는 3.2~3.6%로 3편과 거의 같았고, Whisper turbo는 6%대로 두 배 가까이 틀리며 말이 없는 구간에 문장을 지어냈습니다. 3편에서 가장 정확했던 UNIVA 한국어판은 20분 조각에서 같은 문장을 수백 번 되풀이했고, 가장 나빴던 VibeVoice-ASR은 6.56%에 다섯 화자를 98% 맞게 나눴습니다.","datePublished":"2026-12-07T02:43:00.000Z","dateModified":"2026-12-07T02:43:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/stt-05-long/","mainEntityOfPage":"https://teddybears56.github.io/posts/stt-05-long/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-stt">연재</a></li><li>5편</li></ol></nav><h1 id="post-title">긴 녹음을 통째로 넣으면 어디서 틀릴까</h1><p class="post__lead">2편부터 4편까지는 짧은 문장을 하나씩 받아 적게 했습니다. 이번에는 같은 300문장을 이어 붙인 54분 녹음과 27분 라디오 대담을 통째로 넣고, 3편보다 얼마나 더 틀리는지, 말이 없는 구간에서 문장을 지어내는지, 누가 말했는지 나눌 수 있는지 봅니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-07"><span class="nb">2026-12-07</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 18분</dd></div></dl></header><div class="prose"><h2 id="이-글에서-잰-것">이 글에서 잰 것</h2>
+<ul>
+<li><strong>기계:</strong> Mac <span class="nb">mini(M4,</span> CPU 10코어, GPU 10코어, 메모리 <span class="nb">24GB),</span> macOS <span class="nb">27.0.1</span></li>
+<li><strong>실행 도구:</strong> <span class="nb">whisper.cpp</span> <span class="nb">1.9.6,</span> <span class="nb">transcribe.cpp</span> <span class="nb">0.5.2,</span> <span class="nb">mlx-audio</span> <span class="nb">0.6.9,</span> <span class="nb">sherpa-onnx</span> <span class="nb">2.0.3</span></li>
+<li><strong>받아쓰기 모델:</strong> Whisper <span class="nb">large-v3</span> turbo, Whisper <span class="nb">large-v3,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B,</span> UNIVA 한국어판, SenseVoice Small, <span class="nb">VibeVoice-ASR</span> 4비트</li>
+<li><strong>화자 나누기:</strong> <span class="nb">Sortformer(4명까지),</span> <span class="nb">sherpa-onnx(pyannote</span> 구간 나누기와 <span class="nb">3D-Speaker</span> 목소리 <span class="nb">특징),</span> <span class="nb">VibeVoice-ASR(받아쓰기와</span> <span class="nb">함께)</span></li>
+<li><strong>시험 녹음:</strong> 3편의 300문장을 이어 붙인 54분 녹음, 그리고 진행자 1명과 출연자 4명이 나오는 라디오 시사 대담 27분이다.</li>
+<li><strong>잰 것:</strong> 걸린 시간과 메모리, 3편과 같은 kocer, 말이 없는 구간에서 지어낸 글자, 통째로 빠진 문장, 화자를 맞게 붙인 글자의 비율이다.</li>
+</ul>
+<h2 id="시험-녹음-두-개">시험 녹음 두 개</h2>
+<p><strong>54분 녹음은</strong> 3편에서 채점한 300문장을 같은 순서로 이어 붙였습니다. 문장 사이에는 1초씩 아주 작은 <span class="nb">잡음(-60dBFS)을</span> 넣었고, 30문장마다 1초 대신 30초를 비웠습니다. 30초 빈 구간 9곳 가운데 5곳은 완전한 무음, 4곳은 작은 <span class="nb">잡음(-50dBFS)입니다.</span> 문장마다 정답이 있으니 3편과 같은 방법으로 채점할 수 있고, 문장 사이에 나온 글자는 모두 지어낸 것입니다.</p>
+<p><strong>라디오 27분은</strong> CBS 라디오 시사 프로그램 한 <span class="nb">회(2026년</span> 11월 <span class="nb">12일)입니다.</span> 방송사가 대담을 글로 정리해 올려 두었는데, 이 정리를 정답으로 썼습니다. 정리에 없는 <span class="nb">로고송(9초),</span> 첫 주제 전의 <span class="nb">잡담(67초),</span> 끝의 예고를 잘라 내 27분 18초가 남았습니다. 정리에는 <span class="nb">「실제</span> 방송 내용과 차이가 있을 수 <span class="nb">있다」고</span> 적혀 있고, 실제로 짧은 맞장구와 말 더듬은 빠져 있습니다. 그래서 라디오의 kocer는 모델끼리 견주는 데만 쓰고, 값 자체는 실제 오류보다 높게 나옵니다.</p>
+<aside class="note" aria-labelledby="note-ni308o"><h3 id="note-ni308o">라디오 녹음은 측정에만 썼다</h3><p>방송과 정리 글은 CBS의 저작물입니다. 이 Mac mini 안에서 채점에만 쓰고, 소리와 글은 어디에도 올리지 않았습니다. 모델 학습에도 쓰지 않았습니다. 이 글에는 받아 적기 오류를 보여 주는 짧은 말 몇 개만 옮겼습니다.</p></aside>
+<h2 id="받아-적게-한-방법">받아 적게 한 방법</h2>
+<p>2편과 같은 도구와 모델 파일을 썼습니다. 다만 긴 녹음을 받는 방법이 모델마다 달라서, 넣는 방법을 셋으로 나눴습니다.</p>
+<ul>
+<li><strong>녹음을 그대로 넣었다.</strong> Whisper는 30초 창을 옮겨 가며 스스로 받아 적는다. <span class="nb">mlx-audio의</span> <span class="nb">Qwen3-ASR과</span> UNIVA 한국어판은 녹음이 20분보다 길면 20분 안팎에서 소리가 가장 작은 곳을 골라 나눈 뒤 조각마다 받아 적는다. <span class="nb">VibeVoice-ASR은</span> 60분 가까이까지 한 번에 받아 적고, 말한 사람의 번호와 시각을 함께 낸다.</li>
+<li><strong>말소리 구간만 잘라 넣었다.</strong> <span class="nb">transcribe.cpp의</span> <span class="nb">Qwen3-ASR과</span> SenseVoice는 짧은 녹음용이고, <span class="nb">Qwen3-ASR은</span> 정해진 길이보다 긴 녹음을 받지 않는다. 그래서 Silero <span class="nb">VAD(말소리</span> 구간을 찾는 작은 <span class="nb">모델)로</span> 말소리를 찾고, 28초 안쪽 조각으로 묶어 넣었다.</li>
+<li><strong><span class="nb">whisper.cpp는</span> 둘 다 했다.</strong> 녹음을 그대로 넣은 것과, <span class="nb">whisper.cpp에</span> 든 VAD를 켠 것이다.</li>
+</ul>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">whisper.cpp</span></span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">whisper-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> ggml-large-v3-turbo-q8_0.bin</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span><span style="color:var(--astro-code-token-string)"> -ojf</span><span style="color:var(--astro-code-token-string)"> -of</span><span style="color:var(--astro-code-token-string)"> 결과</span><span style="color:var(--astro-code-token-string)"> -f</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">whisper-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> ggml-large-v3-turbo-q8_0.bin</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span><span style="color:var(--astro-code-token-string)"> -ojf</span><span style="color:var(--astro-code-token-string)"> -of</span><span style="color:var(--astro-code-token-string)"> 결과</span><span style="color:var(--astro-code-token-string)"> -f</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span><span style="color:var(--astro-code-token-string)"> --vad</span><span style="color:var(--astro-code-token-string)"> -vm</span><span style="color:var(--astro-code-token-string)"> ggml-silero-v6.2.0.bin</span></span></code></pre></figure>
+<p><code><span class="nb">-ojf</span></code>는 글자 조각마다 시각을 붙인 JSON을 씁니다. 화자 채점에 이 시각을 썼습니다. turbo는 <span class="nb">whisper-cli의</span> 기본값인 빔 5로, <span class="nb">large-v3는</span> 2편, 3편과 같게 빔 <span class="nb">없이(</span><code><span class="nb">-bs</span> 1 <span class="nb">-bo</span> 1</code>) 돌렸습니다.</p>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">transcribe.cpp,</span> 말소리 구간 찾기와 조각 받아 적기</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">transcribe-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> silero-vad-v6.2-F32.gguf</span><span style="color:var(--astro-code-token-string)"> -o</span><span style="color:var(--astro-code-token-string)"> 구간.txt</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span>
+<span class="line"><span style="color:var(--astro-code-token-function)">transcribe-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> Qwen3-ASR-1.7B-Q8_0.gguf</span><span style="color:var(--astro-code-token-string)"> -l</span><span style="color:var(--astro-code-token-string)"> ko</span><span style="color:var(--astro-code-token-string)"> --batch</span><span style="color:var(--astro-code-token-string)"> 조각목록.txt</span><span style="color:var(--astro-code-token-string)"> --batch-jsonl</span></span></code></pre></figure>
+<p>첫 줄은 말소리 구간의 시작과 끝을 적습니다. 조각은 Python으로 만들었습니다. 28초보다 긴 구간은 28초 앞 10초 안에서 소리가 가장 작은 <span class="nb">0.1초를</span> 찾아 자르고, 이어지는 구간을 28초 안쪽으로 묶은 뒤, 이웃 조각과 겹치지 않는 만큼 앞뒤로 <span class="nb">0.2초까지</span> 더해 파일로 썼습니다.</p>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio,</span> Python</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">from</span><span style="color:var(--astro-code-foreground)"> mlx_audio</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">stt </span><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> load</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">model </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> load</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&quot;mlx-community/Qwen3-ASR-1.7B-8bit&quot;</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">result </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> model</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">generate</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-string-expression)">&quot;녹음.wav&quot;</span><span style="color:var(--astro-code-token-punctuation)">, language</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&quot;ko&quot;</span><span style="color:var(--astro-code-token-punctuation)">, max_tokens</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">16384</span><span style="color:var(--astro-code-token-punctuation)">)</span></span></code></pre></figure>
+<p><code><span class="nb">max_tokens</span></code>는 조각마다 쓸 수 있는 토큰 수입니다. 기본값 8192에서 올렸습니다. 녹음을 나누는 길이는 <code><span class="nb">chunk_duration</span></code>이고 기본값이 <span class="nb">1200초(20분)입니다.</span> 30초 조각은 여기에 <code><span class="nb">chunk_duration=30</span></code>을 더 줬고, 이때 조각은 <span class="nb">8~35초였습니다.</span> Whisper는 <code><span class="nb">language=&quot;ko&quot;</span></code>만 넘겼고, <span class="nb">VibeVoice-ASR에는</span> 2편처럼 언어를 넘기지 않고 <code><span class="nb">max_tokens=48000</span></code>을 줬습니다.</p>
+<p>화자 나누기는 라디오에만 돌렸습니다. Sortformer는 NVIDIA가 내놓은 화자 나누기 모델로, <span class="nb">transcribe.cpp가</span> GGUF로 돌립니다.</p>
+<figure class="code code--wrap"><figcaption class="code__bar"><span><span class="nb">transcribe.cpp,</span> Sortformer</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-function)">transcribe-cli</span><span style="color:var(--astro-code-token-string)"> -m</span><span style="color:var(--astro-code-token-string)"> diar_streaming_sortformer_4spk-v2.1-F16.gguf</span><span style="color:var(--astro-code-token-string)"> -o</span><span style="color:var(--astro-code-token-string)"> 화자.txt</span><span style="color:var(--astro-code-token-string)"> 녹음.wav</span></span></code></pre></figure>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">sherpa-onnx,</span> Python</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> sherpa_onnx </span><span style="color:var(--astro-code-token-keyword)">as</span><span style="color:var(--astro-code-foreground)"> so</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">cfg </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> so</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">OfflineSpeakerDiarizationConfig</span><span style="color:var(--astro-code-token-punctuation)">(</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">    segmentation</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">so.</span><span style="color:var(--astro-code-token-function)">OfflineSpeakerSegmentationModelConfig</span><span style="color:var(--astro-code-token-punctuation)">(</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">        pyannote</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">so.</span><span style="color:var(--astro-code-token-function)">OfflineSpeakerSegmentationPyannoteModelConfig</span><span style="color:var(--astro-code-token-punctuation)">(</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">            model</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&quot;sherpa-onnx-pyannote-segmentation-3-0/model.onnx&quot;</span><span style="color:var(--astro-code-token-punctuation)">)),</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">    embedding</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">so.</span><span style="color:var(--astro-code-token-function)">SpeakerEmbeddingExtractorConfig</span><span style="color:var(--astro-code-token-punctuation)">(</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">        model</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-string-expression)">&quot;3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx&quot;</span><span style="color:var(--astro-code-token-punctuation)">),</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">    clustering</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-punctuation)">so.</span><span style="color:var(--astro-code-token-function)">FastClusteringConfig</span><span style="color:var(--astro-code-token-punctuation)">(num_clusters</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">5</span><span style="color:var(--astro-code-token-punctuation)">),</span></span>
+<span class="line"><span style="color:var(--astro-code-token-punctuation)">    min_duration_on</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">0.3</span><span style="color:var(--astro-code-token-punctuation)">, min_duration_off</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">0.5</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">segments </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> so</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">OfflineSpeakerDiarization</span><span style="color:var(--astro-code-token-punctuation)">(cfg).</span><span style="color:var(--astro-code-token-function)">process</span><span style="color:var(--astro-code-token-punctuation)">(소리).</span><span style="color:var(--astro-code-token-function)">sort_by_start_time</span><span style="color:var(--astro-code-token-punctuation)">()</span></span></code></pre></figure>
+<p>pyannote 모델이 말소리 구간을 나누고, <span class="nb">3D-Speaker</span> 모델이 구간마다 목소리 특징을 뽑으면, 비슷한 목소리끼리 묶습니다. <code><span class="nb">num_clusters=5</span></code>는 화자가 다섯 명이라고 알려 준 것입니다. 모를 때는 <code><span class="nb">num_clusters=-1</span></code>, <code><span class="nb">threshold=0.5</span></code>로 두어 목소리가 얼마나 달라야 다른 사람으로 볼지만 정했습니다.</p>
+<h2 id="잰-방법">잰 방법</h2>
+<p>12월 4일 <span class="nb">13:47부터</span> <span class="nb">17:26까지</span> 받아쓰기와 화자 나누기를 하나씩 차례로 돌렸습니다. 앞의 결과를 보고 더 돌린 것까지 조합마다 한 번입니다.</p>
+<ul>
+<li><strong>시간:</strong> 프로그램을 띄워 끝날 때까지 걸린 시간을 녹음 1시간에 맞춰 바꿨다. 모델을 올리는 시간과 VAD 시간이 들어 있다.</li>
+<li><strong>메모리:</strong> macOS의 <code><span class="nb">/usr/bin/time</span> <span class="nb">-l</span></code>이 내는 프로세스 메모리 최대값이다. 2편은 GPU 메모리를 따로 쟀으므로 그대로 견줄 수 없다. VAD로 자른 조합은 <span class="nb">transcribe.cpp를</span> 하위 프로세스로 불러서 재지 못했다.</li>
+<li><strong>54분 녹음의 kocer:</strong> 받아 적은 글 전체를 300문장의 정답과 글자 단위로 맞춰 문장마다 나눈 뒤, 3편과 같게 kocer <span class="nb">0.5.3으로</span> 셌다. 문장마다 두 <span class="nb">정답(소리</span> 나는 대로 적은 것, 숫자로 적은 <span class="nb">것)</span> 가운데 낮은 쪽을 쓰고, 틀린 글자를 모두 더해 정답 글자 수로 나눴다.</li>
+<li><strong>지어낸 글자:</strong> 맞춘 결과에서 어느 문장에도 들지 않고 문장 사이에 끼어든 글자다. kocer에는 넣지 않고 따로 셌다.</li>
+<li><strong>빠진 문장:</strong> 그 문장 몫으로 한 글자도 나오지 않은 문장이다.</li>
+<li><strong>라디오의 kocer:</strong> 정리 글을 말한 차례 135개로 나눠 같은 방법으로 셌다.</li>
+<li><strong>화자:</strong> 한 사람만 말한 차례의 글자 가운데 Whisper <span class="nb">turbo(whisper.cpp)가</span> 정답과 똑같이 받아 적은 <span class="nb">9,236자에</span> Whisper가 낸 시각을 붙였다. 그 시각에 화자 나누기가 말한다고 한 사람을 그 글자의 화자로 보고, 정답 화자와 가장 많이 겹치는 번호를 하나씩 짝지은 뒤 맞은 글자의 비율을 셌다. <span class="nb">VibeVoice-ASR도</span> 받아 적은 글이 아니라 낸 시각만 써서 같은 방법으로 셌다.</li>
+<li><strong>언어와 디코딩:</strong> 위에 적은 것 말고는 기본값이다.</li>
+</ul>
+<p>이 Mac mini에는 웹 <span class="nb">UI(Open</span> <span class="nb">WebUI),</span> API <span class="nb">중계(LiteLLM),</span> 임베딩 서버가 늘 떠 있고, 측정하는 동안에도 그대로 두었습니다. Mac mini 전체의 스왑이 3GB 넘게 늘거나 메모리 압박이 위험 단계에 이르면 받아 적는 프로그램을 멈추게 하는 감시 스크립트를 함께 돌렸습니다.</p>
+<aside class="note" aria-labelledby="note-2jvvsz"><h3 id="note-2jvvsz">3편의 값과 견줄 때</h3><p>같은 300문장, 같은 정답, 같은 kocer입니다. 달라진 것은 문장을 하나씩 넣었는지, 이어 붙인 녹음을 한 번에 넣었는지입니다. 다만 긴 녹음은 받아 적은 글을 문장마다 다시 나눠야 해서, 문장 경계 근처의 글자가 옆 문장으로 넘어가면 두 문장 모두 틀린 것으로 셉니다. 같은 모델이라도 조금은 높게 나올 수 있습니다.</p></aside>
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<p>54분 녹음의 <span class="nb">kocer(%)입니다.</span> 낮을수록 정확합니다. 3편은 같은 모델과 도구로 300문장을 하나씩 받아 적은 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">54분</th>
+<th style="text-align:right">3편</th>
+<th style="text-align:right">지어낸 글자</th>
+<th style="text-align:right">빠진 문장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3, 30초</td>
+<td style="text-align:right"><span class="nb">3.23</span></td>
+<td style="text-align:right"><span class="nb">3.14</span></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Qwen3, VAD</td>
+<td style="text-align:right"><span class="nb">3.58</span></td>
+<td style="text-align:right"><span class="nb">3.19</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Qwen3, 20분</td>
+<td style="text-align:right"><span class="nb">3.62</span></td>
+<td style="text-align:right"><span class="nb">3.14</span></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>UNIVA, 30초</td>
+<td style="text-align:right"><span class="nb">5.01</span></td>
+<td style="text-align:right"><span class="nb">2.72</span></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>SenseVoice, 하나씩</td>
+<td style="text-align:right"><span class="nb">5.51</span></td>
+<td style="text-align:right"><span class="nb">4.56</span></td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>turbo</td>
+<td style="text-align:right"><span class="nb">6.07</span></td>
+<td style="text-align:right"><span class="nb">3.22</span></td>
+<td style="text-align:right">328</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>turbo, mlx</td>
+<td style="text-align:right"><span class="nb">6.16</span></td>
+<td style="text-align:right"><span class="nb">3.56</span></td>
+<td style="text-align:right">220</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>VibeVoice</td>
+<td style="text-align:right"><span class="nb">6.56</span></td>
+<td style="text-align:right"><span class="nb">95.52</span></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>turbo, VAD</td>
+<td style="text-align:right"><span class="nb">6.70</span></td>
+<td style="text-align:right"><span class="nb">3.22</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>SenseVoice, 묶음</td>
+<td style="text-align:right"><span class="nb">7.14</span></td>
+<td style="text-align:right"><span class="nb">4.56</span></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td><span class="nb">large-v3</span></td>
+<td style="text-align:right">153</td>
+<td style="text-align:right"><span class="nb">3.12</span></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>UNIVA, 20분</td>
+<td style="text-align:right">410</td>
+<td style="text-align:right"><span class="nb">2.72</span></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Qwen3은</strong> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B다.</span> VAD는 <span class="nb">transcribe.cpp에</span> 28초 조각으로 넣은 것이다. 20분과 30초는 <span class="nb">mlx-audio에</span> 녹음을 그대로 넣고, 기본값인 20분 안팎과 30초 <span class="nb">안팎(</span><code><span class="nb">chunk_duration=30</span></code><span class="nb">)으로</span> 나누게 한 것이다.</li>
+<li><strong>UNIVA는</strong> UNIVA 한국어판을 Qwen3과 같은 두 길이로 넣은 것이다.</li>
+<li><strong>turbo는</strong> Whisper <span class="nb">large-v3</span> turbo를 빔 5로 <span class="nb">whisper.cpp에</span> 넣은 것이다. VAD는 <span class="nb">whisper.cpp의</span> VAD를 켠 것, mlx는 <span class="nb">mlx-audio다.</span></li>
+<li><strong>SenseVoice는</strong> <span class="nb">transcribe.cpp에</span> VAD 조각을 28초 안쪽으로 묶어 넣은 것과, 묶지 않고 하나씩 넣은 것이다.</li>
+<li><strong><span class="nb">large-v3는</span></strong> <span class="nb">whisper.cpp에</span> 빔 없이 넣은 것이다. <strong>VibeVoice는</strong> <span class="nb">VibeVoice-ASR</span> 4비트를 <span class="nb">mlx-audio에</span> 녹음 그대로 넣은 것이다.</li>
+<li><strong>3편 칸은</strong> VAD로 넣은 줄도 VAD 없이 한 문장씩 넣은 3편 값을 적었다.</li>
+<li><strong>지어낸 글자와 빠진 문장은</strong> 글자 맞춤으로 셌다. 되풀이에 빠진 두 줄은 맞춤이 뜻을 잃어 <span class="nb">「—」로</span> 두었다. turbo, VAD의 빠진 문장은 맞춤이 센 5개에, 받아 적은 글에 없는 1개를 더했다.</li>
+</ul>
+<p>결과는 이렇습니다.</p>
+<ul>
+<li><strong><span class="nb">Qwen3-ASR은</span> 긴 녹음에서도 3편과 거의 같았다.</strong> 30초 조각은 <span class="nb">3.23%로</span> 3편과 <span class="nb">0.09포인트</span> 차이였다. 세 가지 모두 빠진 문장이 없었고, 지어낸 글자는 <span class="nb">1~8자였다.</span></li>
+<li><strong>Whisper turbo는 3편의 두 배 가까이 틀렸다.</strong> 녹음을 그대로 넣으면 빈 구간에 글을 지어냈고, VAD를 켜면 지어낸 글자는 1자로 줄었지만 빠진 문장이 6개로 늘었다.</li>
+<li><strong>3편에서 가장 나빴던 <span class="nb">VibeVoice-ASR이</span> <span class="nb">6.56%였다.</span></strong> 3편의 <span class="nb">95.52%는</span> 한 문장에서 같은 글자를 8천 자 넘게 이어 쓴 탓이 컸고, 그 문장을 빼도 <span class="nb">19.21%였다.</span> 긴 녹음에서는 30초 빈 구간 9곳을 모두 <span class="nb">「[Silence]」로</span> 적었다.</li>
+<li><strong>3편에서 가장 정확했던 UNIVA 한국어판은 20분 조각에서 되풀이에 빠졌다.</strong> 값이 <span class="nb">100%를</span> 넘는 것은 정답보다 훨씬 많은 글을 써서다. 30초 조각에서는 되풀이하지 않았지만 문장 14개를 빠뜨렸다.</li>
+<li><strong>Whisper <span class="nb">large-v3도</span> 되풀이에 빠졌다.</strong> 앞에 쓴 글을 다음 창에 넘기지 않게 <span class="nb">하자(</span><code><span class="nb">-mc</span> 0</code>) <span class="nb">5.34%가</span> 됐다. 둘 다 아래에 따로 적었다.</li>
+</ul>
+<h2 id="말이-없는-30초에-whisper가-쓴-것">말이 없는 30초에 Whisper가 쓴 것</h2>
+<p>30초 빈 구간 9곳 가운데 Whisper turbo는 <span class="nb">whisper.cpp에서</span> <span class="nb">4곳(잡음</span> 3곳, 무음 <span class="nb">1곳),</span> <span class="nb">mlx-audio에서</span> <span class="nb">8곳(잡음</span> 4곳, 무음 <span class="nb">4곳)에</span> 글을 썼습니다. 받아 적은 글을 시각과 함께 읽어 센 것입니다. 표의 지어낸 글자는 글자 맞춤으로 센 값이라, <span class="nb">mlx-audio가</span> 무음 구간에 쓴 글 가운데 세 곳은 옆 문장의 틀린 글자로 들어갔습니다.</p>
+<p>다른 모델은 빈 구간에 거의 쓰지 않았습니다. 30초 조각으로 넣은 <span class="nb">Qwen3-ASR이</span> 말소리 없는 조각 세 개에 <span class="nb">「그렇게</span> <span class="nb">하면.」을,</span> UNIVA 한국어판이 네 개에 <span class="nb">「그래.」를</span> 적은 정도입니다.</p>
+<ul>
+<li><strong>앞 문장을 되풀이했다.</strong> <span class="nb">whisper.cpp는</span> 무음 구간 하나에서 바로 앞 문장 <span class="nb">「고통을</span> 극복하는데 필요한 약들이 경기에서는 인지된 <span class="nb">약물이기에…」를</span> 거듭 적었고, 잡음 구간 하나에서는 앞 문장을 줄인 <span class="nb">「그리고</span> 이소방이 없는 <span class="nb">것이다」를</span> 다섯 번 적었다. 다른 잡음 구간에는 11초 전에 나온 <span class="nb">「비상</span> 선언을 <span class="nb">선포합니다」를</span> 다시 적었다. <span class="nb">mlx-audio도</span> 무음 구간 두 곳에서 바로 앞 문장을 다시 적었다.</li>
+<li><strong>없는 문장을 지어냈다.</strong> <span class="nb">whisper.cpp는</span> 잡음 구간에 어느 정답 문장에도 없는 <span class="nb">「이따가</span> 다와 <span class="nb">있다」를</span> 적었다.</li>
+<li><strong><span class="nb">mlx-audio는</span> 여러 언어를 섞었다.</strong> 잡음 구간에 <span class="nb">「…</span> aspirations 다각화심 sales transformation <span class="nb">…」처럼</span> 한국어, 영어, 깨진 글자를 섞어 적었고, 무음 구간에도 <span class="nb">「pelate」,</span> <span class="nb">「Sept.」,</span> <span class="nb">「theirs</span> <span class="nb">pyramid」를</span> 적었다.</li>
+<li><strong>문장 사이 1초에도 썼다.</strong> <span class="nb">whisper.cpp가</span> 118자, <span class="nb">mlx-audio가</span> 29자다. <span class="nb">「뇌</span> 병리와 행동 사이의 상관관계가 과학자들의 연구를 <span class="nb">돕습니다」처럼</span> 바로 앞 문장을 한 번 더 적은 곳도 있었다.</li>
+</ul>
+<h3 id="앞에-쓴-글을-넘기지-않으면">앞에 쓴 글을 넘기지 않으면</h3>
+<p><span class="nb">whisper.cpp는</span> 앞 창에서 적은 글을 다음 창에 <span class="nb">실마리(프롬프트)로</span> 넘깁니다. 앞 문장을 되풀이한 것이 이 때문인지 보려고, <code><span class="nb">-mc</span> 0</code>으로 넘기지 않게 하고 다시 돌렸습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>whisper.cpp</th>
+<th style="text-align:right">54분</th>
+<th style="text-align:right">지어낸 글자</th>
+<th style="text-align:right">빠진 문장</th>
+<th style="text-align:right">라디오</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>turbo</td>
+<td style="text-align:right"><span class="nb">6.07</span></td>
+<td style="text-align:right">328</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"><span class="nb">8.08</span></td>
+</tr>
+<tr>
+<td>turbo, <span class="nb">-mc</span> 0</td>
+<td style="text-align:right"><span class="nb">6.06</span></td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><span class="nb">9.02</span></td>
+</tr>
+<tr>
+<td><span class="nb">large-v3</span></td>
+<td style="text-align:right">153</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><span class="nb">10.52</span></td>
+</tr>
+<tr>
+<td><span class="nb">large-v3,</span> <span class="nb">-mc</span> 0</td>
+<td style="text-align:right"><span class="nb">5.34</span></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><span class="nb">8.84</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>30초 빈 구간에 앞 문장을 거듭 적는 일이 사라졌다.</strong> turbo가 지어낸 글자는 328자에서 47자로 줄었고, 아래에 적은 <span class="nb">large-v3의</span> 되풀이도 사라졌다.</li>
+<li><strong>대신 빈 구간에 짧은 인사말을 적었다.</strong> turbo는 잡음 구간 3곳과 무음 1곳에 <span class="nb">「다음</span> 영상에서 <span class="nb">만나요」,</span> <span class="nb">「한글자막</span> <span class="nb">by」와</span> 사람 이름, <span class="nb">「안녕하세요」,</span> <span class="nb">「감사합니다」를</span> 적었다. <span class="nb">large-v3는</span> 세 곳에 <span class="nb">「감사합니다」를,</span> 한 곳에 <span class="nb">「자막</span> 제공 및 자막 제공 및 광고를 포함하고 <span class="nb">있습니다」를</span> 적었다. Whisper가 말이 없는 곳에 자주 쓴다고 알려진 말들이다.</li>
+<li><strong>turbo는 빠진 문장이 늘었다.</strong> 2개에서 4개가 됐다. <span class="nb">large-v3는</span> 6문장이 빠졌고, 넷은 이어진 짧은 문장이었다. <code><span class="nb">-mc</span> 0</code> 없이는 11분 14초 뒤의 240문장을 아예 적지 않았으니 견줄 값이 없다.</li>
+<li><strong>라디오에서는 엇갈렸다.</strong> turbo는 <span class="nb">0.9포인트</span> 더 틀렸고, <span class="nb">large-v3는</span> <span class="nb">1.7포인트</span> 덜 틀렸다.</li>
+<li><strong>빨라졌다.</strong> 54분 녹음에서 녹음 1시간에 turbo는 <span class="nb">4.1분에서</span> <span class="nb">3.0분,</span> <span class="nb">large-v3는</span> <span class="nb">8.5분에서</span> <span class="nb">5.9분이</span> 됐다.</li>
+</ul>
+<h2 id="여러-문장을-한-번에-넣자-빠진-문장">여러 문장을 한 번에 넣자 빠진 문장</h2>
+<p>VAD를 켠 <span class="nb">whisper.cpp는</span> 문장 6개를, VAD 조각을 묶어 넣은 SenseVoice는 5개를 통째로 빠뜨렸습니다. 여러 문장이 한 창이나 한 조각에 들어갔을 때 그 가운데 일부를 건너뛴 것입니다. SenseVoice는 같은 VAD 구간을 하나씩 넣자 한 문장도 빠뜨리지 않았으니, VAD가 그 문장을 놓친 것은 아닙니다.</p>
+<ul>
+<li><strong><span class="nb">whisper.cpp는</span> VAD가 이어 붙인 말소리에서 문장을 건너뛰었다.</strong> <span class="nb">2.1초짜리</span> <span class="nb">「아마도.」와</span> 그 뒤 두 문장을 건너뛰고, 넷째 문장만 20초짜리 한 줄로 적었다. 빠진 여섯 문장은 <span class="nb">2.1~16.1초로</span> 길이가 고르게 퍼져 있었다.</li>
+<li><strong>SenseVoice는 28초 조각 안의 짧은 문장을 건너뛰었다.</strong> <span class="nb">「기억해.」,</span> <span class="nb">「말</span> <span class="nb">조심해.」,</span> <span class="nb">「난</span> 안 낄 <span class="nb">거야.」처럼</span> <span class="nb">1.7~5.3초짜리</span> CV 문장 5개다.</li>
+<li><strong>SenseVoice는 묶지 않으니 빠진 문장이 없었다.</strong> VAD 구간을 하나씩 넣자 조각이 112개에서 487개로 늘었지만, 녹음 1시간에 <span class="nb">0.44분이던</span> 시간은 <span class="nb">0.42분으로</span> 그대로였다. kocer는 <span class="nb">7.14%에서</span> <span class="nb">5.51%로</span> 내려갔다. 3편의 <span class="nb">4.56%보다는</span> 아직 높은데, VAD가 한 문장을 여러 조각으로 나눈 곳이 있어서로 보인다.</li>
+<li><strong>UNIVA 한국어판도 30초 조각 안의 문장을 건너뛰었다.</strong> 14문장이 빠졌고, 13개가 짧은 CV 문장이었다. 이어진 서너 문장을 한꺼번에 건너뛴 곳도 두 군데 있었다. 같은 30초 조각을 받은 원래 <span class="nb">Qwen3-ASR은</span> 한 문장도 빠뜨리지 않았다.</li>
+</ul>
+<p><span class="nb">VibeVoice-ASR이</span> 빠뜨린 3문장은 까닭이 달랐습니다. <span class="nb">9.3초,</span> <span class="nb">14.9초짜리</span> 두 문장을 묶어 <span class="nb">「[Speech]」로,</span> <span class="nb">13.8초짜리</span> 한 문장을 다시 <span class="nb">「[Speech]」로만</span> 적었습니다. 말소리가 있다는 것은 알았지만 받아 적지 않았습니다.</p>
+<h2 id="20분-조각에서-되풀이에-빠진-모델">20분 조각에서 되풀이에 빠진 모델</h2>
+<ul>
+<li><strong>UNIVA 한국어판은 20분 조각 세 개 모두에서 같은 문장을 되풀이했다.</strong> 첫 조각은 93자, 둘째는 <span class="nb">1,141자,</span> 셋째는 530자를 적은 뒤부터였다. 첫 두 조각은 이어진 두 문장을 180번, 420번 넘게, 셋째 조각은 <span class="nb">「뇌</span> 병리와 행동 사이의 상관관계가 과학자들의 연구를 <span class="nb">돕습니다」</span> 한 문장을 630번 넘게 적었다. 조각마다 토큰 한도 <span class="nb">16,384개를</span> 다 쓸 때까지 이어졌고, 54분을 받아 적는 데 51분이 걸렸다.</li>
+<li><strong>라디오에서도 같았다.</strong> 첫 20분 조각에서 <span class="nb">「예예」를</span> <span class="nb">7,600번</span> 넘게 적었다. 나머지 7분 조각은 제대로 적었다.</li>
+<li><strong>30초 안팎으로 나누게 하자 되풀이가 사라졌다.</strong> 54분 녹음은 <span class="nb">5.01%,</span> 라디오는 <span class="nb">10.94%였고,</span> 메모리는 <span class="nb">19.4GB에서</span> <span class="nb">6.6GB로</span> 줄었다. 다만 위에 적은 대로 문장 14개를 건너뛰어 3편의 <span class="nb">2.72%보다</span> <span class="nb">2.3포인트</span> 높았다.</li>
+<li><strong>Whisper <span class="nb">large-v3(whisper.cpp,</span> 빔 <span class="nb">없이)는</span> 자막 번호를 적기 시작했다.</strong> 10분 29초부터 문장 앞에 <span class="nb">「12</span> <span class="nb">00:01:00,000</span> – <span class="nb">1193:04:00,000」처럼</span> 자막 파일의 번호와 시각을 붙였다. 두 번째 30초 빈 구간이 시작되는 11분 14초부터는 문장 없이 번호만 적었고, 14분 29초부터 녹음 끝까지 40분 동안은 같은 줄 <span class="nb">「100</span> <span class="nb">00:02:50,000</span> – <span class="nb">0093:04:00,000」만</span> 630번 적었다. 같은 모델이 라디오에서는 <span class="nb">10.52%로</span> 멀쩡했다. 앞에 쓴 글을 넘기지 않게 <span class="nb">하자(</span><code><span class="nb">-mc</span> 0</code>) 자막 번호가 사라지고 <span class="nb">5.34%가</span> 됐다.</li>
+</ul>
+<h2 id="라디오-대담">라디오 대담</h2>
+<p>정리 글과 견준 <span class="nb">kocer(%)입니다.</span> 정리 글이 편집돼 있어 값은 실제 오류보다 높습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">kocer</th>
+<th style="text-align:right">1시간에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>turbo</td>
+<td style="text-align:right"><span class="nb">8.08</span></td>
+<td style="text-align:right"><span class="nb">4.3분</span></td>
+</tr>
+<tr>
+<td>turbo, mlx</td>
+<td style="text-align:right"><span class="nb">8.52</span></td>
+<td style="text-align:right"><span class="nb">3.2분</span></td>
+</tr>
+<tr>
+<td>Qwen3, 20분</td>
+<td style="text-align:right"><span class="nb">8.66</span></td>
+<td style="text-align:right"><span class="nb">14.0분</span></td>
+</tr>
+<tr>
+<td>turbo, VAD</td>
+<td style="text-align:right"><span class="nb">8.69</span></td>
+<td style="text-align:right"><span class="nb">4.3분</span></td>
+</tr>
+<tr>
+<td>Qwen3, 30초</td>
+<td style="text-align:right"><span class="nb">10.08</span></td>
+<td style="text-align:right"><span class="nb">7.6분</span></td>
+</tr>
+<tr>
+<td>VibeVoice</td>
+<td style="text-align:right"><span class="nb">10.13</span></td>
+<td style="text-align:right"><span class="nb">31.8분</span></td>
+</tr>
+<tr>
+<td><span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">10.52</span></td>
+<td style="text-align:right"><span class="nb">8.8분</span></td>
+</tr>
+<tr>
+<td>UNIVA, 30초</td>
+<td style="text-align:right"><span class="nb">10.94</span></td>
+<td style="text-align:right"><span class="nb">12.1분</span></td>
+</tr>
+<tr>
+<td>Qwen3, VAD</td>
+<td style="text-align:right"><span class="nb">11.38</span></td>
+<td style="text-align:right"><span class="nb">7.8분</span></td>
+</tr>
+<tr>
+<td>SenseVoice, 하나씩</td>
+<td style="text-align:right"><span class="nb">16.78</span></td>
+<td style="text-align:right"><span class="nb">0.6분</span></td>
+</tr>
+<tr>
+<td>SenseVoice, 묶음</td>
+<td style="text-align:right"><span class="nb">17.24</span></td>
+<td style="text-align:right"><span class="nb">0.6분</span></td>
+</tr>
+<tr>
+<td>UNIVA, 20분</td>
+<td style="text-align:right">157</td>
+<td style="text-align:right"><span class="nb">42.5분</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>같은 <span class="nb">Qwen3-ASR도</span> 넣는 방법에 따라 <span class="nb">2.7포인트</span> 차이가 났다.</strong> 아래에 따로 적었다.</li>
+<li><strong>Whisper turbo가 가장 덜 틀렸다.</strong> <span class="nb">whisper.cpp와</span> <span class="nb">mlx-audio</span> 모두 <span class="nb">8%대였다.</span></li>
+<li><strong><span class="nb">VibeVoice-ASR은</span> Whisper turbo보다 2포인트 더 틀렸다.</strong> 다만 받아쓰기와 화자 나누기를 한 번에 했다.</li>
+<li><strong>SenseVoice는 묶지 않아도 <span class="nb">17%에</span> 가까웠다.</strong> 다른 모델들의 가운데 값보다 글자를 <span class="nb">7~9%</span> 적게 냈다.</li>
+</ul>
+<h2 id="조각을-얼마나-길게-넣을까">조각을 얼마나 길게 넣을까</h2>
+<p><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B를</span> 조각 길이만 바꿔 넣은 값입니다. 20분과 30초는 같은 <span class="nb">mlx-audio</span> 8비트 판이고, VAD 28초는 <span class="nb">transcribe.cpp입니다.</span> 1시간에는 54분 녹음의 값입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>조각</th>
+<th style="text-align:right">54분</th>
+<th style="text-align:right">라디오</th>
+<th style="text-align:right">1시간에</th>
+<th style="text-align:right">메모리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20분</td>
+<td style="text-align:right"><span class="nb">3.62</span></td>
+<td style="text-align:right"><span class="nb">8.66</span></td>
+<td style="text-align:right"><span class="nb">8.9분</span></td>
+<td style="text-align:right"><span class="nb">17.8GB</span></td>
+</tr>
+<tr>
+<td>30초</td>
+<td style="text-align:right"><span class="nb">3.23</span></td>
+<td style="text-align:right"><span class="nb">10.08</span></td>
+<td style="text-align:right"><span class="nb">4.9분</span></td>
+<td style="text-align:right"><span class="nb">4.9GB</span></td>
+</tr>
+<tr>
+<td>VAD 28초</td>
+<td style="text-align:right"><span class="nb">3.58</span></td>
+<td style="text-align:right"><span class="nb">11.38</span></td>
+<td style="text-align:right"><span class="nb">4.8분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>라디오에서는 20분 조각이 가장 덜 틀렸다.</strong> 같은 <span class="nb">mlx-audio</span> 판의 30초 조각보다 <span class="nb">1.4포인트</span> 낮았다. <span class="nb">transcribe.cpp의</span> VAD 28초 조각과는 <span class="nb">2.7포인트</span> 차이였지만, 이쪽은 도구와 자르는 방법도 다르다. 차이가 큰 차례를 보면, 20분 조각은 대담에서 여러 번 나온 이름과 줄임말을 대체로 맞게 적었고 짧은 조각은 자주 틀렸다. <span class="nb">「비대위」를</span> <span class="nb">「비데일」로,</span> <span class="nb">「제3의</span> <span class="nb">인물」을</span> <span class="nb">「재산의</span> <span class="nb">인물」로</span> 적은 것도 짧은 조각이다. 앞에서 들은 말이 도움이 된 것으로 보인다.</li>
+<li><strong>54분 녹음에서는 셋이 비슷했다.</strong> 30초 조각이 <span class="nb">0.4포인트</span> 낮았지만, 3편에서 본 <span class="nb">흔들림(0.7~1.1포인트)보다</span> 작은 차이다. 서로 다른 사람의 문장을 이은 녹음이라, 앞을 길게 들어도 도움이 될 문맥이 없다.</li>
+<li><strong>긴 조각은 메모리와 시간을 더 썼다.</strong> 20분 조각은 30초 조각보다 메모리를 <span class="nb">3.6배,</span> 시간을 <span class="nb">1.8배</span> 썼다.</li>
+</ul>
+<h2 id="누가-말했는지-나누기">누가 말했는지 나누기</h2>
+<p>라디오 27분에서 화자를 맞게 붙인 글자의 비율입니다. 화자는 진행자 1명과 출연자 4명입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th style="text-align:right">맞은 글자</th>
+<th style="text-align:right">찾은 화자</th>
+<th style="text-align:right">1시간에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VibeVoice</td>
+<td style="text-align:right"><span class="nb">97.9%</span></td>
+<td style="text-align:right">6명</td>
+<td style="text-align:right"><span class="nb">31.8분</span></td>
+</tr>
+<tr>
+<td>sherpa, 5명</td>
+<td style="text-align:right"><span class="nb">83.1%</span></td>
+<td style="text-align:right">5명</td>
+<td style="text-align:right"><span class="nb">9.3분</span></td>
+</tr>
+<tr>
+<td>Sortformer</td>
+<td style="text-align:right"><span class="nb">69.9%</span></td>
+<td style="text-align:right">4명</td>
+<td style="text-align:right"><span class="nb">0.5분</span></td>
+</tr>
+<tr>
+<td>sherpa, 자동</td>
+<td style="text-align:right"><span class="nb">66.3%</span></td>
+<td style="text-align:right">43명</td>
+<td style="text-align:right"><span class="nb">9.3분</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><span class="nb">VibeVoice-ASR은</span> 다섯 사람을 모두 가려냈다.</strong> 출연자 넷은 <span class="nb">98~99%,</span> 진행자는 <span class="nb">91.6%가</span> 맞았다. 여섯째 화자는 맨 앞 1초의 <span class="nb">「네.」</span> 하나뿐이었다.</li>
+<li><strong>Sortformer는 4명까지만 나눈다.</strong> 다섯째 사람을 둘 자리가 없어, 한 출연자의 말이 두 번호에 나뉘어 다른 두 출연자와 섞였다. 27분을 13초에 나눴지만, 진행자의 첫 15초는 말소리로 보지 않았다.</li>
+<li><strong><span class="nb">sherpa-onnx는</span> 화자 수를 알려 줘야 했다.</strong> 알려 주지 않으면 43명으로 잘게 나눴고, 그 가운데 글자의 <span class="nb">1%를</span> 넘게 차지한 화자만 14명이었다. 5명으로 알려 주자 <span class="nb">83.1%였지만,</span> 이때도 Sortformer의 한 번호에 함께 들어간 두 출연자를 한 사람으로 묶고, 남은 한 자리는 거의 쓰지 않았다.</li>
+<li><strong>빠르기는 반대였다.</strong> 가장 정확한 <span class="nb">VibeVoice-ASR이</span> 녹음 1시간에 <span class="nb">31.8분으로</span> 가장 느렸고, Sortformer는 <span class="nb">0.5분이었다.</span> <span class="nb">VibeVoice-ASR은</span> 그 시간에 받아쓰기까지 했다.</li>
+</ul>
+<h2 id="빠르기와-메모리">빠르기와 메모리</h2>
+<p>녹음 1시간을 받아 적는 데 걸린 시간과 프로세스 메모리 최대값입니다. 2편은 짧은 문장 300개를 받아 적은 값이고, VAD로 넣은 줄도 VAD 없이 넣은 2편 값을 적었습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">54분</th>
+<th style="text-align:right">라디오</th>
+<th style="text-align:right">2편</th>
+<th style="text-align:right">메모리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SenseVoice, VAD</td>
+<td style="text-align:right"><span class="nb">0.4분</span></td>
+<td style="text-align:right"><span class="nb">0.6분</span></td>
+<td style="text-align:right"><span class="nb">0.5분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>turbo, VAD</td>
+<td style="text-align:right"><span class="nb">2.9분</span></td>
+<td style="text-align:right"><span class="nb">4.3분</span></td>
+<td style="text-align:right"><span class="nb">7.2분</span></td>
+<td style="text-align:right"><span class="nb">1.8GB</span></td>
+</tr>
+<tr>
+<td>turbo, mlx</td>
+<td style="text-align:right"><span class="nb">3.7분</span></td>
+<td style="text-align:right"><span class="nb">3.2분</span></td>
+<td style="text-align:right"><span class="nb">6.3분</span></td>
+<td style="text-align:right"><span class="nb">6.6GB</span></td>
+</tr>
+<tr>
+<td>turbo</td>
+<td style="text-align:right"><span class="nb">4.1분</span></td>
+<td style="text-align:right"><span class="nb">4.3분</span></td>
+<td style="text-align:right"><span class="nb">7.2분</span></td>
+<td style="text-align:right"><span class="nb">1.8GB</span></td>
+</tr>
+<tr>
+<td>Qwen3, VAD</td>
+<td style="text-align:right"><span class="nb">4.8분</span></td>
+<td style="text-align:right"><span class="nb">7.8분</span></td>
+<td style="text-align:right"><span class="nb">5.9분</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>Qwen3, 30초</td>
+<td style="text-align:right"><span class="nb">4.9분</span></td>
+<td style="text-align:right"><span class="nb">7.6분</span></td>
+<td style="text-align:right"><span class="nb">6.1분</span></td>
+<td style="text-align:right"><span class="nb">4.9GB</span></td>
+</tr>
+<tr>
+<td>UNIVA, 30초</td>
+<td style="text-align:right"><span class="nb">7.7분</span></td>
+<td style="text-align:right"><span class="nb">12.1분</span></td>
+<td style="text-align:right"><span class="nb">9.9분</span></td>
+<td style="text-align:right"><span class="nb">6.6GB</span></td>
+</tr>
+<tr>
+<td><span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">8.5분</span></td>
+<td style="text-align:right"><span class="nb">8.8분</span></td>
+<td style="text-align:right"><span class="nb">11.0분</span></td>
+<td style="text-align:right"><span class="nb">2.8GB</span></td>
+</tr>
+<tr>
+<td>Qwen3, 20분</td>
+<td style="text-align:right"><span class="nb">8.9분</span></td>
+<td style="text-align:right"><span class="nb">14.0분</span></td>
+<td style="text-align:right"><span class="nb">6.1분</span></td>
+<td style="text-align:right"><span class="nb">17.8GB</span></td>
+</tr>
+<tr>
+<td>VibeVoice</td>
+<td style="text-align:right"><span class="nb">31.4분</span></td>
+<td style="text-align:right"><span class="nb">31.8분</span></td>
+<td style="text-align:right"><span class="nb">34.5분</span></td>
+<td style="text-align:right"><span class="nb">12.9GB</span></td>
+</tr>
+<tr>
+<td>UNIVA, 20분</td>
+<td style="text-align:right"><span class="nb">56.4분</span></td>
+<td style="text-align:right"><span class="nb">42.5분</span></td>
+<td style="text-align:right"><span class="nb">9.9분</span></td>
+<td style="text-align:right"><span class="nb">19.4GB</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Whisper는 긴 녹음이 더 빨랐다.</strong> <span class="nb">whisper.cpp의</span> turbo는 54분 녹음에서 1시간에 <span class="nb">4.1분으로,</span> <span class="nb">2편(7.2분)보다</span> <span class="nb">43%</span> 짧았다. Whisper는 3초짜리 문장도 30초 창 하나를 다 채워 읽기 때문으로 보인다. VAD를 켜면 빈 구간을 건너뛰어 <span class="nb">2.9분이었다.</span></li>
+<li><strong><span class="nb">mlx-audio의</span> <span class="nb">Qwen3-ASR은</span> 20분 조각에서 메모리를 <span class="nb">17.8GB까지</span> 썼다.</strong> UNIVA 한국어판은 <span class="nb">19.4GB였다.</span> 웹 UI와 임베딩 서버가 함께 떠 있는 24GB Mac mini에서는 빠듯하다. 30초 조각으로 나누면 <span class="nb">4.9GB,</span> <span class="nb">6.6GB였다.</span> MLX가 센 최대 메모리로는 <span class="nb">Qwen3-ASR이</span> 20분 조각에서 <span class="nb">14.1GB,</span> 30초 조각에서 <span class="nb">3.9GB였다.</span> 30초 조각은 2편에서 잰 GPU 메모리 <span class="nb">3.8GB와</span> 비슷하다.</li>
+<li><strong>라디오가 54분 녹음보다 느린 모델이 많았다.</strong> 라디오는 빈 구간 없이 말이 빽빽해서, 같은 길이에 받아 적을 글자가 더 많다.</li>
+</ul>
+<h2 id="올리면서-막힌-것-vibevoice-asr의-메모리">올리면서 막힌 것: <span class="nb">VibeVoice-ASR의</span> 메모리</h2>
+<p>처음에는 <span class="nb">VibeVoice-ASR이</span> 두 녹음 모두 12초 만에 멈췄습니다. 감시 스크립트가 멈춘 것입니다. 27분 녹음은 그사이 스왑이 <span class="nb">1.4GB에서</span> <span class="nb">5.4GB로</span> 늘었고, 54분 녹음은 메모리 압박이 위험 단계에 이르렀습니다.</p>
+<p><span class="nb">mlx-audio</span> <span class="nb">0.6.9의</span> <span class="nb">VibeVoice-ASR은</span> 녹음을 24kHz로 바꾼 뒤 소리 부호화기 두 개에 녹음 전체를 한 번에 넣습니다. 그래서 부호화하는 동안 쓰는 메모리가 녹음 길이에 따라 늘어나는 것으로 보입니다. 150초를 통째로 넣어 보니 MLX가 센 최대 메모리가 모델을 포함해 <span class="nb">8.77GB였습니다.</span> 아래처럼 30초씩 나눠 넣은 <span class="nb">값(7.47GB)과</span> 함께 어림하면 27분은 27GB쯤으로, 24GB를 넘습니다.</p>
+<p>두 부호화기는 앞쪽만 보는 <span class="nb">합성곱(causal</span> <span class="nb">convolution)과,</span> 시점마다 따로 계산하는 층으로만 되어 있습니다. 그래서 녹음을 1분씩 끊어 부호화하되 앞에 12초를 겹쳐 넣고, 겹친 부분의 결과를 버리면 통째로 넣은 것과 같은 값이 나와야 합니다. 1분과 12초는 부호화기가 한 칸을 내는 <span class="nb">길이(3,200샘플)의</span> 배수입니다.</p>
+<figure class="code"><figcaption class="code__bar"><span><span class="nb">mlx-audio,</span> <span class="nb">VibeVoice-ASR을</span> 1분씩 부호화</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">import</span><span style="color:var(--astro-code-foreground)"> mlx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">core </span><span style="color:var(--astro-code-token-keyword)">as</span><span style="color:var(--astro-code-foreground)"> mx</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">def</span><span style="color:var(--astro-code-token-function)"> patch</span><span style="color:var(--astro-code-foreground)">(</span><span style="color:var(--astro-code-token-parameter)">model</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-parameter)"> seg_s</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">60</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-parameter)"> ctx_s</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">12</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-parameter)"> hop</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">3200</span><span style="color:var(--astro-code-foreground)">):</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">    sr </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> model</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">sample_rate</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">    seg</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-foreground)"> ctx </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> seg_s </span><span style="color:var(--astro-code-token-keyword)">*</span><span style="color:var(--astro-code-foreground)"> sr</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-foreground)"> ctx_s </span><span style="color:var(--astro-code-token-keyword)">*</span><span style="color:var(--astro-code-foreground)"> sr</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">    orig </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> model</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">encode_speech</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">    def</span><span style="color:var(--astro-code-token-function)"> enc</span><span style="color:var(--astro-code-foreground)">(</span><span style="color:var(--astro-code-token-parameter)">speech</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-parameter)"> verbose</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">False</span><span style="color:var(--astro-code-foreground)">):</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">        if</span><span style="color:var(--astro-code-foreground)"> speech</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">ndim </span><span style="color:var(--astro-code-token-keyword)">==</span><span style="color:var(--astro-code-token-constant)"> 1</span><span style="color:var(--astro-code-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            speech </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> speech</span><span style="color:var(--astro-code-token-punctuation)">[</span><span style="color:var(--astro-code-token-constant)">None</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-punctuation)"> :]</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">        if</span><span style="color:var(--astro-code-foreground)"> speech</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">ndim </span><span style="color:var(--astro-code-token-keyword)">==</span><span style="color:var(--astro-code-token-constant)"> 2</span><span style="color:var(--astro-code-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            speech </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> speech</span><span style="color:var(--astro-code-token-punctuation)">[:,</span><span style="color:var(--astro-code-token-constant)"> None</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-token-punctuation)"> :]</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">        T </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> speech</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">shape</span><span style="color:var(--astro-code-token-punctuation)">[</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-token-constant)">1</span><span style="color:var(--astro-code-token-punctuation)">]</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">        if</span><span style="color:var(--astro-code-foreground)"> T </span><span style="color:var(--astro-code-token-keyword)">&lt;=</span><span style="color:var(--astro-code-foreground)"> seg </span><span style="color:var(--astro-code-token-keyword)">+</span><span style="color:var(--astro-code-foreground)"> ctx</span><span style="color:var(--astro-code-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">            return</span><span style="color:var(--astro-code-token-function)"> orig</span><span style="color:var(--astro-code-token-punctuation)">(speech, verbose)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">        outs </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> []</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">        for</span><span style="color:var(--astro-code-foreground)"> s </span><span style="color:var(--astro-code-token-keyword)">in</span><span style="color:var(--astro-code-token-function)"> range</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-constant)">0</span><span style="color:var(--astro-code-token-punctuation)">, T, seg):</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            a</span><span style="color:var(--astro-code-token-punctuation)">,</span><span style="color:var(--astro-code-foreground)"> e </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> max</span><span style="color:var(--astro-code-token-punctuation)">(</span><span style="color:var(--astro-code-token-constant)">0</span><span style="color:var(--astro-code-token-punctuation)">, s </span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-token-punctuation)"> ctx),</span><span style="color:var(--astro-code-token-function)"> min</span><span style="color:var(--astro-code-token-punctuation)">(T, s </span><span style="color:var(--astro-code-token-keyword)">+</span><span style="color:var(--astro-code-token-punctuation)"> seg)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            f </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-function)"> orig</span><span style="color:var(--astro-code-token-punctuation)">(speech[..., a:e])</span><span style="color:var(--astro-code-foreground)">[</span><span style="color:var(--astro-code-token-punctuation)">:,</span><span style="color:var(--astro-code-foreground)"> (s </span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)"> a) </span><span style="color:var(--astro-code-token-keyword)">//</span><span style="color:var(--astro-code-foreground)"> hop</span><span style="color:var(--astro-code-token-punctuation)">:,</span><span style="color:var(--astro-code-token-punctuation)"> :</span><span style="color:var(--astro-code-foreground)">]</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            mx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">eval</span><span style="color:var(--astro-code-token-punctuation)">(f)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            outs</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">append</span><span style="color:var(--astro-code-token-punctuation)">(f)</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">            mx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">clear_cache</span><span style="color:var(--astro-code-token-punctuation)">()</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">        return</span><span style="color:var(--astro-code-foreground)"> mx</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-token-function)">concatenate</span><span style="color:var(--astro-code-token-punctuation)">(outs, axis</span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-token-constant)">1</span><span style="color:var(--astro-code-token-punctuation)">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">    model</span><span style="color:var(--astro-code-token-punctuation)">.</span><span style="color:var(--astro-code-foreground)">encode_speech </span><span style="color:var(--astro-code-token-keyword)">=</span><span style="color:var(--astro-code-foreground)"> enc</span></span></code></pre></figure>
+<p>150초를 통째로, 그리고 30초씩 나눠 부호화해 견주니 <span class="nb">1,125개</span> 시점의 값이 모두 같았고, 메모리 최대값은 <span class="nb">8.77GB에서</span> <span class="nb">7.47GB로</span> 내려갔습니다. 이렇게 바꿔 라디오 27분을 <span class="nb">14.5분,</span> 54분 녹음을 <span class="nb">28.3분에</span> 받아 적었고, 프로세스 메모리 최대값은 <span class="nb">12.9GB였습니다.</span></p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>짧은 문장 점수로 긴 녹음용 모델을 고를 수 없었다.</strong> 3편에서 가장 정확했던 UNIVA 한국어판은 20분 조각에서 되풀이에 빠지고 30초 조각에서는 문장을 빠뜨렸다. 가장 나빴던 <span class="nb">VibeVoice-ASR은</span> 긴 녹음에서 <span class="nb">6.56%에</span> 빈 구간을 모두 비워 뒀다.</li>
+<li><strong>긴 녹음에서 가장 안정적인 것은 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B였다.</span></strong> 세 가지로 넣어 모두 3편과 비슷했고, 빈 구간에 거의 지어내지 않았고, 문장을 빠뜨리지 않았다. <span class="nb">mlx-audio에서</span> 30초 조각으로 넣으면 <span class="nb">3.23%에</span> 메모리 <span class="nb">4.9GB였다.</span></li>
+<li><strong>Whisper turbo는 말이 없는 구간에 글을 지어냈다.</strong> <span class="nb">mlx-audio는</span> 30초 빈 구간 9곳 가운데 8곳에 썼다. 앞에 쓴 글을 넘기지 않게 하면 빈 구간에 앞 문장을 거듭 적는 일은 사라졌지만, 대신 <span class="nb">「감사합니다」</span> 같은 인사말이 나왔다. VAD로 빈 구간을 빼면 지어내지 않았지만, 이어 붙인 말소리에서 문장을 건너뛰었다.</li>
+<li><strong>VAD로 자른 조각은 묶지 않는 편이 나았다.</strong> SenseVoice는 하나씩 넣으니 빠진 문장이 없어지고 시간도 그대로였다.</li>
+<li><strong>긴 조각은 앞에서 들은 이름을 더 잘 이어 적는 것으로 보였다.</strong> 라디오에서 같은 <span class="nb">Qwen3-ASR이</span> 20분 조각으로 30초 조각보다 <span class="nb">1.4포인트</span> 덜 틀렸다. 대신 메모리를 <span class="nb">3.6배</span> 썼다.</li>
+<li><strong>화자 나누기는 <span class="nb">VibeVoice-ASR이</span> 가장 정확했다.</strong> 다섯 사람을 <span class="nb">98%</span> 맞게 나눴다. 전용 모델은 화자 수를 알려 줘도 <span class="nb">83%였고,</span> 두 출연자를 한 사람으로 묶었다. 대신 <span class="nb">VibeVoice-ASR은</span> 녹음 1시간에 32분 가까이 걸렸고, <span class="nb">mlx-audio</span> 그대로는 27분 녹음도 12초 만에 메모리가 모자라 멈췄다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-jzjrfj"><h3 id="note-jzjrfj">이번 측정의 한계</h3><ul>
+<li>54분 녹음은 서로 다른 사람의 짧은 문장을 이은 것이다. 실제 긴 녹음처럼 앞뒤 문맥이 이어지지 않고, 문장마다 목소리와 녹음 상태가 바뀐다.</li>
+<li>라디오는 한 프로그램의 한 회뿐이고, 정답은 편집된 글이다. 여러 사람이 함께 말한 <span class="nb">차례(첫</span> 인사 한 <span class="nb">번)는</span> 화자 채점에서 뺐다.</li>
+<li>조합마다 한 번씩 돌렸다.</li>
+<li>지어낸 글자와 빠진 문장은 글자 맞춤으로 셌다. 빈 구간에 쓴 글이 옆 문장의 틀린 글자로 들어가거나, 빠진 문장에 옆 글자가 붙어 빠지지 않은 것으로 셀 수 있다. Whisper가 빈 구간에 쓴 곳은 받아 적은 글을 시각과 함께 읽어 따로 셌다.</li>
+<li><span class="nb">VibeVoice-ASR은</span> 부호화를 1분씩 나누게 바꿔서 돌렸다. 바꾸기 전과 값이 같은 것은 150초로만 확인했다.</li>
+<li>화자 채점은 Whisper turbo가 정답과 똑같이 받아 적은 글자만 셌다. 많이 쓰는 화자 나누기 <span class="nb">오류율(DER)과는</span> 다른 값이다.</li>
+<li><span class="nb">sherpa-onnx의</span> 목소리 특징 모델은 중국어 녹음으로 학습한 것이다. 다른 목소리 특징 모델은 써 보지 않았다.</li>
+<li><span class="nb">whisper.cpp의</span> VAD는 기본 설정만 썼고, VAD와 <code><span class="nb">-mc</span> 0</code>을 함께 쓰지는 않았다.</li>
+</ul></aside>
+<h2 id="남긴-기록">남긴 기록</h2>
+<ol class="trail" aria-label="작업 기록, 2026-12-04"><li><time class="measured" datetime="2026-12-04T11:54+09:00"><span class="nb">11:54</span></time><span class="trail__what">라디오 시사 프로그램 한 회의 소리를 받음</span><code class="trail__got">28분 55초</code></li><li><time class="measured" datetime="2026-12-04T12:09+09:00"><span class="nb">12:09</span></time><span class="trail__what">방송사가 올린 대담 정리를 말한 차례로 나눔</span><code class="trail__got">135차례, 다섯 사람</code></li><li><time class="measured" datetime="2026-12-04T13:42+09:00"><span class="nb">13:42</span></time><span class="trail__what">300문장을 이어 54분 녹음을 만듦</span><code class="trail__got">54분 7초, 30초 빈 구간 9곳</code></li><li><time class="measured" datetime="2026-12-04T13:43+09:00"><span class="nb">13:43</span></time><span class="trail__what">Whisper turbo로 라디오 전체를 받아 적어 정리에 없는 곳을 찾음</span><code class="trail__got">로고송, 잡담 67초, 끝 예고를 잘라 27분 18초</code></li><li><time class="measured" datetime="2026-12-04T13:47+09:00"><span class="nb">13:47</span></time><span class="trail__what">받아쓰기 9가지와 화자 나누기 3가지를 차례로 시작</span><code class="trail__got"><span class="nb">16:00에</span> 끝남</code></li><li><time class="measured" datetime="2026-12-04T13:48+09:00"><span class="nb">13:48</span></time><span class="trail__what">SenseVoice로 54분 녹음</span><code class="trail__got">24초에 끝났지만 짧은 문장 5개가 빠짐</code></li><li><time class="measured" datetime="2026-12-04T14:47+09:00"><span class="nb">14:47</span></time><span class="trail__what">UNIVA 한국어판으로 54분 녹음</span><code class="trail__got">51분 걸림, 세 조각 모두 토큰 한도까지 되풀이</code></li><li><time class="measured" datetime="2026-12-04T15:42+09:00"><span class="nb">15:42</span></time><span class="trail__what">Whisper <span class="nb">large-v3,</span> 빔 없이 54분 녹음</span><code class="trail__got">10분 29초부터 자막 번호, 11분 14초부터는 번호만</code></li><li><time class="measured" datetime="2026-12-04T15:50+09:00"><span class="nb">15:50</span></time><span class="trail__what">Sortformer, <span class="nb">sherpa-onnx로</span> 화자 나누기</span><code class="trail__got"><span class="nb">69.9%,</span> <span class="nb">66.3%(43명),</span> <span class="nb">83.1%(5명으로</span> <span class="nb">지정)</span></code></li><li><time class="measured" datetime="2026-12-04T15:59+09:00"><span class="nb">15:59</span></time><span class="trail__what"><span class="nb">VibeVoice-ASR으로</span> 두 녹음</span><code class="trail__got">12초 만에 감시 스크립트가 <span class="nb">멈춤(27분은</span> 스왑 4GB 늘어, 54분은 메모리 압박 위험 <span class="nb">단계)</span></code></li><li><time class="measured" datetime="2026-12-04T16:04+09:00"><span class="nb">16:04</span></time><span class="trail__what">150초를 통째로, 30초씩 나눠 부호화해 견줌</span><code class="trail__got">값이 모두 같고 메모리 <span class="nb">8.77GB</span> → <span class="nb">7.47GB</span></code></li><li><time class="measured" datetime="2026-12-04T16:04+09:00"><span class="nb">16:04</span></time><span class="trail__what"><span class="nb">VibeVoice-ASR을</span> 1분씩 부호화해 다시</span><code class="trail__got">라디오 <span class="nb">14.5분,</span> 54분 녹음 <span class="nb">28.3분,</span> 화자 <span class="nb">97.9%</span></code></li><li><time class="measured" datetime="2026-12-04T16:50+09:00"><span class="nb">16:50</span></time><span class="trail__what">SenseVoice에 VAD 구간을 하나씩</span><code class="trail__got">빠진 문장 0, <span class="nb">7.14%</span> → <span class="nb">5.51%</span></code></li><li><time class="measured" datetime="2026-12-04T16:51+09:00"><span class="nb">16:51</span></time><span class="trail__what">UNIVA 한국어판을 30초 조각으로</span><code class="trail__got">되풀이 없음, 라디오 <span class="nb">10.94%,</span> 54분 녹음은 14문장이 빠져 <span class="nb">5.01%</span></code></li><li><time class="measured" datetime="2026-12-04T17:03+09:00"><span class="nb">17:03</span></time><span class="trail__what"><span class="nb">Qwen3-ASR</span> 8비트를 30초 조각으로</span><code class="trail__got">54분 녹음 <span class="nb">3.23%,</span> 메모리 <span class="nb">4.9GB,</span> 라디오는 20분 조각보다 <span class="nb">1.4포인트</span> 높음</code></li><li><time class="measured" datetime="2026-12-04T17:12+09:00"><span class="nb">17:12</span></time><span class="trail__what"><span class="nb">whisper.cpp에서</span> 앞에 쓴 글을 넘기지 <span class="nb">않게(-mc</span> <span class="nb">0)</span> turbo와 <span class="nb">large-v3</span></span><code class="trail__got"><span class="nb">large-v3</span> <span class="nb">153%</span> → <span class="nb">5.34%,</span> 빈 구간에는 <span class="nb">「감사합니다」</span></code></li></ol>
+<h2 id="자료">자료</h2>
+<ul>
+<li>실행 도구: <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6"><span class="nb">whisper.cpp</span> <span class="nb">1.9.6</span></a>, <a href="https://github.com/handy-computer/transcribe.cpp/releases/tag/v0.5.2"><span class="nb">transcribe.cpp</span> <span class="nb">0.5.2</span></a>, <a href="https://github.com/Blaizzy/mlx-audio"><span class="nb">mlx-audio</span></a>, <a href="https://github.com/k2-fsa/sherpa-onnx"><span class="nb">sherpa-onnx</span></a></li>
+<li>모델 파일: 받아쓰기 모델은 <a href="/posts/stt-02-macmini/">2편</a>과 같다. VAD는 Silero <span class="nb">v6.2로,</span> <span class="nb">whisper.cpp에는</span> <a href="https://huggingface.co/ggml-org/whisper-vad"><span class="nb">ggml-org/whisper-vad</span></a>의 파일을, <span class="nb">transcribe.cpp에는</span> GGUF 판을 썼다. Sortformer는 <a href="https://huggingface.co/handy-computer/diar_streaming_sortformer_4spk-v2.1-gguf"><span class="nb">handy-computer가</span> 올린 4화자 <span class="nb">v2.1</span> GGUF</a>의 16비트 판, <span class="nb">sherpa-onnx</span> 모델은 <a href="https://github.com/k2-fsa/sherpa-onnx/releases"><span class="nb">sherpa-onnx</span> 릴리스</a>의 pyannote segmentation <span class="nb">3.0과</span> <span class="nb">3D-Speaker</span> ERes2Net base다.</li>
+<li>채점: <a href="https://github.com/Choi-kwan-u/kocer">kocer</a> <span class="nb">0.5.3,</span> 시험 자료 <a href="https://huggingface.co/datasets/TeamUNIVA/ko_asr_benchmarks">TeamUNIVA/ko_asr_benchmarks</a>, 3편의 값은 <a href="/posts/stt-03-accuracy/">3편</a></li>
+<li>라디오: CBS 라디오 시사 <span class="nb">프로그램(2026년</span> 11월 12일 <span class="nb">방송)과</span> CBS 노컷뉴스에 올라온 대담 정리</li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#series-stt"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/stt-06-webui/" class="pager__next"><small>다음 글</small><strong>6편 웹 UI에 말로 물으려면 무엇을 더 붙여야 할까</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이-글에서-잰-것">이 글에서 잰 것</a></li><li><a href="#시험-녹음-두-개">시험 녹음 두 개</a></li><li><a href="#받아-적게-한-방법">받아 적게 한 방법</a></li><li><a href="#잰-방법">잰 방법</a></li><li><a href="#한눈에-보기">한눈에 보기</a></li><li><a href="#말이-없는-30초에-whisper가-쓴-것">말이 없는 30초에 Whisper가 쓴 것</a></li><li><a href="#여러-문장을-한-번에-넣자-빠진-문장">여러 문장을 한 번에 넣자 빠진 문장</a></li><li><a href="#20분-조각에서-되풀이에-빠진-모델">20분 조각에서 되풀이에 빠진 모델</a></li><li><a href="#라디오-대담">라디오 대담</a></li><li><a href="#조각을-얼마나-길게-넣을까">조각을 얼마나 길게 넣을까</a></li><li><a href="#누가-말했는지-나누기">누가 말했는지 나누기</a></li><li><a href="#빠르기와-메모리">빠르기와 메모리</a></li><li><a href="#올리면서-막힌-것-vibevoice-asr의-메모리">올리면서 막힌 것: <span class="nb">VibeVoice-ASR의</span> 메모리</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#남긴-기록">남긴 기록</a></li><li><a href="#자료">자료</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">59</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-12T11:14:22.620Z"><span class="nb">12-12</span> <span class="nb">20:14</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>

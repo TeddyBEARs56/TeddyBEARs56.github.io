@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>한국어 STT 모델의 공개 점수는 왜 출처마다 다를까 | Cyborg</title><meta name="description" content="로컬 STT로 받아쓰기 1편. 한국어를 받아 적을 수 있는 공개 STT 모델의 크기와 라이선스를 정리하고, 공개된 한국어 점수를 견줍니다. 같은 Qwen3-ASR 1.7B가 같은 FLEURS 한국어 382문장에서 CER 1.27%부터 6.08%까지 나왔는데, 그 차이는 대부분 정답 문장과 채점 규칙에서 왔습니다. 직접 재는 것은 2편부터입니다."><link rel="canonical" href="https://teddybears56.github.io/posts/stt-01-numbers/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Cyborg" href="https://teddybears56.github.io/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Cyborg"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="한국어 STT 모델의 공개 점수는 왜 출처마다 다를까 | Cyborg"><meta property="og:description" content="로컬 STT로 받아쓰기 1편. 한국어를 받아 적을 수 있는 공개 STT 모델의 크기와 라이선스를 정리하고, 공개된 한국어 점수를 견줍니다. 같은 Qwen3-ASR 1.7B가 같은 FLEURS 한국어 382문장에서 CER 1.27%부터 6.08%까지 나왔는데, 그 차이는 대부분 정답 문장과 채점 규칙에서 왔습니다. 직접 재는 것은 2편부터입니다."><meta property="og:url" content="https://teddybears56.github.io/posts/stt-01-numbers/"><meta property="article:published_time" content="2026-12-03T16:37:00.000Z"><meta property="article:modified_time" content="2026-12-03T16:37:00.000Z"><meta name="twitter:card" content="summary"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><meta name="google-site-verification" content="tWX2LDikntR4DSGiEUTB1fZBP-nLWVIOFEh1AFBm1Wg"><meta name="generator" content="Astro v7.4.11"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"한국어 STT 모델의 공개 점수는 왜 출처마다 다를까","description":"로컬 STT로 받아쓰기 1편. 한국어를 받아 적을 수 있는 공개 STT 모델의 크기와 라이선스를 정리하고, 공개된 한국어 점수를 견줍니다. 같은 Qwen3-ASR 1.7B가 같은 FLEURS 한국어 382문장에서 CER 1.27%부터 6.08%까지 나왔는데, 그 차이는 대부분 정답 문장과 채점 규칙에서 왔습니다. 직접 재는 것은 2편부터입니다.","datePublished":"2026-12-03T16:37:00.000Z","dateModified":"2026-12-03T16:37:00.000Z","inLanguage":"ko","url":"https://teddybears56.github.io/posts/stt-01-numbers/","mainEntityOfPage":"https://teddybears56.github.io/posts/stt-01-numbers/","author":{"@type":"Person","name":"TeddyBEARs56","url":"https://github.com/TeddyBEARs56"},"isPartOf":{"@type":"Blog","name":"Cyborg","url":"https://teddybears56.github.io/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-8W7XDWBK2X"></script><script>(function(){const gaId = "G-8W7XDWBK2X";
+
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', gaId);
+				})();</script><link rel="stylesheet" href="/_astro/Base.CxCjDJr2.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><nav class="site-nav" aria-label="주 메뉴"><ul><li class="site-nav__wide"><a href="/#latest" aria-current="page">최신 글</a></li><li><a href="/#series">연재</a></li><li><a href="/#standalone">단독 글</a></li><li><a href="/bugs/">Cybug</a></li></ul></nav></div></header><main id="main"><div class="container post"><article aria-labelledby="post-title"><header class="post__head"><nav aria-label="현재 위치"><ol class="crumbs"><li><a href="/#series-stt">연재</a></li><li>1편</li></ol></nav><h1 id="post-title">한국어 STT 모델의 공개 점수는 왜 출처마다 다를까</h1><p class="post__lead">회의 녹음이나 말로 하는 질문을 글로 받아 적는 일도 로컬 모델로 할 수 있습니다. 이 연재는 말을 글로 받아 적는 <span class="nb">STT(음성</span> <span class="nb">인식)</span> 모델을 Mac mini와 노트북에 올려, 한국어를 얼마나 정확하고 빠르게 받아 적는지 잽니다. 1편은 직접 돌리기 전에, 한국어가 되는 모델과 공개된 점수부터 정리합니다.</p><dl class="post__meta"><div><dt>올린 날</dt><dd><time class="measured" datetime="2026-12-03"><span class="nb">2026-12-03</span></time></dd></div><div><dt>읽는 시간</dt><dd>약 12분</dd></div></dl></header><div class="prose"><h2 id="이-연재에서-할-일">이 연재에서 할 일</h2>
+<p><span class="nb">STT(Speech-to-Text)는</span> 말소리를 글로 받아 적는 일, 곧 음성 인식입니다. 회의록, 강의 받아쓰기, 말로 하는 질문에 씁니다. 이 연재는 공개된 STT 모델을 클라우드가 아닌 우리 기계에서 돌립니다.</p>
+<ul>
+<li><strong>기계:</strong> Mac <span class="nb">mini(M4,</span> 메모리 <span class="nb">24GB)와</span> <span class="nb">노트북(Core</span> Ultra 7 258V, Arc 140V 내장 GPU와 NPU, 메모리 <span class="nb">32GB)</span></li>
+<li><strong>순서:</strong> 1편은 공개된 숫자, 2편은 Mac mini에 올려 속도와 메모리와 전기 재기, 3편은 한국어 정확도, 4편은 노트북 NPU, 5편은 긴 녹음과 화자 나누기, 6편은 Open WebUI에 음성 입력 붙이기입니다.</li>
+</ul>
+<p>이 블로그가 LLM을 돌릴 때 쓰던 Ollama에는 오디오를 받는 범용 <span class="nb">모델(lfm3-omni)은</span> 있지만 받아쓰기 전용 모델은 없습니다. Ollama가 10월에 붙인 음성 기능은 반대 방향, 곧 글을 소리로 읽어 주는 TTS입니다. 그래서 이 연재는 받아쓰기 전용 실행 도구를 따로 씁니다.</p>
+<h2 id="한국어가-되는-stt-모델">한국어가 되는 STT 모델</h2>
+<p>크기는 모델이 가진 <span class="nb">숫자(매개변수)의</span> 개수입니다. 대부분 Hugging Face가 센 값을 옮겼습니다. Nemotron <span class="nb">3.5</span> Transcribe는 전체 가운데 일부만 골라 계산하는 <span class="nb">방식(MoE)이라,</span> 뒤의 숫자가 한 번에 쓰는 개수입니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>만든 곳</th>
+<th>크기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td>OpenAI</td>
+<td><span class="nb">15.4억</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span> turbo</td>
+<td>OpenAI</td>
+<td><span class="nb">8.1억</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td>알리바바</td>
+<td><span class="nb">23.5억</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td>알리바바</td>
+<td><span class="nb">9.4억</span></td>
+</tr>
+<tr>
+<td>qwen3_asr_1.7b_ko</td>
+<td>TeamUNIVA</td>
+<td><span class="nb">23.5억</span></td>
+</tr>
+<tr>
+<td>BuzzASR korean</td>
+<td>BuzzASR</td>
+<td><span class="nb">15.4억</span></td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td>Cohere</td>
+<td><span class="nb">20.7억</span></td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td>알리바바</td>
+<td>약 8억</td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td>알리바바</td>
+<td>약 <span class="nb">2.3억</span></td>
+</tr>
+<tr>
+<td>Nemotron <span class="nb">3.5</span> ASR Streaming</td>
+<td>NVIDIA</td>
+<td><span class="nb">6.4억</span></td>
+</tr>
+<tr>
+<td>Nemotron <span class="nb">3.5</span> Transcribe</td>
+<td>NVIDIA</td>
+<td>340억 / 43억</td>
+</tr>
+<tr>
+<td>VibeVoice-ASR</td>
+<td>Microsoft</td>
+<td><span class="nb">86.7억</span></td>
+</tr>
+<tr>
+<td>Voxtral Mini 4B Realtime</td>
+<td>Mistral</td>
+<td><span class="nb">44.3억</span></td>
+</tr>
+<tr>
+<td>Moonshine 한국어</td>
+<td>Moonshine</td>
+<td><span class="nb">2,700만,</span> <span class="nb">6,200만</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Moonshine 한국어:</strong> tiny와 base 두 가지가 있다.</li>
+<li><strong>두 한국어 전용 모델:</strong> TeamUNIVA의 <span class="nb">qwen3_asr_1.7b_ko(아래에서는</span> <span class="nb">「UNIVA</span> <span class="nb">한국어판」)는</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B를,</span> BuzzASR korean은 Whisper <span class="nb">large-v3를</span> 한국어 자료로 더 학습시킨 모델이다. 둘 다 올해 가을에 나왔다.</li>
+<li><strong>Hugging Face 값이 아닌 크기:</strong> <span class="nb">Fun-ASR-MLT-Nano와</span> Nemotron <span class="nb">3.5</span> Transcribe는 모델 카드에 적힌 값이다. SenseVoice Small은 개수가 적힌 곳이 없어 32비트 파일 크기로 어림했다.</li>
+<li><strong><span class="nb">Qwen3-ASR의</span> 크기:</strong> 이름은 <span class="nb">1.7B,</span> <span class="nb">0.6B이지만</span> Hugging Face가 센 개수는 <span class="nb">23.5억,</span> <span class="nb">9.4억</span> 개다.</li>
+<li><strong>실시간 모델:</strong> Nemotron <span class="nb">3.5</span> ASR Streaming과 Voxtral Mini 4B Realtime은 말이 들어오는 대로 바로 받아 적는 실시간용이다.</li>
+<li><strong>녹음 한 시간을 한 번에:</strong> <span class="nb">VibeVoice-ASR과</span> Nemotron <span class="nb">3.5</span> Transcribe는 녹음 한 시간을 한 번에 받아, 누가 말했는지까지 나눠 적는다. Whisper는 녹음을 30초씩 나눠 처리한다.</li>
+</ul>
+<p>한국어가 없는 모델은 뺐습니다. NVIDIA의 Parakeet TDT v3와 Canary 1B v2는 유럽 언어 25개, IBM의 Granite Speech <span class="nb">4.1은</span> 언어 6개를 지원하는데 한국어는 없습니다.</p>
+<h2 id="라이선스">라이선스</h2>
+<ul>
+<li><strong>Apache <span class="nb">2.0,</span> MIT:</strong> Whisper 두 가지, <span class="nb">Qwen3-ASR</span> 두 가지, UNIVA 한국어판, BuzzASR korean, Cohere Transcribe, <span class="nb">VibeVoice-ASR,</span> Voxtral Mini 4B Realtime. 상업 이용도 된다.</li>
+<li><strong>받기 전에 동의가 필요:</strong> Cohere Transcribe는 Apache <span class="nb">2.0이지만,</span> Hugging Face에서 약관에 동의해야 받을 수 있다. 동의하면 자동으로 승인된다.</li>
+<li><strong>OpenMDW <span class="nb">1.1:</span></strong> Nemotron 두 가지. 상업 이용을 포함해 제한 없이 쓸 수 있고, 배포할 때 라이선스와 저작권 표시를 남겨야 한다.</li>
+<li><strong>FunASR 모델 라이선스:</strong> SenseVoice Small. 쓰고 고치고 나눌 수 있지만, 출처와 만든 이를 밝히고 모델 이름을 남겨야 한다.</li>
+<li><strong>출처마다 다름:</strong> <span class="nb">Fun-ASR-MLT-Nano는</span> 원본 저장소가 Apache <span class="nb">2.0인데,</span> <span class="nb">transcribe.cpp의</span> GGUF 카드는 FunASR 모델 라이선스로 적었다.</li>
+<li><strong>Moonshine 커뮤니티 라이선스:</strong> Moonshine 한국어판. 연구와 비상업 용도는 무료다. 상업 이용도 무료지만 Moonshine AI에 등록해야 하고, 연 매출이 100만 달러를 넘는 곳은 따로 라이선스를 받아야 한다.</li>
+</ul>
+<p>Voxtral Mini 4B Realtime은 Mistral 문서에 10월 31일부터 지원 <span class="nb">종료(deprecated)로</span> 표시돼 있고, 새로 쓸 때는 다음 판을 쓰라고 안내합니다. Hugging Face의 가중치는 그대로 남아 있습니다. 이 연재는 Voxtral Mini 4B Realtime을 직접 시험하지 않습니다.</p>
+<h2 id="점수는-cer로-본다">점수는 CER로 본다</h2>
+<p>받아쓰기 점수는 보통 오류율로 냅니다. <span class="nb">CER(글자</span> <span class="nb">오류율)은</span> 잘못 쓴 글자, 빠뜨린 글자, 더 쓴 글자를 모두 더해 정답 글자 수로 나눈 값입니다. 낮을수록 좋습니다.</p>
+<p>영어는 낱말 단위로 센 <span class="nb">WER(낱말</span> <span class="nb">오류율)을</span> 씁니다. 한국어는 띄어쓰기가 사람마다 달라서, 낱말 단위로 세면 띄어쓰기 하나만 달라도 낱말 두 개가 틀린 것이 됩니다. 그래서 한국어, 일본어, 중국어는 보통 CER을 씁니다.</p>
+<h2 id="같은-방법으로-잰-점수">같은 방법으로 잰 점수</h2>
+<p>여러 모델의 한국어 점수를 같은 방법으로 잰 공개 자료는 둘입니다.</p>
+<p><strong><span class="nb">transcribe.cpp의</span> 모델 카드.</strong> <span class="nb">transcribe.cpp는</span> 여러 STT 모델을 한 프로그램으로 돌리는 실행 도구입니다. 모델마다 <span class="nb">8비트(Q8_0)로</span> 줄인 GGUF 파일을 올리고, 그 파일로 FLEURS 한국어 시험 문장 382개를 받아 적은 CER을 카드에 적어 둡니다. 정답은 FLEURS가 미리 다듬어 둔 문장을 씁니다. 소문자로 바꾸고 문장부호와 괄호 기호를 뺀 문장이라, 괄호 속 글은 그대로 남아 있습니다. 여기에 Whisper의 기본 정규화를 거치고, 띄어쓰기를 모두 빼고 셉니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right"><span class="nb">CER(%)</span></th>
+<th style="text-align:right">8비트 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">4.60</span></td>
+<td style="text-align:right"><span class="nb">2.19GB</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">4.89</span></td>
+<td style="text-align:right"><span class="nb">1.67GB</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span> turbo</td>
+<td style="text-align:right"><span class="nb">5.24</span></td>
+<td style="text-align:right">886MB</td>
+</tr>
+<tr>
+<td>Voxtral Mini 4B Realtime</td>
+<td style="text-align:right"><span class="nb">5.27</span></td>
+<td style="text-align:right"><span class="nb">4.73GB</span></td>
+</tr>
+<tr>
+<td>Fun-ASR-MLT-Nano</td>
+<td style="text-align:right"><span class="nb">5.41</span></td>
+<td style="text-align:right">891MB</td>
+</tr>
+<tr>
+<td>Whisper medium</td>
+<td style="text-align:right"><span class="nb">5.46</span></td>
+<td style="text-align:right">832MB</td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></td>
+<td style="text-align:right"><span class="nb">5.82</span></td>
+<td style="text-align:right">850MB</td>
+</tr>
+<tr>
+<td>Cohere Transcribe</td>
+<td style="text-align:right"><span class="nb">6.57</span></td>
+<td style="text-align:right"><span class="nb">2.41GB</span></td>
+</tr>
+<tr>
+<td>Whisper small</td>
+<td style="text-align:right"><span class="nb">7.70</span></td>
+<td style="text-align:right">270MB</td>
+</tr>
+<tr>
+<td>Moonshine base 한국어</td>
+<td style="text-align:right"><span class="nb">8.12</span></td>
+<td style="text-align:right">77MB</td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">8.27</span></td>
+<td style="text-align:right">253MB</td>
+</tr>
+<tr>
+<td>Nemotron <span class="nb">3.5</span> ASR Streaming</td>
+<td style="text-align:right"><span class="nb">8.89</span></td>
+<td style="text-align:right">751MB</td>
+</tr>
+<tr>
+<td>Moonshine tiny 한국어</td>
+<td style="text-align:right"><span class="nb">9.00</span></td>
+<td style="text-align:right">35MB</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> 가장 낮고 Whisper <span class="nb">large-v3가</span> 뒤를 이었습니다. Whisper turbo는 파일이 <span class="nb">large-v3의</span> 절반쯤인데 CER은 <span class="nb">0.35포인트만</span> 높았습니다. 견주려고 Whisper medium과 small도 넣었습니다. 한국어 전용 두 모델과 <span class="nb">VibeVoice-ASR,</span> Nemotron <span class="nb">3.5</span> Transcribe는 이 표에 없습니다.</p>
+<p><strong>kocer의 표.</strong> kocer는 한국어 받아쓰기용 CER 채점 도구입니다. 띄어쓰기, 문장부호, 숫자 <span class="nb">표기(「3개」와</span> <span class="nb">「세</span> <span class="nb">개」),</span> 영문 <span class="nb">약어(「AI」와</span> <span class="nb">「에이아이」)가</span> 달라도 오류로 세지 않습니다. 만든 사람이 공개 모델 일곱 가지 설정을 데이터 네 가지에서 돌려 이 방식으로 채점했습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align:right">Zeroth</th>
+<th style="text-align:right">FLEURS</th>
+<th style="text-align:right">CV</th>
+<th style="text-align:right">Kspon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIVA 한국어판</td>
+<td style="text-align:right"><span class="nb">2.32</span></td>
+<td style="text-align:right"><span class="nb">4.19</span></td>
+<td style="text-align:right"><span class="nb">5.97</span></td>
+<td style="text-align:right"><span class="nb">6.08</span></td>
+</tr>
+<tr>
+<td>BuzzASR korean</td>
+<td style="text-align:right"><span class="nb">3.08</span></td>
+<td style="text-align:right"><span class="nb">4.28</span></td>
+<td style="text-align:right"><span class="nb">3.88</span></td>
+<td style="text-align:right"><span class="nb">10.06</span></td>
+</tr>
+<tr>
+<td>Whisper <span class="nb">large-v3</span></td>
+<td style="text-align:right"><span class="nb">2.90</span></td>
+<td style="text-align:right"><span class="nb">4.24</span></td>
+<td style="text-align:right"><span class="nb">5.80</span></td>
+<td style="text-align:right"><span class="nb">11.06</span></td>
+</tr>
+<tr>
+<td><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></td>
+<td style="text-align:right"><span class="nb">2.90</span></td>
+<td style="text-align:right"><span class="nb">4.25</span></td>
+<td style="text-align:right"><span class="nb">6.61</span></td>
+<td style="text-align:right"><span class="nb">8.69</span></td>
+</tr>
+<tr>
+<td>SenseVoice Small</td>
+<td style="text-align:right"><span class="nb">2.40</span></td>
+<td style="text-align:right"><span class="nb">6.81</span></td>
+<td style="text-align:right"><span class="nb">9.68</span></td>
+<td style="text-align:right"><span class="nb">13.26</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>데이터:</strong> Zeroth는 낭독, FLEURS는 위키 문장 낭독, <span class="nb">CV(Common</span> <span class="nb">Voice)는</span> 자원봉사자가 녹음한 짧은 문장이고, <span class="nb">Kspon(KsponSpeech)은</span> 사람끼리 나눈 대화를 녹음한 것이다. Kspon은 깨끗한 <span class="nb">쪽(clean)</span> 평가 세트의 값이다. kocer의 Zeroth는 원래 457문장, CV는 Common Voice 27판이라, 이 연재가 쓸 TeamUNIVA <span class="nb">판(449문장,</span> <span class="nb">26.0판)과</span> 조금 다르다.</li>
+<li><strong>모든 데이터에서 이기는 모델은 없다.</strong> UNIVA 한국어판이 Zeroth, FLEURS, Kspon에서 가장 낮았고, CV에서는 BuzzASR korean이 가장 낮았다.</li>
+<li><strong>대화 녹음에서 차이가 가장 컸다.</strong> Kspon에서 UNIVA 한국어판은 <span class="nb">6.08,</span> Whisper <span class="nb">large-v3는</span> <span class="nb">11.06이었다.</span> kocer 저장소는 UNIVA 한국어판이 KsponSpeech로 학습했을 가능성이 크다고 적었다. BuzzASR korean은 <span class="nb">10.06으로</span> 원래 모델보다 1포인트 낮았다.</li>
+<li><strong>SenseVoice Small:</strong> 문장부호와 숫자를 바꿔 적는 <span class="nb">기능(ITN)을</span> 켠 설정의 값이다.</li>
+</ul>
+<h2 id="같은-모델-같은-시험-다른-점수">같은 모델, 같은 시험, 다른 점수</h2>
+<p>두 표에서 FLEURS 열만 보면 이상한 점이 있습니다. <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> <span class="nb">transcribe.cpp</span> 표에서는 <span class="nb">4.60,</span> kocer 표에서는 <span class="nb">4.25입니다.</span> 다른 출처까지 모으면 더 벌어집니다. 아래는 모두 FLEURS 한국어 382문장에서 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B와</span> Whisper <span class="nb">large-v3의</span> CER입니다. 채점은 여섯 가지입니다.</p>
+<ul>
+<li><strong>그대로:</strong> 원래 정답으로, 아무것도 지우지 않고 센다.</li>
+<li><strong>부호 지움:</strong> 원래 정답에서 <span class="nb">문장부호(괄호</span> 기호 <span class="nb">포함)와</span> 띄어쓰기만 지우고 센다. 괄호 속 글은 남는다.</li>
+<li><strong>kocer:</strong> 원래 정답을 kocer로 센다.</li>
+<li><strong>고친 정답:</strong> TeamUNIVA가 고친 정답 가운데 숫자로 적은 <span class="nb">쪽(ITN,</span> 아래에서 <span class="nb">설명)을</span> kocer로 센다.</li>
+<li><strong>두 정답:</strong> 고친 정답 두 가지로 각각 세어 문장마다 낮은 쪽을 쓴다. 문장부호와 띄어쓰기는 지운다.</li>
+<li><strong>두 정답과 kocer:</strong> 두 정답 방식에서 kocer로 센다.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>채점</th>
+<th>출처</th>
+<th style="text-align:right"><span class="nb">Qwen3-ASR</span></th>
+<th style="text-align:right">Whisper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그대로</td>
+<td>kocer 저장소</td>
+<td style="text-align:right"><span class="nb">6.08</span></td>
+<td style="text-align:right"><span class="nb">7.44</span></td>
+</tr>
+<tr>
+<td>부호 지움</td>
+<td>kocer 저장소</td>
+<td style="text-align:right"><span class="nb">4.56</span></td>
+<td style="text-align:right"><span class="nb">5.00</span></td>
+</tr>
+<tr>
+<td>부호 지움</td>
+<td>transcribe.cpp</td>
+<td style="text-align:right"><span class="nb">4.60</span></td>
+<td style="text-align:right"><span class="nb">4.89</span></td>
+</tr>
+<tr>
+<td>kocer</td>
+<td>kocer 저장소</td>
+<td style="text-align:right"><span class="nb">4.25</span></td>
+<td style="text-align:right"><span class="nb">4.24</span></td>
+</tr>
+<tr>
+<td>고친 정답</td>
+<td>kocer 저장소</td>
+<td style="text-align:right"><span class="nb">2.25</span></td>
+<td style="text-align:right"><span class="nb">2.32</span></td>
+</tr>
+<tr>
+<td>두 정답</td>
+<td>kocer 저장소</td>
+<td style="text-align:right"><span class="nb">1.63</span></td>
+<td style="text-align:right"><span class="nb">1.68</span></td>
+</tr>
+<tr>
+<td>두 정답</td>
+<td>TeamUNIVA</td>
+<td style="text-align:right"><span class="nb">1.42</span></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>두 정답과 kocer</td>
+<td>TeamUNIVA</td>
+<td style="text-align:right"><span class="nb">1.27</span></td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>출처가 kocer 저장소인 줄:</strong> 한 번 받아 적은 같은 출력을 채점 방법만 바꿔 다시 센 값이다. 그러니 <span class="nb">6.08에서</span> <span class="nb">1.63까지의</span> 차이는 모두 정답과 채점 규칙에서 왔다.</li>
+<li><strong><span class="nb">transcribe.cpp:</span></strong> 모델을 따로, 8비트로 줄인 판으로 돌렸다. 그래도 같은 단계로 센 kocer 저장소 값과 <span class="nb">0.04~0.11포인트</span> 차이뿐이었다.</li>
+<li><strong>TeamUNIVA:</strong> 모델을 따로 돌렸다. 문장부호를 지우고 셌고, 띄어쓰기를 어떻게 했는지는 적혀 있지 않다. <span class="nb">1.27%는</span> kocer의 옛 <span class="nb">판(0.1.5)으로</span> 센 값이다.</li>
+<li><strong>순위도 바뀐다.</strong> 그대로 세면 <span class="nb">Qwen3-ASR이</span> <span class="nb">1.36포인트</span> 앞서지만, kocer로 세면 <span class="nb">0.01포인트</span> 차이로 사실상 같다.</li>
+</ul>
+<p>차이가 생기는 까닭은 세 가지입니다.</p>
+<h3 id="정답-문장이-다르다">정답 문장이 다르다</h3>
+<p>FLEURS의 원래 정답 382개 가운데 59개에 괄호가 있고, 그 대부분은 소리로 읽지 않은 원어 표기입니다. 예를 들어 정답이 <span class="nb">「깁슨(Gibson)은</span> 병원으로 <span class="nb">이송되었으나」인데,</span> 녹음에서는 <span class="nb">「깁슨은」</span> 하고 한 번만 읽습니다. 괄호 속 글을 남기는 채점에서는, 모델이 들은 대로 정확히 받아 적어도 <span class="nb">「Gibson」을</span> 빠뜨린 것으로 셉니다. <span class="nb">transcribe.cpp의</span> 채점도 여기에 듭니다.</p>
+<p>TeamUNIVA는 FLEURS, Zeroth, Common Voice의 시험 문장을 사람이 직접 들으며 고쳐 공개했습니다. 문장마다 정답을 두 가지로 적었습니다.</p>
+<ul>
+<li><strong>소리 나는 대로 적은 <span class="nb">정답(TN):</span></strong> 천오백 삼십칠년 아순시온이 설립된 이래</li>
+<li><strong>숫자로 적은 <span class="nb">정답(ITN):</span></strong> 1537년 아순시온이 설립된 이래</li>
+</ul>
+<p>두 정답으로 각각 채점해 문장마다 낮은 쪽을 쓰면, 모델이 <span class="nb">「1537년」으로</span> 적든 <span class="nb">「천오백삼십칠년」으로</span> 적든 틀리지 않습니다. kocer 저장소가 UNIVA 한국어판의 출력으로 나눠 본 결과, 원래 정답과 고친 두 정답 사이의 차이 <span class="nb">2.76포인트</span> 가운데 <span class="nb">2.06포인트가</span> 정답을 고친 몫이었고 대부분 괄호를 지운 몫이었습니다.</p>
+<h3 id="채점-규칙이-다르다">채점 규칙이 다르다</h3>
+<p>정답이 같아도 띄어쓰기, 문장부호, 숫자 표기를 오류로 세느냐에 따라 점수가 크게 달라집니다. kocer 저장소의 예에서 Whisper <span class="nb">large-v3가</span> Zeroth 457문장에서 낸 오류를 나눠 보면 이렇습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>오류</th>
+<th style="text-align:right">개수</th>
+<th style="text-align:right">몫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>띄어쓰기</td>
+<td style="text-align:right">704</td>
+<td style="text-align:right"><span class="nb">40%</span></td>
+</tr>
+<tr>
+<td>문장부호</td>
+<td style="text-align:right">226</td>
+<td style="text-align:right"><span class="nb">13%</span></td>
+</tr>
+<tr>
+<td><span class="nb">숫자·영문</span> 표기</td>
+<td style="text-align:right">263</td>
+<td style="text-align:right"><span class="nb">15%</span></td>
+</tr>
+<tr>
+<td>실제로 잘못 들은 것</td>
+<td style="text-align:right">560</td>
+<td style="text-align:right"><span class="nb">32%</span></td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align:right"><span class="nb">1,753</span></td>
+<td style="text-align:right"><span class="nb">100%</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>그대로 세면 CER이 <span class="nb">6.88%,</span> 표기 차이를 빼면 <span class="nb">2.90%입니다.</span> kocer 저장소가 모델 일곱 가지 설정을 Zeroth, FLEURS, Common Voice에서 센 결과로도, 그대로 센 오류의 <span class="nb">46~65%가</span> 표기 차이였습니다.</p>
+<p>어느 쪽을 정답으로 고르느냐에 따라 두 모델의 순위가 뒤집히기도 합니다. kocer 저장소가 KsponSpeech에서 숫자가 든 628문장을 골라, UNIVA 한국어판과 원래 모델 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B를</span> 견준 결과입니다.</p>
+<ul>
+<li><strong>띄어쓰기와 문장부호만 뺀 CER:</strong> 정답을 <span class="nb">「3시」로</span> 적으면 한국어판이 <span class="nb">8.50포인트</span> 좋고, <span class="nb">「세</span> <span class="nb">시」로</span> 적으면 <span class="nb">4.13포인트</span> 나빴다.</li>
+<li><strong>kocer:</strong> 어느 정답이든 한국어판이 <span class="nb">2.36,</span> <span class="nb">2.41포인트</span> 좋았다.</li>
+</ul>
+<h3 id="돌린-판과-설정이-다르다">돌린 판과 설정이 다르다</h3>
+<p>같은 모델도 무엇으로, 어떤 설정으로 돌렸느냐에 따라 점수가 달라집니다. <span class="nb">transcribe.cpp의</span> 점수는 원본이 아니라 8비트로 줄인 파일로 낸 것입니다. 다만 <span class="nb">transcribe.cpp가</span> 영어로 잰 바로는 8비트와 16비트의 차이가 오차 범위 안이었고, 위 표에서도 같은 단계로 센 값과 거의 같았습니다.</p>
+<p>설정도 점수를 움직입니다. 받아 적을 때 다음 글자를 하나씩 고르는 방법을 디코딩이라고 합니다. kocer 저장소에서 BuzzASR korean의 FLEURS kocer 점수는 디코딩 설정에 따라 <span class="nb">4.19~4.85로</span> 달랐습니다.</p>
+<ul>
+<li><strong>빔 <span class="nb">5(가능성</span> 높은 후보 다섯 개를 함께 따라가며 고르는 <span class="nb">방법):</span></strong> <span class="nb">4.19</span></li>
+<li><strong>한 개씩 고르는 기본 방법:</strong> <span class="nb">4.28</span></li>
+<li><strong>반복을 억제하는 예전 권장 설정:</strong> <span class="nb">4.85</span></li>
+</ul>
+<h2 id="제작사가-낸-숫자">제작사가 낸 숫자</h2>
+<p>모델을 만든 곳도 한국어 점수를 냅니다. 그러나 정답과 채점 방법이 서로 달라 위의 표나 다른 제작사의 숫자와 견줄 수 없습니다.</p>
+<ul>
+<li><strong>Nemotron <span class="nb">3.5</span> Transcribe:</strong> NVIDIA가 FLEURS 한국어 CER <span class="nb">2.78%를</span> 냈다. 같은 카드에서 NVIDIA도, 리더보드 점수와 FLEURS 점수는 정답과 정규화가 달라 바로 견줄 수 없다고 적었다.</li>
+<li><strong>Nemotron <span class="nb">3.5</span> ASR Streaming:</strong> NVIDIA는 언어를 미리 알려 준 조건에서 FLEURS 한국어 CER을 <span class="nb">7.12~7.70%로</span> 냈다. 가장 <span class="nb">늦게(1.12초)</span> 받아 적을 때 <span class="nb">7.12%,</span> 가장 <span class="nb">빨리(0.08초)</span> 받아 적을 때 <span class="nb">7.59%였다.</span> <span class="nb">transcribe.cpp</span> 표에서는 <span class="nb">8.89%였다.</span></li>
+<li><strong>Voxtral Mini 4B Realtime:</strong> Mistral의 FLEURS 표에는 한국어가 <span class="nb">15.74%(0.48초</span> 늦게 받아 적을 <span class="nb">때)로</span> 나온다. 표에 어떤 오류율인지는 따로 적혀 있지 않다. <span class="nb">transcribe.cpp</span> 표의 CER은 <span class="nb">5.27%였다.</span></li>
+<li><strong>UNIVA 한국어판:</strong> TeamUNIVA는 원래 모델보다 FLEURS에서 <span class="nb">1.42%에서</span> <span class="nb">1.26%로,</span> KsponSpeech에서 <span class="nb">8.65%에서</span> <span class="nb">5.94%로</span> 낮아졌다고 적었다.</li>
+<li><strong>BuzzASR korean:</strong> 카드에 FLEURS CER <span class="nb">5.16%를</span> 냈다. 괄호 기호는 지우지만 괄호 속 글은 남겨 셌다고 밝혔다.</li>
+<li><strong><span class="nb">VibeVoice-ASR:</span></strong> 모델 카드에 한국어 점수가 없다.</li>
+</ul>
+<aside class="note" aria-labelledby="note-k5ojpu"><h3 id="note-k5ojpu">이 숫자들을 읽을 때</h3><p>CER은 같은 표 안에서만 견줍니다. 같은 모델, 같은 382문장인데도 정답과 채점 규칙에 따라 <span class="nb">1.27%부터</span> <span class="nb">6.08%까지</span> 나왔습니다. 출처가 다른 두 숫자의 차이가 <span class="nb">1~2포인트라면,</span> 그 차이는 모델보다 채점에서 왔을 가능성이 큽니다.</p></aside>
+<h2 id="우리-기계에-들어갈-모델과-도구">우리 기계에 들어갈 모델과 도구</h2>
+<p>대부분의 모델은 8비트 파일이 <span class="nb">2.5GB</span> 아래라, Mac mini의 메모리 24GB에 넉넉히 들어갑니다. 큰 모델은 둘입니다.</p>
+<ul>
+<li><strong><span class="nb">VibeVoice-ASR:</span></strong> Mac용 MLX 판이 16비트 <span class="nb">16.7GB,</span> 8비트 <span class="nb">9.5GB,</span> 4비트 <span class="nb">5.7GB다.</span></li>
+<li><strong>Nemotron <span class="nb">3.5</span> Transcribe:</strong> 다른 사람이 4비트로 줄인 MLX 판이 <span class="nb">19.3GB다.</span> Mac mini에서는 빠듯해서 맨 나중에 올려 본다. NVIDIA가 낸 GGUF는 4비트 디코더 <span class="nb">20.4GB에</span> 인코더 <span class="nb">1.7GB가</span> 더 필요하고, NVIDIA GPU나 CPU에서 돌리는 판이다.</li>
+</ul>
+<p>실행 도구는 Mac mini에서 셋을 씁니다.</p>
+<ul>
+<li><strong><span class="nb">transcribe.cpp</span> <span class="nb">0.5.2(MIT):</span></strong> 하나의 명령으로 Whisper, <span class="nb">Qwen3-ASR,</span> Cohere Transcribe, SenseVoice Small, <span class="nb">Fun-ASR-MLT-Nano,</span> Nemotron <span class="nb">3.5</span> ASR Streaming 등을 돌린다. 여러 모델을 같은 조건으로 견주기 좋다.</li>
+<li><strong><span class="nb">mlx-audio</span> <span class="nb">0.6.9:</span></strong> Apple의 MLX로 Whisper, <span class="nb">Qwen3-ASR,</span> <span class="nb">VibeVoice-ASR,</span> Nemotron <span class="nb">3.5</span> Transcribe 등을 돌린다. OpenAI 형식의 받아쓰기 <span class="nb">API(</span><code><span class="nb">/v1/audio/transcriptions</span></code><span class="nb">)를</span> 띄울 수 있어 6편의 웹 UI에 붙이기 좋다.</li>
+<li><strong><span class="nb">whisper.cpp</span> <span class="nb">1.9.6:</span></strong> Whisper 전용이다. 말이 없는 구간을 걸러 내는 <span class="nb">기능(VAD)이</span> 들어 있다.</li>
+</ul>
+<p>노트북에서는 Intel의 OpenVINO GenAI를 씁니다. 문서에 따르면 Whisper, <span class="nb">Qwen3-ASR,</span> SenseVoice Small로 받아 적을 수 있고, <span class="nb">Qwen3-ASR은</span> NPU에서 60초씩 잘라 처리합니다. <span class="nb">transcribe.cpp와</span> <span class="nb">whisper.cpp는</span> Vulkan으로 내장 GPU를 씁니다.</p>
+<h2 id="이-연재에서-잴-것">이 연재에서 잴 것</h2>
+<p>시험 문장은 TeamUNIVA가 고쳐 공개한 <code>TeamUNIVA/ko_asr_benchmarks</code>를 씁니다. 라이선스는 CC BY <span class="nb">4.0이고,</span> 신청 없이 받을 수 있습니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>데이터</th>
+<th style="text-align:right">문장</th>
+<th style="text-align:right">길이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeroth</td>
+<td style="text-align:right">449</td>
+<td style="text-align:right"><span class="nb">1.17시간</span></td>
+</tr>
+<tr>
+<td>Common Voice</td>
+<td style="text-align:right">564</td>
+<td style="text-align:right"><span class="nb">0.78시간</span></td>
+</tr>
+<tr>
+<td>FLEURS</td>
+<td style="text-align:right">382</td>
+<td style="text-align:right"><span class="nb">1.34시간</span></td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align:right"><span class="nb">1,395</span></td>
+<td style="text-align:right"><span class="nb">3.29시간</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>문장:</strong> 세 데이터에서 100개씩, 모두 300개를 정해진 순서로 뽑아 쓴다.</li>
+<li><strong>채점:</strong> CER을 두 가지로 낸다. 하나는 띄어쓰기와 문장부호만 빼고 센 값, 하나는 kocer다. 정답은 TN과 ITN 두 가지로 채점해 문장마다 낮은 쪽을 쓴다.</li>
+<li><strong>속도와 메모리:</strong> 녹음 1시간을 몇 분에 받아 적는지, 메모리를 얼마나 쓰는지 잰다.</li>
+<li><strong>전기:</strong> 손익 연재처럼 <span class="nb">0.25초마다</span> 전력을 읽어 녹음 1시간에 드는 전기를 잰다.</li>
+</ul>
+<p>대화 녹음인 KsponSpeech는 쓰지 않습니다. AI Hub에서 신청해야 받을 수 있고, kocer 저장소도 약관 때문에 점수만 공개했습니다.</p>
+<h2 id="알게-된-것">알게 된 것</h2>
+<ul>
+<li><strong>같은 모델, 같은 382문장인데 점수가 <span class="nb">1.27%부터</span> <span class="nb">6.08%까지</span> 나왔다.</strong> 출처마다 정답 문장, 채점 규칙, 돌린 판이 달랐다.</li>
+<li><strong>차이의 큰 몫은 정답과 채점 규칙이다.</strong> FLEURS의 원래 정답은 59개에 괄호가 있었고 대부분은 읽지 않은 원어 표기였다. Whisper <span class="nb">large-v3가</span> Zeroth에서 낸 오류의 <span class="nb">68%는</span> 띄어쓰기, 문장부호, 숫자 표기 차이였다.</li>
+<li><strong><span class="nb">transcribe.cpp</span> 표에서는 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B와</span> Whisper <span class="nb">large-v3가</span> 앞섰다.</strong> 한국어 전용 모델까지 넣은 kocer 표의 FLEURS에서는 UNIVA 한국어판이 <span class="nb">4.19로</span> 가장 낮았지만, 두 모델과의 차이는 <span class="nb">0.06포인트</span> 안쪽이었다.</li>
+<li><strong>대화 녹음에서는 UNIVA 한국어판이 크게 앞섰다.</strong> KsponSpeech에서 UNIVA 한국어판은 <span class="nb">6.08%,</span> Whisper <span class="nb">large-v3는</span> <span class="nb">11.06%였다.</span> 같은 종류의 대화 자료로 학습했을 가능성이 크다.</li>
+<li><strong>제작사 숫자는 서로 견줄 수 없다.</strong> 직접 같은 문장, 같은 채점으로 재야 한다. 그 일을 2편부터 한다.</li>
+</ul>
+<h2 id="자료">자료</h2>
+<ul>
+<li>같은 방법으로 잰 점수: <a href="https://github.com/handy-computer/transcribe.cpp"><span class="nb">transcribe.cpp</span></a>와 <a href="https://github.com/handy-computer/transcribe.cpp/blob/main/scripts/wer/score.py">채점 스크립트</a>, <a href="https://huggingface.co/handy-computer">GGUF 모델 카드</a>, <a href="https://github.com/Choi-kwan-u/kocer">kocer</a>와 <a href="https://github.com/Choi-kwan-u/kocer/blob/main/benchmarks/results/univa_dualref.md">이중 정답 비교</a></li>
+<li>모델 카드: <a href="https://huggingface.co/openai/whisper-large-v3">Whisper <span class="nb">large-v3</span></a>, <a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper <span class="nb">large-v3</span> turbo</a>, <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B"><span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span></a>, <a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B"><span class="nb">Qwen3-ASR</span> <span class="nb">0.6B</span></a>, <a href="https://huggingface.co/TeamUNIVA/qwen3_asr_1.7b_ko"><span class="nb">qwen3_asr_1.7b_ko</span></a>, <a href="https://huggingface.co/BuzzASR/korean">BuzzASR korean</a>, <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">Cohere Transcribe</a>, <a href="https://huggingface.co/FunAudioLLM/Fun-ASR-MLT-Nano-2512"><span class="nb">Fun-ASR-MLT-Nano</span></a>, <a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">SenseVoice Small</a>, <a href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b">Nemotron <span class="nb">3.5</span> ASR Streaming</a>, <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Nemotron <span class="nb">3.5</span> Transcribe</a>, <a href="https://huggingface.co/microsoft/VibeVoice-ASR"><span class="nb">VibeVoice-ASR</span></a>, <a href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602">Voxtral Mini 4B Realtime</a>와 <a href="https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-26-02">Mistral 문서</a>, <a href="https://huggingface.co/moonshine-ai/moonshine-tiny-ko">Moonshine tiny 한국어</a></li>
+<li>시험 자료: <a href="https://huggingface.co/datasets/TeamUNIVA/ko_asr_benchmarks">TeamUNIVA/ko_asr_benchmarks</a>, <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>, <a href="https://www.openslr.org/40/">Zeroth</a></li>
+<li>실행 도구: <a href="https://github.com/Blaizzy/mlx-audio"><span class="nb">mlx-audio</span></a>, <a href="https://github.com/ggml-org/whisper.cpp"><span class="nb">whisper.cpp</span></a>, <a href="https://openvinotoolkit.github.io/openvino.genai/docs/use-cases/speech-recognition/">OpenVINO GenAI 받아쓰기 문서</a>, <a href="https://ollama.com/blog/speech-models">Ollama의 음성 모델 소개</a></li>
+</ul></div><nav class="pager" aria-label="다른 글"><a href="/#series-stt"><small>처음으로</small><strong>연재 목차</strong></a><a href="/posts/stt-02-macmini/" class="pager__next"><small>다음 글</small><strong>2편 Mac mini에서 녹음 1시간을 받아 적는 데 몇 분 걸릴까</strong></a></nav></article><aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">이 글에서</h2><ol><li><a href="#이-연재에서-할-일">이 연재에서 할 일</a></li><li><a href="#한국어가-되는-stt-모델">한국어가 되는 STT 모델</a></li><li><a href="#라이선스">라이선스</a></li><li><a href="#점수는-cer로-본다">점수는 CER로 본다</a></li><li><a href="#같은-방법으로-잰-점수">같은 방법으로 잰 점수</a></li><li><a href="#같은-모델-같은-시험-다른-점수">같은 모델, 같은 시험, 다른 점수</a></li><li><a href="#제작사가-낸-숫자">제작사가 낸 숫자</a></li><li><a href="#우리-기계에-들어갈-모델과-도구">우리 기계에 들어갈 모델과 도구</a></li><li><a href="#이-연재에서-잴-것">이 연재에서 잴 것</a></li><li><a href="#알게-된-것">알게 된 것</a></li><li><a href="#자료">자료</a></li></ol></aside></div></main><footer class="site-footer"><div class="container site-footer__inner"><div class="site-footer__mark"><a class="wordmark" href="/" aria-label="Cyborg 처음으로"><span class="wm" aria-hidden="true">Cy<span class="wm__tail" data-shadow="blog">borg</span></span></a><div class="visits"><dl aria-label="방문자"><div><dt>오늘</dt><dd class="measured">0</dd></div><div><dt>전체</dt><dd class="measured">59</dd></div></dl><p>구글 애널리틱스 기준, <time class="measured" datetime="2026-12-12T11:14:22.620Z"><span class="nb">12-12</span> <span class="nb">20:14</span></time>에 셈. 한 시간마다 고칩니다.</p></div></div><ul class="site-footer__links"><li><a href="/#series">연재 목차</a></li><li><a href="/bugs/">Cybug</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="https://github.com/TeddyBEARs56">GitHub</a></li><li><a href="/privacy/">개인정보</a></li></ul><p class="site-footer__legal">© 2026 Cyborg. 글꼴은 Pretendard, Host Grotesk, Atkinson Hyperlegible Mono.</p></div></footer></body></html><script type="module">document.querySelectorAll(`[data-copy]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`.code`)?.querySelector(`pre`);if(!t)return;let n=(t.textContent??``).split(`
+`).filter(e=>!/^\s*#/.test(e)).map(e=>e.replace(/^\$\s/,``).replace(/\s{2,}#.*$/,``).replace(/\s+$/,``)).join(`
+`).trim();try{await navigator.clipboard.writeText(n),e.textContent=`복사함`}catch{e.textContent=`복사 안 됨`}setTimeout(()=>{e.textContent=`복사`},1600)})});var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>e!==null),n=!1,r=()=>{n=!1;let r=window.innerHeight*.3,i=-1;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>{t===i?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`)})};window.addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();</script>
