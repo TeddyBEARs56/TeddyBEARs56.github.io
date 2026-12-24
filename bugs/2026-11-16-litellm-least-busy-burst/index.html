@@ -65,7 +65,7 @@
 </ul>
 <h2 id="해결">해결</h2>
 <p>빠른 서버를 목록 앞에 적었습니다. 수가 같으면 빠른 쪽으로 가니, 한꺼번에 오는 요청도 한가할 때 오는 요청도 빠른 서버가 먼저 받습니다. 4개가 모두 끝나는 시간이 <span class="nb">84.5초에서</span> <span class="nb">48.5초가</span> 됐습니다. 빠른 서버 하나에 다 보낸 <span class="nb">41.3초보다는</span> 여전히 느립니다. 빠르기를 따지려면 <code><span class="nb">latency-based-routing</span></code> 같은 다른 방식을 봐야 하는데, 이번에는 시험하지 않았습니다.</p>
-<aside class="note" aria-labelledby="note-jdriyj"><h3 id="note-jdriyj">빠른 서버가 꺼져 있을 때</h3><p>빠른 쪽은 잠들 수 있는 노트북이었습니다. 그런데 LiteLLM은 연결이 안 되는 <span class="nb">오류(</span><code>APIConnectionError</code><span class="nb">)가</span> 나도 그 서버를 잠시 쉬게 하지 <span class="nb">않습니다(</span><code>litellm/router_utils/cooldown_handlers.py</code><span class="nb">).</span> 앞에 적은 서버가 꺼지면 요청이 계속 그쪽으로 갈 수 있습니다. 그래서 세 가지를 더했습니다.</p><ul>
+<aside class="note" aria-labelledby="note-0nltin"><h3 id="note-0nltin">빠른 서버가 꺼져 있을 때</h3><p>빠른 쪽은 잠들 수 있는 노트북이었습니다. 그런데 LiteLLM은 연결이 안 되는 <span class="nb">오류(</span><code>APIConnectionError</code><span class="nb">)가</span> 나도 그 서버를 잠시 쉬게 하지 <span class="nb">않습니다(</span><code>litellm/router_utils/cooldown_handlers.py</code><span class="nb">).</span> 앞에 적은 서버가 꺼지면 요청이 계속 그쪽으로 갈 수 있습니다. 그래서 세 가지를 더했습니다.</p><ul>
 <li><code><span class="nb">background_health_checks</span></code>와 <code><span class="nb">health_check_interval:</span> 60</code>: 노트북만 1분마다 확인한다. 늘 켜진 쪽은 <code>disable_background_health_check: true</code>로 뺐다.</li>
 <li><code>enable_health_check_routing: true</code>: 확인에서 떨어진 서버로는 보내지 않는다.</li>
 <li><code>fallbacks</code>: 그래도 실패하면 늘 켜진 서버의 이름으로 넘긴다.</li>

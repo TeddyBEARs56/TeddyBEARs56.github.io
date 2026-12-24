@@ -44,7 +44,7 @@
 </tbody>
 </table></div>
 <p>모델을 메모리에 올리는 데는 10초쯤 걸렸습니다. 처음에는 같은 명령을 노트북 창에 쳤다가 <span class="nb">「그런</span> 명령은 <span class="nb">없다」는</span> 답을 받았습니다. MLX는 애플 칩 전용이라 서버에만 있습니다.</p>
-<aside class="note" aria-labelledby="note-ndh9un"><h3 id="note-ndh9un">API 키를 확인하지 않는 서버</h3><p>경고문이 말하듯 이 서버는 기본적인 보안 검사만 합니다. API 키도 확인하지 않습니다. API 키는 서버에 질문을 보낼 때 함께 보내는 비밀 문자열로, 서버는 이 문자열이 맞는 요청에만 답합니다. 이 서버는 그 확인을 하지 않으니, 켜 둔 동안에는 같은 네트워크의 누구나 쓸 수 있습니다. 시험하는 동안만 열고, 끝나면 끄기로 했습니다. API 키 확인은 9단계에서 설정합니다.</p></aside>
+<aside class="note" aria-labelledby="note-fhtdw5"><h3 id="note-fhtdw5">API 키를 확인하지 않는 서버</h3><p>경고문이 말하듯 이 서버는 기본적인 보안 검사만 합니다. API 키도 확인하지 않습니다. API 키는 서버에 질문을 보낼 때 함께 보내는 비밀 문자열로, 서버는 이 문자열이 맞는 요청에만 답합니다. 이 서버는 그 확인을 하지 않으니, 켜 둔 동안에는 같은 네트워크의 누구나 쓸 수 있습니다. 시험하는 동안만 열고, 끝나면 끄기로 했습니다. API 키 확인은 9단계에서 설정합니다.</p></aside>
 <h2 id="다른-기계에서-질문하기">다른 기계에서 질문하기</h2>
 <p>노트북 창에서 서버 주소로 두 가지를 보냈습니다. 하나는 <span class="nb">「무슨</span> 모델이 <span class="nb">있느냐」는</span> 물음이고, 하나는 실제 질문입니다. 윈도우 명령창은 한글을 그대로 넘기면 깨지기 쉽습니다. 그래서 손으로 직접 보내는 이 첫 시험은 영어로 했습니다.</p>
 <figure class="code code--wrap"><figcaption class="code__bar"><span>명령 프롬프트, 노트북</span><button class="copy" type="button" data-copy>복사</button></figcaption><pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground);overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:var(--astro-code-token-keyword)">&gt;</span><span style="color:var(--astro-code-foreground)"> curl http://192.168.x.x:8080/v1/models</span></span>

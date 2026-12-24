@@ -67,7 +67,7 @@
 <li><strong>속도:</strong> <code><span class="nb">mlx_lm.benchmark</span></code>로 글 읽기 512토큰과 답 쓰기 128토큰을 세 번 재 평균을 냈다. <span class="nb">llama.cpp는</span> 3편과 같은 <code><span class="nb">llama-bench</span></code>다.</li>
 <li><strong>번역:</strong> 3편과 같은 FLORES 문장 100개, 같은 지시문, 온도 0, 생각 끔이다. 두 대로 띄운 <code><span class="nb">mlx_lm.server</span></code>에 OpenAI 형식으로 보내고 <span class="nb">chrF++로</span> 쟀다.</li>
 </ol>
-<aside class="note" aria-labelledby="note-7w0eci"><h3 id="note-7w0eci">재는 도구가 다르다</h3><p><code><span class="nb">mlx_lm.benchmark</span></code>는 512토큰을 읽은 바로 뒤에 128토큰을 쓴다. <code><span class="nb">llama-bench</span></code>는 답 쓰기를 빈 상태에서 따로 잰다. 앞에 읽은 글이 있으면 토큰마다 볼 것이 늘어나므로, 답 쓰기는 MLX 쪽이 조금 불리한 조건이다.</p></aside>
+<aside class="note" aria-labelledby="note-9sbd5f"><h3 id="note-9sbd5f">재는 도구가 다르다</h3><p><code><span class="nb">mlx_lm.benchmark</span></code>는 512토큰을 읽은 바로 뒤에 128토큰을 쓴다. <code><span class="nb">llama-bench</span></code>는 답 쓰기를 빈 상태에서 따로 잰다. 앞에 읽은 글이 있으면 토큰마다 볼 것이 늘어나므로, 답 쓰기는 MLX 쪽이 조금 불리한 조건이다.</p></aside>
 <h2 id="속도">속도</h2>
 <div class="table-scroll"><table>
 <thead>

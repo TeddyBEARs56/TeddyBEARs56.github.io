@@ -157,7 +157,7 @@
 </tbody>
 </table></div>
 <p>바로 돌린 값은 두 번 잰 범위입니다. 답 쓰기는 <span class="nb">Q4_K_M에서</span> <span class="nb">6~7%</span> 줄었고, BF16에서는 차이가 없었습니다. 글 읽기는 두 번 잰 값끼리도 <span class="nb">8~14%</span> 흔들려 차이를 가를 수 없었습니다. 워커 Mac mini에서는 다른 프로그램도 돌고 있었습니다.</p>
-<aside class="note" aria-labelledby="note-17mj0i"><h3 id="note-17mj0i">썬더볼트로 오가는 양</h3><p>이번 시험에서 오간 양을 따로 재지는 않았습니다. 셈으로 보면, 답을 쓸 때 층 사이로 넘기는 값은 토큰 하나마다 숫자 <span class="nb">4,096개입니다.</span> 출력층이 워커 Mac mini에 있으면 낱말 확률 24만 8천여 개가 돌아올 수 있어, 합쳐도 토큰당 1MB 안팎입니다. 초당 40토큰이면 수십 <span class="nb">MB/s로,</span> 1편에서 잰 <span class="nb">37.6Gb/s의</span> 길에는 한참 못 미칩니다. 가중치를 처음 보낼 때만 큰 양이 오가는데, <code><span class="nb">-c</span></code>로 남겨 두면 두 번째부터는 그것도 없습니다.</p></aside>
+<aside class="note" aria-labelledby="note-7667aa"><h3 id="note-7667aa">썬더볼트로 오가는 양</h3><p>이번 시험에서 오간 양을 따로 재지는 않았습니다. 셈으로 보면, 답을 쓸 때 층 사이로 넘기는 값은 토큰 하나마다 숫자 <span class="nb">4,096개입니다.</span> 출력층이 워커 Mac mini에 있으면 낱말 확률 24만 8천여 개가 돌아올 수 있어, 합쳐도 토큰당 1MB 안팎입니다. 초당 40토큰이면 수십 <span class="nb">MB/s로,</span> 1편에서 잰 <span class="nb">37.6Gb/s의</span> 길에는 한참 못 미칩니다. 가중치를 처음 보낼 때만 큰 양이 오가는데, <code><span class="nb">-c</span></code>로 남겨 두면 두 번째부터는 그것도 없습니다.</p></aside>
 <h2 id="알게-된-것">알게 된 것</h2>
 <ul>
 <li><strong>나눠 올리기는 속도를 위한 것이 아니다.</strong> 두 대에 나누면 빠른 쪽 혼자보다 느렸다. 나누는 쓸모는 한 대에 안 들어가는 모델을 올리는 데 있다. 3편에서 시험한다.</li>

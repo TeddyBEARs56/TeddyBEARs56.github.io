@@ -113,7 +113,7 @@
 <li><strong>두 CER의 차이는 <span class="nb">0.3포인트</span> 안쪽이었다.</strong> 두 정답 가운데 낮은 쪽을 쓰면, 숫자를 <span class="nb">「17대」로</span> 적든 <span class="nb">「십칠</span> <span class="nb">대」로</span> 적든 부호 지움에서도 대부분 맞는 것으로 센다.</li>
 <li><strong><span class="nb">VibeVoice-ASR</span> 4비트는 <span class="nb">95.52%였다.</span></strong> CV의 한 문장에서 같은 글자를 8천 자 넘게 이어 쓴 <span class="nb">것(2편)이</span> 대부분이다. 이 문장 하나의 오류가 300문장 정답 글자 수의 <span class="nb">0.76배였다.</span> 이 문장을 빼면 <span class="nb">19.21%다.</span></li>
 </ul>
-<aside class="note" aria-labelledby="note-863343"><h3 id="note-863343">1편의 공개 점수와 견주면</h3><p>1편에서 FLEURS 382문장을 두 정답으로 센 공개 점수는 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span> <span class="nb">1.63%,</span> Whisper <span class="nb">large-v3</span> <span class="nb">1.68%였습니다.</span> 이번 FLEURS 100문장의 부호 지움 값은 <span class="nb">1.60%,</span> <span class="nb">1.75%로</span> 비슷했습니다. UNIVA 한국어판은 TeamUNIVA가 <a href="https://huggingface.co/TeamUNIVA/qwen3_asr_1.7b_ko">모델 카드</a>에 두 정답으로 <span class="nb">1.26%,</span> kocer 옛 판으로 <span class="nb">1.12%를</span> 적었고, 이번에는 부호 지움 <span class="nb">1.33%,</span> kocer <span class="nb">1.09%였습니다.</span> 문장 수와 돌린 판이 달라 그대로 견줄 수는 없지만, 같은 범위에 들었습니다.</p></aside>
+<aside class="note" aria-labelledby="note-3re8dv"><h3 id="note-3re8dv">1편의 공개 점수와 견주면</h3><p>1편에서 FLEURS 382문장을 두 정답으로 센 공개 점수는 <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B</span> <span class="nb">1.63%,</span> Whisper <span class="nb">large-v3</span> <span class="nb">1.68%였습니다.</span> 이번 FLEURS 100문장의 부호 지움 값은 <span class="nb">1.60%,</span> <span class="nb">1.75%로</span> 비슷했습니다. UNIVA 한국어판은 TeamUNIVA가 <a href="https://huggingface.co/TeamUNIVA/qwen3_asr_1.7b_ko">모델 카드</a>에 두 정답으로 <span class="nb">1.26%,</span> kocer 옛 판으로 <span class="nb">1.12%를</span> 적었고, 이번에는 부호 지움 <span class="nb">1.33%,</span> kocer <span class="nb">1.09%였습니다.</span> 문장 수와 돌린 판이 달라 그대로 견줄 수는 없지만, 같은 범위에 들었습니다.</p></aside>
 <h2 id="데이터마다">데이터마다</h2>
 <p>kocer 값입니다.</p>
 <div class="table-scroll"><table>
@@ -331,7 +331,7 @@
 <li><strong>모델 차이보다 문장 차이가 컸다.</strong> 같은 모델이 CV에서 FLEURS보다 <span class="nb">2~6배</span> 남짓 틀렸다. 시험 문장의 정답이 녹음보다 긴 곳도 있었다. 점수를 볼 때는 어떤 문장으로 쟀는지부터 본다.</li>
 <li><strong><span class="nb">VibeVoice-ASR은</span> 이번 문장들에 맞지 않았다.</strong> <span class="nb">느리고(2편),</span> 300문장 가운데 20문장을 소리 없음으로 넘기고 짧은 CV 12문장을 다른 언어로 적었다. 긴 녹음에서는 5편에서 다시 본다.</li>
 </ul>
-<aside class="note" aria-labelledby="note-kkkbje"><h3 id="note-kkkbje">이번 채점의 한계</h3><ul>
+<aside class="note" aria-labelledby="note-worxz1"><h3 id="note-worxz1">이번 채점의 한계</h3><ul>
 <li>데이터마다 100문장, 모두 300문장이다. 한 모델의 값은 앞의 모델들이 위아래로 <span class="nb">0.7~1.1포인트,</span> 뒤로 갈수록 <span class="nb">1.5포인트까지(VibeVoice-ASR</span> 8비트는 <span class="nb">3포인트)</span> 흔들릴 수 있다.</li>
 <li>모두 또박또박 읽은 녹음이다. 회의나 대화처럼 여러 사람이 섞여 말하는 녹음은 5편에서 본다.</li>
 <li>정답이 녹음보다 긴 두 문장을 표에 그대로 두었다.</li>

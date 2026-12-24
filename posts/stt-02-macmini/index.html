@@ -50,7 +50,7 @@
 <li><strong>전기:</strong> 손익 연재와 같다. <span class="nb">0.25초마다</span> 읽은 시스템 전체 전력으로, 일을 시켜서 더 쓴 전기만 센다. 쉴 때 전력은 측정 앞뒤로 5분씩 재서 <span class="nb">2.55W와</span> <span class="nb">2.64W였고,</span> 앞의 값을 뺐다. 요금은 한전 주택용 <span class="nb">2단계(1kWh에</span> <span class="nb">258원)로</span> 셌다.</li>
 </ul>
 <p>이 Mac mini에는 웹 <span class="nb">UI(Open</span> <span class="nb">WebUI),</span> API <span class="nb">중계(LiteLLM),</span> 임베딩 서버가 늘 떠 있습니다. 측정하는 동안에도 이 서비스들을 그대로 두었고, 쉴 때 Mac mini 전체가 메모리를 <span class="nb">4.6~6.0GB</span> 썼습니다.</p>
-<aside class="note" aria-labelledby="note-kwmddi"><h3 id="note-kwmddi"><span class="nb">transcribe.cpp의</span> 메모리는 프로세스 값으로 보면 작게 나온다</h3><p><span class="nb">transcribe.cpp는</span> 모델 파일을 메모리에 복사하지 않고 그대로 <span class="nb">비춰(mmap)</span> 씁니다. 그래서 프로세스가 차지한 메모리에는 가중치가 잡히지 않아 <span class="nb">0.1~0.5GB로</span> 나옵니다. <code><span class="nb">--no-mmap</span></code>으로 복사하게 하고 3문장으로 다시 재니 Whisper turbo가 <span class="nb">0.18GB에서</span> <span class="nb">1.08GB로,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> <span class="nb">0.41GB에서</span> <span class="nb">2.62GB로</span> 올라 GPU 메모리 값과 비슷해졌습니다.</p></aside>
+<aside class="note" aria-labelledby="note-go7nng"><h3 id="note-go7nng"><span class="nb">transcribe.cpp의</span> 메모리는 프로세스 값으로 보면 작게 나온다</h3><p><span class="nb">transcribe.cpp는</span> 모델 파일을 메모리에 복사하지 않고 그대로 <span class="nb">비춰(mmap)</span> 씁니다. 그래서 프로세스가 차지한 메모리에는 가중치가 잡히지 않아 <span class="nb">0.1~0.5GB로</span> 나옵니다. <code><span class="nb">--no-mmap</span></code>으로 복사하게 하고 3문장으로 다시 재니 Whisper turbo가 <span class="nb">0.18GB에서</span> <span class="nb">1.08GB로,</span> <span class="nb">Qwen3-ASR</span> <span class="nb">1.7B가</span> <span class="nb">0.41GB에서</span> <span class="nb">2.62GB로</span> 올라 GPU 메모리 값과 비슷해졌습니다.</p></aside>
 <h2 id="같은-whisper-turbo를-세-도구로">같은 Whisper turbo를 세 도구로</h2>
 <p>먼저 세 도구 모두에서 돌아가는 Whisper <span class="nb">large-v3</span> turbo로 도구를 견줬습니다. 가중치는 모두 8비트이고, 시간과 전기는 녹음 1시간 기준입니다.</p>
 <div class="table-scroll"><table>
@@ -391,7 +391,7 @@
 <li><strong><span class="nb">mlx-audio로</span> 여러 파일을 이어 받아 적을 때는 MLX의 캐시를 비운다.</strong> 그대로 두면 1GB가 안 되는 모델이 18GB를 차지했다.</li>
 <li><strong>빠른 모델이 정확한지는 아직 모른다.</strong> 같은 300문장의 받아 적은 글로 3편에서 정확도를 견준다.</li>
 </ul>
-<aside class="note" aria-labelledby="note-5h3vjj"><h3 id="note-5h3vjj">이번 측정의 한계</h3><ul>
+<aside class="note" aria-labelledby="note-i2k1cz"><h3 id="note-i2k1cz">이번 측정의 한계</h3><ul>
 <li>한 문장이 평균 9초인 짧은 녹음이다. 긴 녹음을 잘라 받아 적을 때의 속도는 5편에서 본다.</li>
 <li>조합마다 한 번씩만 쟀다.</li>
 <li>메모리는 GPU 메모리 사용량으로 견줬다. 프로세스가 차지한 메모리는 도구마다 세는 방법이 달라 표에 넣지 않았다.</li>
